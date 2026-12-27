@@ -25,6 +25,8 @@
   const pageRoot = document.getElementById('pageRoot');
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouchDevice = () => ('ontouchstart' in window && navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
+  const isMobileDevice = () => window.innerWidth <= 1024 || isTouchDevice();
+  const VIDEO_INLINE_ATTRS = 'playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"';
 
   function parseHash() {
     const raw = (window.location.hash || '#/').replace(/^#/, '');
@@ -506,10 +508,13 @@
     const tourAttr = tile.tour ? ` data-tour-id="${tile.tour}"` : '';
     const routeAttr = ` data-route="/work/${tile.id}"`;
     if (tile.type === 'video') {
+      const mobilePosterOnly = isMobileDevice();
       return `
         <a href="#/work/${tile.id}" class="gallery-tile is-media" style="background:${tile.bg}; color:${tile.fg};"${routeAttr}${tourAttr}>
           <div class="tile-media-frame">
-            <video class="auto-play-video" src="${tile.video}" poster="${tile.poster}" muted loop playsinline preload="metadata"></video>
+            ${mobilePosterOnly
+              ? `<img src="${tile.poster}" alt="${tile.caption}" loading="eager" decoding="async" />`
+              : `<video class="auto-play-video" src="${tile.video}" poster="${tile.poster}" muted loop preload="metadata" ${VIDEO_INLINE_ATTRS}></video>`}
           </div>
           <div class="tile-foot">
             <span class="tile-caption">${tile.caption}</span>
@@ -707,7 +712,7 @@
               <div class="macbook-lid">
                 <div class="macbook-camera"></div>
                 <div class="macbook-screen">
-                  <video src="${ms.fullDemoVideo}" poster="${ms.fullDemoPoster}" controls playsinline preload="metadata"></video>
+                  <video src="${ms.fullDemoVideo}" poster="${ms.fullDemoPoster}" controls preload="metadata" ${VIDEO_INLINE_ATTRS}></video>
                 </div>
               </div>
               <div class="macbook-base"></div>
@@ -846,7 +851,9 @@
             </div>
             <div class="tablet-mockup">
               <div class="tablet-screen">
-                <video id="caseTourVideo" class="auto-play-video" src="${firstTour.video}" poster="${firstTour.poster}" autoplay muted loop playsinline></video>
+                ${isMobileDevice()
+                  ? `<video id="caseTourVideo" src="${firstTour.video}" poster="${firstTour.poster}" controls muted loop preload="none" ${VIDEO_INLINE_ATTRS}></video>`
+                  : `<video id="caseTourVideo" class="auto-play-video" src="${firstTour.video}" poster="${firstTour.poster}" autoplay muted loop ${VIDEO_INLINE_ATTRS}></video>`}
               </div>
             </div>
           </div>
@@ -1214,12 +1221,18 @@
 
   function observeAutoVideos() {
     if (videoObserver) videoObserver.disconnect();
-    const videos = Array.from(document.querySelectorAll('.auto-play-video'));
+    const mobile = isMobileDevice();
+    const videos = Array.from(document.querySelectorAll(mobile ? 'video' : '.auto-play-video'));
     if (!videos.length || !('IntersectionObserver' in window)) return;
     videoObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.play().catch(() => {});
-        else entry.target.pause();
+        if (mobile) {
+          // On mobile (esp. QQ/Quark/UC/X5 browsers), never hijack-autoplay; always pause when scrolled away
+          if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
+        } else {
+          if (entry.isIntersecting) entry.target.play().catch(() => {});
+          else entry.target.pause();
+        }
       });
     }, { threshold: 0.12 });
     videos.forEach((v) => videoObserver.observe(v));
@@ -1243,9 +1256,14 @@
       });
     }
     if (vid) {
+      vid.pause();
       vid.src = tr.video;
       vid.poster = tr.poster;
-      vid.play().catch(() => {});
+      if (!isMobileDevice()) {
+        vid.play().catch(() => {});
+      } else {
+        vid.load();
+      }
     }
     if (title) title.textContent = tr.title;
     if (desc) desc.textContent = tr.desc;
