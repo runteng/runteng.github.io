@@ -2820,19 +2820,13 @@ body.on-dark-surface .btn-hamburger .btn-click {
   }
   .intro-btn-wrap .btn-round {
     width: auto;
-    height: 46px;
-    padding: 0 22px;
+    height: 44px;
+    padding: 0 24px;
     border-radius: 999px;
     font-size: 0.9rem;
     font-weight: 500;
     letter-spacing: 0.01em;
-    box-shadow: 0 12px 26px -12px rgba(11, 13, 20, 0.36);
-  }
-  .intro-btn-wrap .btn-round .btn-text::after {
-    content: " →";
-    margin-left: 6px;
-    color: var(--color-spark);
-    font-weight: 500;
+    box-shadow: 0 12px 26px -12px rgba(11, 13, 20, 0.32);
   }
   .work-section {
     padding-top: 16px;
