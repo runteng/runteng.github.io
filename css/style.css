@@ -2802,6 +2802,70 @@ body.on-dark-surface .btn-hamburger .btn-click {
     padding: 0 14px;
     font-size: 0.82rem;
   }
+  /* Mobile High-Density Action Pills — replace bulky PC circular orbs on touch screens */
+  .home-intro {
+    padding: 46px 0 28px;
+  }
+  .intro-row {
+    gap: 16px;
+  }
+  .intro-body {
+    margin: 0 0 22px;
+    max-width: none;
+    font-size: 0.94rem;
+    line-height: 1.68;
+  }
+  .intro-btn-wrap {
+    transform: none !important;
+  }
+  .intro-btn-wrap .btn-round {
+    width: auto;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: 0 12px 26px -12px rgba(11, 13, 20, 0.36);
+  }
+  .intro-btn-wrap .btn-round .btn-text::after {
+    content: " →";
+    margin-left: 6px;
+    color: var(--color-spark);
+    font-weight: 500;
+  }
+  .work-section {
+    padding-top: 16px;
+  }
+  .case-top-wrap {
+    padding-top: 34px;
+  }
+  .case-live-orb-wrap {
+    margin: 18px 0 0;
+    transform: none !important;
+  }
+  .btn-case-orb {
+    width: auto;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 12px 28px -10px rgba(0, 94, 255, 0.46);
+  }
+  .case-meta-grid {
+    padding: 24px 0 20px;
+    gap: 16px;
+  }
+  .case-meta-stripe {
+    margin: 0.65em 0 0.55em;
+  }
+  .about-divider-row {
+    margin: 28px 0 32px;
+  }
+  .about-globe-orb {
+    display: none;
+  }
   /* Crisp Mobile Typography — zero awkward orphan wraps */
   .intro-statement {
     font-size: clamp(1.38rem, 5.4vw, 1.8rem);
