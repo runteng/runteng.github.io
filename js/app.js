@@ -782,7 +782,7 @@
                           </span>
                         </div>
                         <div class="iphone-viewport">
-                          <img src="${sc.img}" alt="${sc.label}" loading="lazy" />
+                          <img src="${sc.img}" alt="${sc.label}" loading="eager" decoding="async" />
                         </div>
                       </div>
                     </div>
@@ -1279,10 +1279,15 @@
       ? `${routeLabel(currentRoute)} — ${D.pageTitle}`
       : D.pageTitle;
 
-    // Update fixed side-nav static i18n
+    // Update fixed side-nav static i18n & floating/drawer language controls
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.dataset.i18n;
       if (D[key] !== undefined) el.textContent = D[key];
+    });
+    const floatingLangText = document.getElementById('floatingLangText');
+    if (floatingLangText) floatingLangText.textContent = lang === 'zh' ? 'EN' : '中文';
+    document.querySelectorAll('[data-lang-opt]').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.langOpt === lang);
     });
 
     renderFloatingWorkSlides();
@@ -1342,6 +1347,40 @@
         if (desc) desc.textContent = item.desc;
       });
     });
+
+    // Bind Mobile Horizontal Reel native swipe sync (<= 1024px)
+    const reelWin = document.getElementById('mobileReelWindow');
+    const reelStageEl = document.getElementById('mobileScrollStage');
+    if (reelWin && reelStageEl) {
+      let swipeRaf = 0;
+      reelWin.addEventListener('scroll', () => {
+        if (window.innerWidth > 1024 || swipeRaf) return;
+        swipeRaf = requestAnimationFrame(() => {
+          swipeRaf = 0;
+          const cards = Array.from(reelStageEl.querySelectorAll('.mobile-reel-card'));
+          if (!cards.length) return;
+          const winRect = reelWin.getBoundingClientRect();
+          const centerX = winRect.left + winRect.width / 2;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          cards.forEach((c, i) => {
+            const r = c.getBoundingClientRect();
+            const d = Math.abs((r.left + r.width / 2) - centerX);
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          });
+          reelStageEl.dataset.activeIdx = String(bestIdx);
+          cards.forEach((c, i) => c.classList.toggle('is-focused', i === bestIdx));
+          const counterEl = document.getElementById('mobileReelCounter');
+          if (counterEl) counterEl.textContent = String(bestIdx + 1).padStart(2, '0');
+          const fillEl = document.getElementById('mobileReelProgress');
+          const prog = cards.length > 1 ? bestIdx / (cards.length - 1) : 1;
+          if (fillEl) fillEl.style.transform = `scaleX(${(0.06 + prog * 0.94).toFixed(4)})`;
+          reelStageEl.querySelectorAll('.mobile-reel-tab').forEach((tab, i) => {
+            tab.classList.toggle('is-active', i === bestIdx);
+          });
+        });
+      }, { passive: true });
+    }
 
     // Bind Scroll Reveal
     const revealEls = Array.from(document.querySelectorAll('.reveal-up'));
@@ -1607,14 +1646,17 @@
   const navCurvePath = document.getElementById('navCurvePath');
 
   function setMenuOpen(open) {
-    if (!fixedNav || !fixedNavBack || !hamburgerWrap) return;
-    if (open) setFloatMode('none');
-    fixedNav.classList.toggle('is-open', open);
-    fixedNavBack.classList.toggle('is-open', open);
-    hamburgerWrap.classList.toggle('is-open', open);
-    fixedNav.setAttribute('aria-hidden', String(!open));
-    if (navCurvePath) {
-      navCurvePath.setAttribute('d', open ? 'M100,0 L100,1000 Q100,500 100,0 Z' : 'M100,0 L100,1000 Q-40,500 100,0 Z');
+    if (fixedNav && fixedNavBack && hamburgerWrap) {
+      if (open) setFloatMode('none');
+      fixedNav.classList.toggle('is-open', open);
+      fixedNavBack.classList.toggle('is-open', open);
+      hamburgerWrap.classList.toggle('is-open', open);
+      const flw = document.getElementById('floatingLangWrap');
+      if (flw) flw.classList.toggle('is-open', open);
+      fixedNav.setAttribute('aria-hidden', String(!open));
+      if (navCurvePath) {
+        navCurvePath.setAttribute('d', open ? 'M100,0 L100,1000 Q100,500 100,0 Z' : 'M100,0 L100,1000 Q-40,500 100,0 Z');
+      }
     }
   }
 
