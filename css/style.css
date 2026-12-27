@@ -2765,7 +2765,13 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .work-role { text-align: left; opacity: 0.65; }
   .mouse-pos-list-image, .mouse-pos-list-btn, .mouse-pos-list-span { display: none; }
   .gallery-row { width: 100%; margin-left: 0; grid-template-columns: repeat(2, 1fr); padding-inline: var(--container-padding); gap: 16px; }
-  .footer-orb-parallax { position: static; margin-top: 28px; }
+  .footer-orb-parallax {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    margin-top: 0;
+    transform: translateY(-50%);
+  }
 }
 
 @media (max-width: 720px) {
@@ -2852,22 +2858,28 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .footer-status-note {
     white-space: nowrap;
     font-size: 0.84rem;
+    padding-bottom: 0;
   }
   .footer-stripe-wrap {
-    margin: 34px 0 28px;
+    margin: 50px 0 58px;
   }
   .footer-orb-parallax {
-    margin-top: 24px;
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    margin-top: 0;
+    transform: translateY(-50%);
   }
   .footer-wrap .btn-round {
-    width: 118px;
-    height: 118px;
-    font-size: 0.92rem;
+    width: 96px;
+    height: 96px;
+    font-size: 0.84rem;
   }
   .footer-contact-pills {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
+    padding-bottom: 44px;
   }
   .footer-contact-pills .btn-pill {
     width: 100%;
