@@ -665,7 +665,7 @@ window.PORTFOLIO_DATA = {
       { num: '03', title: 'Full-Stack Builder & AI Skill Growth', desc: 'Replacing static prototypes with shipped code (204 commits, 50.7% codebase share) backed by reusable AI Skill growth workflows.' }
     ],
 
-    footerCtaHTML: '<span class="cta-line"><span class="cta-avatar"><img src="assets/hero-original.jpg" alt="Runteng Li"/></span>Let’s build</span><span class="cta-line">together</span>',
+    footerCtaHTML: '<span class="cta-line"><span class="cta-avatar"><img src="assets/hero-original.jpg" alt="Runteng Li"/></span>Let\'s build</span><span class="cta-line">together</span>',
     getInTouchBtn: 'Get in touch',
     previewResumePill: 'Preview Resume PDF ↗',
     resumeShort: 'Resume PDF',

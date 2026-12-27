@@ -2769,6 +2769,9 @@ body.on-dark-surface .btn-hamburger .btn-click {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --container-padding: 20px;
+  }
   .nav-links { display: none; }
   .btn-hamburger {
     top: 16px;
@@ -2792,6 +2795,83 @@ body.on-dark-surface .btn-hamburger .btn-click {
     height: 48px;
     padding: 0 14px;
     font-size: 0.82rem;
+  }
+  /* Crisp Mobile Typography — zero awkward orphan wraps */
+  .intro-statement {
+    font-size: clamp(1.38rem, 5.4vw, 1.8rem);
+    line-height: 1.45;
+  }
+  .case-hero-title {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+  .case-manifesto {
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+  .case-kpi-val {
+    font-size: clamp(1.9rem, 8.2vw, 2.5rem);
+  }
+  .about-hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    line-height: 1.24;
+  }
+  .next-case-title {
+    font-size: clamp(2.1rem, 9.5vw, 3rem);
+  }
+  .btn-pill {
+    height: 3.45em;
+    padding: 0 1.55em;
+    font-size: 0.9rem;
+  }
+  .screen-tour-pill,
+  .case-tour-pill {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+  /* Mobile Footer — stacked cleanly with exact 2-line CTA & single-line status */
+  .footer-parallax-inner {
+    padding-top: 72px;
+  }
+  .footer-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .footer-cta {
+    font-size: clamp(2rem, 8.8vw, 2.65rem);
+    line-height: 1.2;
+  }
+  .cta-line {
+    white-space: nowrap;
+  }
+  .cta-avatar {
+    width: 1.02em;
+    height: 1.02em;
+    flex-shrink: 0;
+  }
+  .footer-status-note {
+    white-space: nowrap;
+    font-size: 0.84rem;
+  }
+  .footer-stripe-wrap {
+    margin: 34px 0 28px;
+  }
+  .footer-orb-parallax {
+    margin-top: 24px;
+  }
+  .footer-wrap .btn-round {
+    width: 118px;
+    height: 118px;
+    font-size: 0.92rem;
+  }
+  .footer-contact-pills {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .footer-contact-pills .btn-pill {
+    width: 100%;
+    justify-content: center;
   }
   .mobile-reel-head {
     flex-direction: column;
