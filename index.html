@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runteng Li • AI Product Manager &amp; Full-Stack Builder</title>
+  <meta name="description" content="Runteng Li — AI Product Manager &amp; Full-Stack AI Builder. Led Waynex (12,673 users, 300K+ applications) and open-source Linco Bridge (93★)." />
+  <link rel="preconnect" href="https://fonts.loli.net" />
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+  <link href="https://fonts.loli.net/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="css/style.css?v=20261226p" />
+</head>
+<body>
+  <!-- 1:1 Dennis Snellenberg Curved Black Curtain Page Transition -->
+  <div class="loading-container" id="pageTransition" aria-hidden="true">
+    <div class="loading-screen" id="transitionScreen">
+      <div class="rounded-div-wrap top" id="transitionTopArc">
+        <div class="rounded-div"></div>
+      </div>
+      <div class="loading-words" id="transitionWords">
+        <h2 class="transition-heading">
+          <span class="word-dot"></span>
+          <span id="transitionTitle">Waynex</span>
+        </h2>
+      </div>
+      <div class="rounded-div-wrap bottom" id="transitionBottomArc">
+        <div class="rounded-div"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Floating Hamburger (Exact Dennis Snellenberg dual-layer spring physics) -->
+  <div class="btn-hamburger" id="hamburgerWrap">
+    <button type="button" class="btn-click magnetic" id="hamburgerBtn" data-strength="50" data-strength-text="25" aria-label="打开导航菜单">
+      <span class="btn-fill"></span>
+      <span class="btn-text">
+        <span class="btn-bars"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Full-Height Curved Side Navigation -->
+  <div class="fixed-nav-back" id="fixedNavBack" aria-hidden="true"></div>
+  <aside class="fixed-nav" id="fixedNav" aria-label="全屏导航" aria-hidden="true">
+    <div class="fixed-nav-curve" aria-hidden="true">
+      <svg viewBox="0 0 100 1000" preserveAspectRatio="none">
+        <path id="navCurvePath" d="M100,0 L100,1000 Q100,500 100,0 Z"></path>
+      </svg>
+    </div>
+    <div class="fixed-nav-inner">
+      <div class="nav-label" data-i18n="menuLabel">NAVIGATION</div>
+      <ul class="fixed-nav-links">
+        <li><a href="#/" class="magnetic" data-strength="16" data-route="/"><span class="btn-text" data-i18n="navHome">Home</span></a></li>
+        <li><a href="#/work/waynex" class="magnetic" data-strength="16" data-route="/work/waynex"><span class="btn-text">Waynex</span></a></li>
+        <li><a href="#/work/linco" class="magnetic" data-strength="16" data-route="/work/linco"><span class="btn-text">Linco Bridge</span></a></li>
+        <li><a href="#/work/enterprise" class="magnetic" data-strength="16" data-route="/work/enterprise"><span class="btn-text">Enterprise Eval</span></a></li>
+        <li><a href="#/about" class="magnetic" data-strength="16" data-route="/about"><span class="btn-text" data-i18n="navAbout">About</span></a></li>
+        <li><a href="assets/Li-Runteng-Resume.pdf" download="Runteng-Li-AI-PM-Resume.pdf" class="magnetic" data-strength="16"><span class="btn-text" data-i18n="navResume">Download Resume ↓</span></a></li>
+      </ul>
+
+      <div class="fixed-nav-foot">
+        <div class="nav-label" data-i18n="socialsLabel">LINKS</div>
+        <div class="fixed-socials">
+          <a href="https://waynex.lincolab.com/" target="_blank" rel="noopener noreferrer">Waynex</a>
+          <a href="https://github.com/lincotalk/linco-bridge" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" id="drawerLangToggle">中文 / EN</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3-Layer Staggered Cursor Follower (Used on Home Recent Work + Case Next-Case Hover) -->
+  <div class="mouse-pos-list-image" id="floatImage" aria-hidden="true">
+    <div class="float-image-bounce" id="floatImageBounce">
+      <div class="float-image-slider" id="floatImageSlider"></div>
+    </div>
+  </div>
+  <div class="mouse-pos-list-btn" id="floatBtn" aria-hidden="true"></div>
+  <div class="mouse-pos-list-span" id="floatLabel" aria-hidden="true">
+    <span id="floatBtnLabel">View</span>
+  </div>
+
+  <!-- Full-Page SPA Mount Root (Home | Case Study Page | About Page) -->
+  <main id="pageRoot"></main>
+
+  <!-- 1:1 Retina Media Zoom Lightbox -->
+  <div class="media-lightbox" id="mediaLightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=20261226p"></script>
+  <script src="js/app.js?v=20261226p"></script>
+</body>
+</html>
