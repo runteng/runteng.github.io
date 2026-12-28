@@ -448,89 +448,38 @@ window.PORTFOLIO_DATA = {
           { value: '200+', label: '月均自动化评测任务' }
         ],
         mediaShowcase: {
-          screenTours: {
-            kicker: 'KAITONG FINANCE · LLM BENCHMARK STUDIO',
-            title: '从多模型并发流式压测到历史归档回放',
-            sub: '独立完成 12 个核心模块全栈开发上线，覆盖文本生成、视觉多模态与实体识别，承接算法团队 85% 日常迭代验证需求。',
+          playLabel: '观看演示',
+          fullDemoVideo: 'assets/enterprise/tour.mp4?v=1',
+          fullDemoPoster: 'assets/enterprise/eval-text-compare.png',
+          fullDemoKicker: 'PRODUCT FILM · 00:45',
+          fullDemoTitle: '多模型并发压测，从流式输出到横评归档',
+          fullDemoCaption: '',
+          fullDemoFootnote: '演示视频采用公开模型与脱敏示例样本实机录制，不涉及企业内部业务数据与私有模型配置。',
+          stackGallery: {
+            kicker: 'INTERFACE GALLERY',
+            title: '三大核心评测工作台',
             items: [
               {
-                id: 'overview',
-                tab: '01 性能总览与对比图',
-                title: '多模型并发流式评测 · 首 Token 自动排序与四维性能对比图',
-                desc: '同时调度通义千问、豆包及本地私有部署模型多轮压测，实时输出 TTFT、总耗时、Token/s 吞吐与成功率，并在四色性能对比图中自动标出每项最优模型。',
-                img: 'assets/enterprise/eval-text-overview.png',
-                caption: 'LLM Benchmark Studio — 四模型并发评测总览与四维性能对比图'
-              },
-              {
                 id: 'compare',
-                tab: '02 多模型横评对比',
-                title: '同轮次多模型并排横评 · 逻辑推理与提示词调优直觉对照',
-                desc: '支持按模型与轮次自由筛选，并排对比各模型在相同 System/User Prompt 下的真实推理过程、首 Token 响应与输出完整性，快速收敛选型结论。',
-                img: 'assets/enterprise/eval-text-compare.png',
-                caption: 'LLM Benchmark Studio — 多模型同轮次并排输出对比视图'
+                title: '同轮次多模型并排横评与推理对照',
+                tag: 'COMPARE',
+                img: 'assets/enterprise/eval-text-compare.png'
               },
               {
                 id: 'rounds',
-                tab: '03 单轮明细追踪',
-                title: '逐轮流式输出钻取 · 延迟波动与输出稳定性核查',
-                desc: '展开任一模型即可逐轮查看完整响应内容、单轮首 Token / 总耗时 / 吞吐数据，并联动稳定度与完整性分析，定位长尾波动与偶发截断。',
-                img: 'assets/enterprise/eval-text-rounds.png',
-                caption: 'LLM Benchmark Studio — 单模型多轮流式明细与稳定性核查'
+                title: '单模型逐轮流式明细与稳定性核查',
+                tag: 'DRILL-DOWN',
+                img: 'assets/enterprise/eval-text-rounds.png'
               },
               {
                 id: 'history',
-                tab: '04 评测归档回放',
-                title: '评测快照持久化归档 · 一键恢复历史横评现场',
-                desc: '自动沉淀每次多模型评测的模型集合、轮次规模与成功率摘要，支持随时回看对比详情或导出结果，让模型迭代有据可查。',
-                img: 'assets/enterprise/eval-text-history.png',
-                caption: 'LLM Benchmark Studio — 历史评测归档与一键对比回放'
+                title: '评测快照持久化归档与一键回放',
+                tag: 'ARCHIVE',
+                img: 'assets/enterprise/eval-text-history.png'
               }
             ]
-          },
-          adminShowcase: {
-            kicker: 'ARCHITECTURE · 12 FULL-STACK MODULES',
-            title: '多模型横向对比工作台与 12 模块工程架构',
-            desc: '以统一模型适配层屏蔽云端 API 与本地私有化推理接口差异，把原本依赖手工跑脚本、贴 Excel 的模型评估流程重构为可视化自动化工作台，同时重构企业智能客服混合路由架构。',
-            img: 'assets/enterprise/eval-text-compare.png',
-            caption: 'LLM Benchmark Studio — 多模型横评对比视图',
-            pillars: [
-              '01 文本评测 · 多模型流式并发',
-              '02 多模态视觉 · VL 图像基准测试',
-              '03 实体与情感 · 自动化数据集评测',
-              '04 四维指标 · TTFT / 吞吐 / 稳定性',
-              '05 统一适配层 · 15+ 云端/本地模型',
-              '06 智能客服路由 · 意图 + 模板 + 兜底'
-            ]
           }
-        },
-        decisionsTitle: '企业级评测平台落地的三个核心取舍',
-        decisions: [
-          {
-            num: '01',
-            title: '为什么自研内部评测台，而不是直接看公开榜单？',
-            body: '公开榜单无法反映金融真实业务里的实体识别准确率、多轮输出一致性与实际首 Token 延迟；把业务 Prompt、私有数据集和本地部署模型放进同一套标尺，选型结论才能直接落地生产。'
-          },
-          {
-            num: '02',
-            title: '如何把评测流程压缩 83.3%，真正替代手工脚本？',
-            body: '将多模型并发 SSE 流式压测、自动按首 Token 排序、四色性能对比图、同轮次并排横评和历史归档串成闭环，让算法与产品同学在 1 分钟内完成过去半天的对比复盘。'
-          },
-          {
-            num: '03',
-            title: '金融客服场景如何平衡大模型智能度与生产延迟？',
-            body: '采用「意图识别 + 确定性模板路由 + LLM 兜底」混合架构压低常规问答响应耗时，把大模型算力集中投入长尾复杂咨询，实现体验与成本最优解。'
-          }
-        ],
-        sections: [
-          {
-            heading: '开通金融：0-1 独立全栈模型性能评测平台',
-            bullets: [
-              '定义准确率 / 一致性 / 延迟 / 稳定性指标体系，独立完成前端 UI 与 12 个核心模块全栈开发上线。',
-              '覆盖文本、多模态、实体识别场景，支持并发评测与多轮对比；支撑 15+ 模型、月均 200+ 任务，评测提效 83.3%，承接算法团队 85% 日常验证需求。',
-              '重构智能客服机器人路由策略（意图识别 + 模板路由 + LLM 兜底），显著降低响应耗时。'
-            ]
-          }
-        ]
+        }
       },
       {
         id: 'vertical',
@@ -584,7 +533,7 @@ window.PORTFOLIO_DATA = {
       { type: 'video', id: 'waynex', tour: 'apply', bg: '#D8DDE4', fg: '#1C1D20', video: 'assets/waynex/apply.mp4', poster: 'assets/waynex/apply.webp', caption: '网申助手 · AI 一键填表', badge: 'LIVE DEMO' },
       { type: 'video', id: 'waynex', tour: 'mail', bg: '#1E2025', fg: '#FFFFFF', video: 'assets/waynex/mail.mp4', poster: 'assets/waynex/mail.webp', caption: '批量邮箱投递 · 人工确认门控', badge: '30万+ 投递' },
       { type: 'video', id: 'waynex', tour: 'progress', bg: '#E4E0D8', fg: '#1C1D20', video: 'assets/waynex/progress.mp4', poster: 'assets/waynex/progress.webp', caption: '投递进度看板 · 日程智能跟进', badge: '50.7% 代码' },
-      { type: 'image', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', src: 'assets/enterprise/eval-text-overview.png', caption: 'Enterprise Eval · 多模型评测与性能对比', badge: '+83.3% 提效' }
+      { type: 'video', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', video: 'assets/enterprise/preview.mp4?v=1', poster: 'assets/enterprise/eval-text-overview.png', caption: 'Enterprise Eval · 多模型评测与性能对比', badge: '+83.3% 提效' }
     ],
 
     aboutModal: {
@@ -1060,89 +1009,38 @@ window.PORTFOLIO_DATA = {
           { value: '200+', label: 'Monthly Automated Runs' }
         ],
         mediaShowcase: {
-          screenTours: {
-            kicker: 'KAITONG FINANCE · LLM BENCHMARK STUDIO',
-            title: 'From Concurrent Streaming Benchmarks to Audit Replay',
-            sub: 'Solo-shipped 12 full-stack modules spanning text generation, vision VLMs, and NER—handling 85% of the algorithm team’s daily evaluation workflows.',
+          playLabel: 'Watch demo',
+          fullDemoVideo: 'assets/enterprise/tour.mp4?v=1',
+          fullDemoPoster: 'assets/enterprise/eval-text-compare.png',
+          fullDemoKicker: 'PRODUCT FILM · 00:45',
+          fullDemoTitle: 'From Concurrent Benchmarks to Side-by-Side Replay',
+          fullDemoCaption: '',
+          fullDemoFootnote: 'Walkthrough recorded with public model endpoints and sanitized prompts; no proprietary enterprise data is shown.',
+          stackGallery: {
+            kicker: 'INTERFACE GALLERY',
+            title: 'Three Core Benchmark Workspaces',
             items: [
               {
-                id: 'overview',
-                tab: '01 Benchmark & Chart',
-                title: 'Concurrent multi-model streaming with auto TTFT ranking & 4-metric chart',
-                desc: 'Dispatches Qwen, Doubao, and self-hosted local models across parallel rounds, capturing real TTFT, total latency, Token/s throughput, and pass rate with best-in-class highlights.',
-                img: 'assets/enterprise/eval-text-overview.png',
-                caption: 'LLM Benchmark Studio — 4-Model Parallel Overview & Performance Chart'
-              },
-              {
                 id: 'compare',
-                tab: '02 Side-by-Side Diff',
-                title: 'Parallel cross-model output diffing for prompt & model selection',
-                desc: 'Filter freely by model and round to compare real reasoning chains, latency badges, and structural completeness side by side under identical system and user prompts.',
-                img: 'assets/enterprise/eval-text-compare.png',
-                caption: 'LLM Benchmark Studio — Side-by-Side Multi-Model Output Comparison'
+                title: 'Side-by-Side Multi-Model Output Comparison',
+                tag: 'COMPARE',
+                img: 'assets/enterprise/eval-text-compare.png'
               },
               {
                 id: 'rounds',
-                tab: '03 Per-Round Trace',
-                title: 'Per-round streaming inspection for latency variance & stability audits',
-                desc: 'Expand any model row to inspect every round’s streaming output, TTFT, total time, and throughput alongside automated consistency and completeness checks.',
-                img: 'assets/enterprise/eval-text-rounds.png',
-                caption: 'LLM Benchmark Studio — Expanded Per-Round Streaming Trace'
+                title: 'Per-Round Streaming Drill-Down & Stability Audit',
+                tag: 'DRILL-DOWN',
+                img: 'assets/enterprise/eval-text-rounds.png'
               },
               {
                 id: 'history',
-                tab: '04 Archive & Replay',
-                title: 'Persistent evaluation snapshots with one-click comparison replay',
-                desc: 'Archives model sets, round counts, and pass-rate summaries for every benchmark run so teams can revisit historical comparisons and export audit artifacts anytime.',
-                img: 'assets/enterprise/eval-text-history.png',
-                caption: 'LLM Benchmark Studio — Evaluation History & One-Click Replay'
+                title: 'Persistent Benchmark Snapshots & Instant Replay',
+                tag: 'ARCHIVE',
+                img: 'assets/enterprise/eval-text-history.png'
               }
             ]
-          },
-          adminShowcase: {
-            kicker: 'ARCHITECTURE · 12 FULL-STACK MODULES',
-            title: 'Side-by-Side Comparison Console & 12-Module Architecture',
-            desc: 'Abstracted cloud APIs and self-hosted inference behind one unified adapter layer—replacing manual scripts and spreadsheets with an interactive studio, alongside a hybrid customer support router.',
-            img: 'assets/enterprise/eval-text-compare.png',
-            caption: 'LLM Benchmark Studio — Multi-Model Side-by-Side Comparison View',
-            pillars: [
-              '01 Text Eval · Parallel SSE',
-              '02 Vision Eval · Multimodal VL',
-              '03 NER & Sentiment · Auto Dataset',
-              '04 4D Metrics · TTFT / TPS / Stability',
-              '05 Unified Adapter · 15+ Models',
-              '06 Support Router · Hybrid Fallback'
-            ]
           }
-        },
-        decisionsTitle: 'Three Key Engineering & Product Trade-offs',
-        decisions: [
-          {
-            num: '01',
-            title: 'Why build an internal eval studio instead of trusting public leaderboards?',
-            body: 'Public benchmarks miss domain-specific financial NER accuracy, multi-round output variance, and real TTFT under production prompts. Evaluating cloud and local models under one custom rubric makes model selection defensible.'
-          },
-          {
-            num: '02',
-            title: 'How to cut evaluation overhead by 83.3% and replace ad-hoc scripts?',
-            body: 'Unifying concurrent SSE streaming, fastest-first TTFT sorting, a 4-metric bar chart, side-by-side output diffing, and persistent replay history compressed half-day spreadsheet audits into one-minute workflows.'
-          },
-          {
-            num: '03',
-            title: 'How to balance LLM intelligence with strict financial support latency?',
-            body: 'Refactored customer support into an Intent + Deterministic Template + LLM Fallback hybrid router—slashing median response latency while focusing LLM compute on complex long-tail queries.'
-          }
-        ],
-        sections: [
-          {
-            heading: 'Kaitong Finance: Solo 0-1 LLM Evaluation Platform',
-            bullets: [
-              'Defined accuracy, consistency, latency, and stability frameworks; solo-shipped 12 full-stack modules.',
-              'Evaluated 15+ models across text, VLM, and NER—cutting evaluation effort by 83.3% and covering 85% of algorithm iterations.',
-              'Refactored support bot into Intent + Template + LLM Fallback hybrid routing.'
-            ]
-          }
-        ]
+        }
       },
       {
         id: 'vertical',
@@ -1196,7 +1094,7 @@ window.PORTFOLIO_DATA = {
       { type: 'video', id: 'waynex', tour: 'apply', bg: '#D8DDE4', fg: '#1C1D20', video: 'assets/waynex/apply.mp4', poster: 'assets/waynex/apply.webp', caption: 'Autofill · One-Click Portal Sync', badge: 'LIVE DEMO' },
       { type: 'video', id: 'waynex', tour: 'mail', bg: '#1E2025', fg: '#FFFFFF', video: 'assets/waynex/mail.mp4', poster: 'assets/waynex/mail.webp', caption: 'Batch Apply · Consent Gate', badge: '300K+ Sent' },
       { type: 'video', id: 'waynex', tour: 'progress', bg: '#E4E0D8', fg: '#1C1D20', video: 'assets/waynex/progress.mp4', poster: 'assets/waynex/progress.webp', caption: 'Pipeline · Kanban & Calendar', badge: '50.7% LOC' },
-      { type: 'image', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', src: 'assets/enterprise/eval-text-overview.png', caption: 'Enterprise Eval · LLM Benchmark Studio', badge: '+83.3% Eval' }
+      { type: 'video', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', video: 'assets/enterprise/preview.mp4?v=1', poster: 'assets/enterprise/eval-text-overview.png', caption: 'Enterprise Eval · LLM Benchmark Studio', badge: '+83.3% Eval' }
     ],
 
     aboutModal: {
