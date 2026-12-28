@@ -278,6 +278,12 @@ window.PORTFOLIO_DATA = {
           { value: '10W+', label: '抖音新号 3 日单条播放' }
         ],
         mediaShowcase: {
+          fullDemoVideo: 'assets/linco/linco-bridge-demo.mp4',
+          fullDemoPoster: 'assets/linco/linco-demo-poster.webp',
+          fullDemoKicker: 'LINCO BRIDGE · 实机演示 · 01:27',
+          fullDemoTitle: '电脑上开始的 Codex 任务，手机上接着做',
+          fullDemoCaption: '先在电脑上用 Codex 调研灵巧手，再用手机打开同一段对话。手机上发出追问，电脑上的 Codex 就会实时传回结果。',
+          playInView: true,
           mobileShowcase: {
             kicker: 'WECHAT MINI PROGRAM · UNIAPP',
             title: '微信小程序实机全链路交互',
@@ -315,33 +321,34 @@ window.PORTFOLIO_DATA = {
               }
             ]
           },
-          screenTours: {
+          scrollTour: {
             kicker: 'OPEN SOURCE · GITHUB & ECOSYSTEM',
-            title: '从 GitHub 开源桥接层到 AI 原生通讯网络',
-            sub: 'MIT 协议开源发布（lincotalk/linco-bridge，93 Stars · 8 Forks · 380 Commits），同步孵化 AI 原生 Agentic IM —— Linco Talk。',
+            title: '从开源桥接工具到 Linco Talk',
+            hint: '向下滚动浏览',
+            original: '查看高清原图',
             items: [
               {
                 id: 'github',
-                tab: '01 GitHub 开源仓库 (93★)',
-                title: 'lincotalk/linco-bridge · MIT 开源跨端桥接协议与全栈参考实现',
+                label: '01 GitHub 开源仓库 (93★)',
+                title: '从本机命令行到微信小程序',
                 desc: '包含 linco-bridge-connect CLI 守护进程、NestJS + WebSocket 桥接服务端与 UniApp 微信小程序/H5 客户端，380 次提交持续演进。',
-                img: 'assets/linco/github-repo.png',
+                img: 'assets/linco/github-repo.png', width: 2880, height: 1840,
                 caption: 'GitHub — lincotalk/linco-bridge (93 Stars · 8 Forks · 380 Commits · MIT)'
               },
               {
                 id: 'sync',
-                tab: '02 桌面与移动端实时同步',
-                title: '让项目对话在所有设备间自然流动 · 实时同步与移动续接',
+                label: '02 桌面与移动端实时同步',
+                title: '换一块屏幕，继续同一段对话',
                 desc: '桌面端 Codex / Claude Code 的长上下文与文件变更实时同步至手机端，外出途中也能继续审批权限、追问进展并归档会话。',
-                img: 'assets/linco/linco-bridge-hero.png',
+                img: 'assets/linco/linco-bridge-hero.png', width: 4096, height: 2305,
                 caption: 'Linco Bridge — 桌面端与移动端跨设备实时上下文同步'
               },
               {
                 id: 'lincotalk',
-                tab: '03 Linco Talk · Agentic IM',
-                title: 'Linco Talk — 连接人类与 Agent 的下一代 AI 原生通讯网络',
+                label: '03 Linco Talk · Agentic IM',
+                title: '让同事和 Agent 在同一段对话里协作',
                 desc: '以长期记忆与真实协作关系为底座，探索从传统人际聊天向「人类 + 多 Agent + 本地 CLI 工具」协同完成任务的新一代 IM 形态。',
-                img: 'assets/linco/official-site.png',
+                img: 'assets/linco/official-site.png', width: 2880, height: 1800,
                 caption: 'Linco Talk (www.lincotalk.com) — AI 原生 Agentic IM 官网'
               }
             ]
@@ -401,6 +408,110 @@ window.PORTFOLIO_DATA = {
               '自研 AI Skill 沉淀信息采集、来源核验、选题、图文视频与多平台适配流；公众号 9,000+ 粉、小红书 450+ 粉均获商业合作，Waynex 抖音新号 3 日内单条播放破 10 万。'
             ]
           }
+        ]
+      },
+      {
+        id: 'insightagent',
+        title: 'InsightAgent',
+        role: '小米 · AI 产品经理实习生',
+        workLabel: '小米 · 多智能体用户反馈分析平台',
+        scope: 'Product Design · Full-Stack · LangChain',
+        location: 'Beijing',
+        year: '2025–2026',
+        bg: '#DFEAE2',
+        fg: '#1C1D20',
+        screenshot: 'assets/insightagent/analysis.webp',
+        thumb: 'assets/insightagent/thumb.webp',
+        url: '',
+        summary: '在小米设计并开发多智能体分析平台，帮助产品经理从跨平台评论中识别问题、评估优先级，并起草可追溯的需求文档。',
+        kpis: [
+          { value: '4', label: '协作智能体 · 清洗到 PRD' },
+          { value: '3', label: '评分维度 · 痛点、场景与成本' },
+          { value: '14', label: '模拟采集批次 · 覆盖 3 个平台' },
+          { value: '1,080', label: '模拟评论 · 微博、B 站、小红书' }
+        ],
+        mediaShowcase: {
+          playLabel: '观看演示',
+          fullDemoVideo: 'assets/insightagent/tour.mp4',
+          fullDemoPoster: 'assets/insightagent/home.webp',
+          fullDemoKicker: 'PRODUCT DEMO · 00:19',
+          fullDemoTitle: '电话接通了，声音为什么还在电脑上？',
+          fullDemoCaption: '用耳机在手机和电脑间切换的例子，展示一条反馈如何写进需求文档。演示使用模拟评论和示例评分，不含小米内部数据。',
+          scrollTour: {
+            kicker: 'PRODUCT TOUR · FEEDBACK ANALYSIS',
+            title: '跨平台反馈分析与需求管理工作台',
+            items: [
+              {
+                id: 'collection',
+                label: '01 采集任务',
+                title: '按平台和批次管理采集任务',
+                desc: '按关键词或链接建立任务。每批记录保留来源、采集时间和状态，方便在同一范围内比较前后变化。',
+                img: 'assets/insightagent/collection.webp',
+                caption: 'InsightAgent · 采集 · 模拟数据'
+              },
+              {
+                id: 'analytics',
+                label: '02 反馈趋势',
+                title: '双设备切换慢，占全部反馈的 33.7%',
+                desc: '1,080 条模拟评论中，364 条提到了切换延迟。按平台和日期筛选，可以判断问题集中出现在哪个时段。',
+                img: 'assets/insightagent/analytics.webp',
+                caption: 'InsightAgent · 趋势 · 模拟数据'
+              },
+              {
+                id: 'detail',
+                label: '03 用户原话',
+                title: '同一句“切换慢”，背后有两种故障',
+                desc: '在 364 条相关反馈中，有人接通电话后听不到声音，也有人挂断后无法切回电脑会议。两种情况需要分别验证。',
+                img: 'assets/insightagent/detail.webp',
+                caption: 'InsightAgent · 原话 · 模拟数据'
+              },
+              {
+                id: 'analysis',
+                label: '04 问题优先级',
+                title: '从最近一批反馈中选出优先处理的问题',
+                desc: '在最近一批 124 条反馈中，42 条提到切换延迟。点开 4.21 分的示例结果，可以同时查看三项评分和对应原话。',
+                img: 'assets/insightagent/analysis.webp',
+                caption: 'InsightAgent · 优先级 · 模拟数据'
+              },
+              {
+                id: 'document',
+                label: '05 需求文档',
+                title: '把接听延迟写成可复测的验收条件',
+                desc: '示例草稿要求双设备连接时连续接听 20 次电话，至少 19 次在接通后 1 秒内听到对方声音。右侧保留了提出这项要求的依据。',
+                img: 'assets/insightagent/document.webp',
+                caption: 'InsightAgent · 需求文档 · 模拟数据'
+              },
+              {
+                id: 'home',
+                label: '06 工作台',
+                title: '从工作台找回每一次分析',
+                desc: '从工作台查看各平台的评论量变化，再从最近任务进入采集记录，或从分析摘要直接打开对应的需求文档。',
+                img: 'assets/insightagent/home.webp',
+                caption: 'InsightAgent · 工作台 · 模拟数据'
+              }
+            ],
+            hint: '向下滚动浏览',
+            original: '查看高清原图'
+          },
+          agentWorkflow: {
+            kicker: 'MULTI-AGENT WORKFLOW · LANGCHAIN',
+            title: '四个智能体如何协作起草需求',
+            desc: '我将分析拆成四步，每一步都保留可复核的结果。产品经理读到验收条件时，能沿着问题分类和评分找到最初的那条反馈。',
+            img: 'assets/insightagent/prd-detail.webp',
+            fullImage: 'assets/insightagent/document.webp',
+            highlights: [
+              { period: '01 · Data Agent', value: '结构化提取', sub: '保留设备、场景与原话' },
+              { period: '02 · Clus Agent', value: '归并同类问题', sub: '将不同表述归入“双设备切换慢”' },
+              { period: '03 · Score Agent', value: '评估优先级', sub: '结合痛点强度、场景价值与技术成本' },
+              { period: '04 · PRD Agent', value: '起草需求文档', sub: '写明触发场景、产品改动与验收方法' }
+            ]
+          }
+        },
+        decisionsTitle: '反馈分析平台的三个产品取舍',
+        decisions: [
+          { num: '01', title: '怎样区分问题变多和采集量变大？', body: '接入一个新平台，评论总量就可能翻倍。我在采集任务里保留来源、批次和时间，让评审人先限定相同渠道和时段，再比较问题占比。' },
+          { num: '02', title: '为什么按评论量排序会漏掉重要问题？', body: '这批数据里，左右耳耗电不均有 32 条反馈，低电提示太晚只有 9 条，后者的示例评分却更高。把痛点强度、场景价值和技术成本拆开看，评审时就能说清分歧在哪里。' },
+          { num: '03', title: '需求草稿为什么要和用户原话并排放？', body: '“手机上接通了，声音却还留在电脑上。”这句话指出了计时的起点。我把原话放在草稿旁边，评审时就能检查验收条件是否从接通那一刻开始计时。' }
         ]
       },
       {
@@ -576,7 +687,7 @@ window.PORTFOLIO_DATA = {
     galleryRow1: [
       { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.png', caption: 'Waynex · 首页与流光入口', badge: '12,673 用户' },
       { type: 'video', id: 'waynex', tour: 'ai', bg: '#1C1D20', fg: '#FFFFFF', video: 'assets/waynex/ai.mp4', poster: 'assets/waynex/ai.webp', caption: 'Personal Agent · 多轮决策对话', badge: 'LIVE DEMO' },
-      { type: 'video', id: 'waynex', tour: 'resume', bg: '#DDD7CE', fg: '#1C1D20', video: 'assets/waynex/resume.mp4', poster: 'assets/waynex/resume.webp', caption: '智能简历工作台 · AI 精修', badge: 'LIVE DEMO' },
+      { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4', poster: 'assets/insightagent/thumb.webp', caption: 'InsightAgent · 用户反馈分析', badge: 'XIAOMI' },
       { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.png', caption: 'Linco Bridge · 跨端本地 Agent 开源桥接', badge: '93★ OSS' }
     ],
     galleryRow2: [
@@ -595,7 +706,7 @@ window.PORTFOLIO_DATA = {
       honorsTitle: '核心奖项与知识产权（20+）',
       experiences: [
         { period: '2026.04 – 至今', company: '深圳大道云科技有限公司', role: 'AI 产品经理', desc: '主导 Waynex AI 求职平台（12,673 注册 / 30万+ 投递 / 50.7% 源码变更）、开源平台 Linco Bridge（93★ / 5 大社群）、Linco AI IM 及自研 AI Skill 自动化内容增长。' },
-        { period: '2025.10 – 2026.02', company: '小米科技有限责任公司', role: 'AI 产品经理（实习）', desc: '独立全栈交付趋势分析平台与测试辅助平台；结合 MiMo 大模型开发 Trend Agent，相关工作效率提升 90% 以上。' },
+        { period: '2025.10 – 2026.02', company: '小米科技有限责任公司', caseLabel: '查看 InsightAgent 用户反馈分析平台', caseId: 'insightagent', role: 'AI 产品经理（实习）', desc: '独立全栈交付趋势分析平台与测试辅助平台；结合 MiMo 大模型开发 Trend Agent，相关工作效率提升 90% 以上。' },
         { period: '2025.07 – 2025.10', company: '开通金融信息服务（北京）有限公司', role: 'AI 产品经理（实习）', desc: '0-1 独立全栈搭建 12 模块模型性能评测平台（15+ 模型 / 月均 200+ 任务 / 提效 83.3%）；重构企业智能客服路由策略。' },
         { period: '2024.09 – 2025.07', company: '北京市农林科学院（赵春江院士团队）', role: 'AI 产品经理（实习）', desc: '深度参与“奇稷”多模态农业大模型产品化、小汤山 UE5+LLM 数字孪生试点（省一等奖）及科技创新 2030 重大项目。' },
         { period: '2024.03 – 2024.06', company: '随机种子（北京）科技有限公司', role: 'AI 营销产品经理（实习）', desc: '基于 AutoGen 设计服装行业 Multi-Agent 自动化营销工作流，推动 MVP 落地，内容生产效率提升 25–30 倍。' },
@@ -889,6 +1000,12 @@ window.PORTFOLIO_DATA = {
           { value: '100K+', label: 'Douyin Views in 3 Days' }
         ],
         mediaShowcase: {
+          fullDemoVideo: 'assets/linco/linco-bridge-demo.mp4',
+          fullDemoPoster: 'assets/linco/linco-demo-poster.webp',
+          fullDemoKicker: 'LINCO BRIDGE · LIVE DEMO · 01:27',
+          fullDemoTitle: 'Pick up a desktop Codex task on your phone',
+          fullDemoCaption: 'Start researching robotic hands on a computer, then open the same conversation on a phone. Send a follow-up and watch Codex stream the results back from the desktop. Chinese audio and captions.',
+          playInView: true,
           mobileShowcase: {
             kicker: 'WECHAT MINI PROGRAM · UNIAPP',
             title: 'Live WeChat Mini Program Walkthrough',
@@ -926,33 +1043,34 @@ window.PORTFOLIO_DATA = {
               }
             ]
           },
-          screenTours: {
+          scrollTour: {
             kicker: 'OPEN SOURCE · GITHUB & ECOSYSTEM',
-            title: 'From MIT Open-Source Bridge to Agentic IM',
-            sub: 'Publicly released under MIT (lincotalk/linco-bridge · 93 Stars · 8 Forks · 380 Commits) alongside the incubation of Linco Talk — an AI-native Agentic IM.',
+            title: 'From an open-source bridge to Linco Talk',
+            hint: 'Scroll to explore',
+            original: 'Open full resolution',
             items: [
               {
                 id: 'github',
-                tab: '01 GitHub Repo (93★)',
-                title: 'lincotalk/linco-bridge · Open Bridge Layer & Reference Stack',
+                label: '01 GitHub Repo (93★)',
+                title: 'From a local CLI to WeChat',
                 desc: 'Ships the linco-connect CLI daemon, NestJS + WebSocket relay backend, and UniApp Mini Program / H5 frontend across 380 commits under the MIT license.',
-                img: 'assets/linco/github-repo.png',
+                img: 'assets/linco/github-repo.png', width: 2880, height: 1840,
                 caption: 'GitHub — lincotalk/linco-bridge (93 Stars · 8 Forks · 380 Commits · MIT)'
               },
               {
                 id: 'sync',
-                tab: '02 Cross-Device Sync',
-                title: 'Seamless Context Flow Between Desktop Agents & Mobile',
+                label: '02 Cross-Device Sync',
+                title: 'One conversation across devices',
                 desc: 'Streams live Codex and Claude Code sessions from desktop directly into mobile—keeping project threads, file edits, and approvals synchronized in real time.',
-                img: 'assets/linco/linco-bridge-hero.png',
+                img: 'assets/linco/linco-bridge-hero.png', width: 4096, height: 2305,
                 caption: 'Linco Bridge — Real-Time Desktop & Mobile Agent Context Sync'
               },
               {
                 id: 'lincotalk',
-                tab: '03 Linco Talk · AI IM',
-                title: 'Linco Talk — Next-Generation AI-Native Agentic IM',
+                label: '03 Linco Talk · AI IM',
+                title: 'Teams and agents in one conversation',
                 desc: 'Exploring an AI-native communication network built on persistent memory and real social graphs where humans, Agents, and local CLIs execute tasks together.',
-                img: 'assets/linco/official-site.png',
+                img: 'assets/linco/official-site.png', width: 2880, height: 1800,
                 caption: 'Linco Talk (www.lincotalk.com) — AI-Native Agentic IM'
               }
             ]
@@ -1012,6 +1130,110 @@ window.PORTFOLIO_DATA = {
               'Built reusable AI Skill content workflows achieving commercial sponsorships on WeChat (9,000+) & Xiaohongshu, plus 100K+ plays within 3 days on a new Douyin account.'
             ]
           }
+        ]
+      },
+      {
+        id: 'insightagent',
+        title: 'InsightAgent',
+        role: 'Xiaomi · AI Product Manager Intern',
+        workLabel: 'Xiaomi · Multi-agent feedback analysis',
+        scope: 'Product Design · Full-Stack · LangChain',
+        location: 'Beijing',
+        year: '2025–2026',
+        bg: '#DFEAE2',
+        fg: '#1C1D20',
+        screenshot: 'assets/insightagent/analysis.webp',
+        thumb: 'assets/insightagent/thumb.webp',
+        url: '',
+        summary: 'I designed and built a platform at Xiaomi that turns feedback from multiple channels into ranked product issues and draft requirements linked to the original comments.',
+        kpis: [
+          { value: '4', label: 'Agents from cleanup to PRD' },
+          { value: '3', label: 'Scoring factors' },
+          { value: '14', label: 'Demo batches across 3 channels' },
+          { value: '1,080', label: 'Simulated comments' }
+        ],
+        mediaShowcase: {
+          playLabel: 'Play demo',
+          fullDemoVideo: 'assets/insightagent/tour.mp4',
+          fullDemoPoster: 'assets/insightagent/home.webp',
+          fullDemoKicker: 'PRODUCT DEMO · 00:19',
+          fullDemoTitle: 'From an audio delay to an acceptance test',
+          fullDemoCaption: 'A call connects, but the headset still plays laptop audio. Follow the issue through ranking and drafting. All comments and scores are illustrative. No internal Xiaomi data is shown.',
+          scrollTour: {
+            kicker: 'PRODUCT TOUR · FEEDBACK ANALYSIS',
+            title: 'Feedback analysis and requirements',
+            items: [
+              {
+                id: 'collection',
+                label: '01 Collection',
+                title: 'Organize collection by source and batch',
+                desc: 'Start with a keyword or link. Each batch retains its source, time and status so comparisons cover the same channels.',
+                img: 'assets/insightagent/collection.webp',
+                caption: 'InsightAgent · Collection · Simulated data'
+              },
+              {
+                id: 'analytics',
+                label: '02 Trends',
+                title: 'Slow switching accounts for 33.7% of feedback',
+                desc: 'Of 1,080 sample comments, 364 mention slow switching. Filter by date and source to find when reports peaked.',
+                img: 'assets/insightagent/analytics.webp',
+                caption: 'InsightAgent · Trends · Simulated data'
+              },
+              {
+                id: 'detail',
+                label: '03 Evidence',
+                title: 'Two failures behind one label',
+                desc: 'The same label covers two moments. Audio may stay on the laptop when a call connects, or fail to return to a meeting when the call ends.',
+                img: 'assets/insightagent/detail.webp',
+                caption: 'InsightAgent · Evidence · Simulated data'
+              },
+              {
+                id: 'analysis',
+                label: '04 Priorities',
+                title: 'Rank issues within one batch',
+                desc: 'In the latest batch, 42 of 124 comments mention switching delays. Open the sample score of 4.21 to compare all three factors with the supporting comments.',
+                img: 'assets/insightagent/analysis.webp',
+                caption: 'InsightAgent · Priorities · Simulated data'
+              },
+              {
+                id: 'document',
+                label: '05 PRD',
+                title: 'Define a repeatable call test',
+                desc: 'The draft proposes 20 test calls with two devices connected. The caller should be audible within a second on at least 19 calls. Supporting comments stay in view.',
+                img: 'assets/insightagent/document.webp',
+                caption: 'InsightAgent · PRD · Simulated data'
+              },
+              {
+                id: 'home',
+                label: '06 Workspace',
+                title: 'Reopen a previous analysis',
+                desc: 'Review trends by channel, return to a collection task or jump straight from an analysis summary to its draft.',
+                img: 'assets/insightagent/home.webp',
+                caption: 'InsightAgent · Workspace · Simulated data'
+              }
+            ],
+            hint: 'Scroll to explore',
+            original: 'Open full resolution'
+          },
+          agentWorkflow: {
+            kicker: 'MULTI-AGENT WORKFLOW · LANGCHAIN',
+            title: 'How four agents draft a requirement',
+            desc: 'I split the analysis into four reviewable steps. A product manager can work back from the proposed test to the original comment.',
+            img: 'assets/insightagent/prd-detail.webp',
+            fullImage: 'assets/insightagent/document.webp',
+            highlights: [
+              { period: '01 · Data Agent', value: 'Extract context', sub: 'Keep devices, context and wording' },
+              { period: '02 · Clus Agent', value: 'Group reports', sub: 'Link reports of slow switching' },
+              { period: '03 · Score Agent', value: 'Rank issues', sub: 'Weigh severity, context and effort' },
+              { period: '04 · PRD Agent', value: 'Draft the PRD', sub: 'Specify the trigger, change and test' }
+            ]
+          }
+        },
+        decisionsTitle: 'Three product decisions behind InsightAgent',
+        decisions: [
+          { num: '01', title: 'Did the issue grow or did coverage change?', body: 'Adding a channel can double the comment count. I kept source, batch and time filters so reviewers can compare the share of an issue across equivalent samples.' },
+          { num: '02', title: 'Why look beyond comment counts?', body: 'Uneven battery drain drew 32 comments. Late battery warnings drew nine but ranked higher in the demo. Breaking the score into severity, context and engineering effort gives reviewers specific assumptions to challenge.' },
+          { num: '03', title: 'Why keep comments beside the draft?', body: '“I answered on my phone, but the audio stayed on my laptop.” That detail tells the reviewer exactly when to start the timer. I put the quote beside the draft so the proposed test can be checked against it.' }
         ]
       },
       {
@@ -1187,7 +1409,7 @@ window.PORTFOLIO_DATA = {
     galleryRow1: [
       { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.png', caption: 'Waynex · AI Native Hero', badge: '12,673 Users' },
       { type: 'video', id: 'waynex', tour: 'ai', bg: '#1C1D20', fg: '#FFFFFF', video: 'assets/waynex/ai.mp4', poster: 'assets/waynex/ai.webp', caption: 'Personal Agent · Decision Chat', badge: 'LIVE DEMO' },
-      { type: 'video', id: 'waynex', tour: 'resume', bg: '#DDD7CE', fg: '#1C1D20', video: 'assets/waynex/resume.mp4', poster: 'assets/waynex/resume.webp', caption: 'Resume Studio · AI Tailoring', badge: 'LIVE DEMO' },
+      { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4', poster: 'assets/insightagent/thumb.webp', caption: 'InsightAgent · Feedback to PRD', badge: 'XIAOMI' },
       { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.png', caption: 'Linco Bridge · Cross-Device Local Agent', badge: '93★ OSS' }
     ],
     galleryRow2: [
@@ -1206,7 +1428,7 @@ window.PORTFOLIO_DATA = {
       honorsTitle: 'Honors & Intellectual Property (20+)',
       experiences: [
         { period: '2026.04 – Present', company: 'Shenzhen Dadaoyun Technology', role: 'AI Product Manager', desc: 'Leading Waynex (12,673 users / 300K+ applications / 50.7% LOC), open-source Linco Bridge (93★ / 5 communities), Linco AI IM, and AI Skill growth workflows.' },
-        { period: '2025.10 – 2026.02', company: 'Xiaomi Corporation', role: 'AI Product Manager (Intern)', desc: 'Independently built full-stack QA trend & test platforms; developed MiMo-powered Trend Agent lifting workflow efficiency by 90%+.' },
+        { period: '2025.10 – 2026.02', company: 'Xiaomi Corporation', caseLabel: 'Explore InsightAgent', caseId: 'insightagent', role: 'AI Product Manager (Intern)', desc: 'Independently built full-stack QA trend & test platforms; developed MiMo-powered Trend Agent lifting workflow efficiency by 90%+.' },
         { period: '2025.07 – 2025.10', company: 'Kaitong Financial Information Service', role: 'AI Product Manager (Intern)', desc: 'Solo-shipped a 12-module LLM eval platform (15+ models / 200+ monthly tasks / +83.3% speed) and refactored hybrid customer support routing.' },
         { period: '2024.09 – 2025.07', company: 'Beijing Academy of Agriculture & Forestry Sciences', role: 'AI Product Manager (Intern)', desc: 'Academician Zhao Chunjiang’s team: QeeG multimodal Agri-LLM, UE5+LLM digital twin (Provincial 1st Prize), and STI 2030 AI Megaproject.' },
         { period: '2024.03 – 2024.06', company: 'Random Seed (Beijing) Technology', role: 'AI Marketing PM (Intern)', desc: 'Designed an AutoGen Multi-Agent apparel marketing workflow lifting content throughput 25–30×.' },

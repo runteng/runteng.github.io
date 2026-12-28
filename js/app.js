@@ -14,6 +14,8 @@
   if (!ALL_DATA) return;
 
   let lang = (() => {
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'zh' || requested === 'en') return requested;
     try { return localStorage.getItem('lrt-lang-v2') === 'zh' ? 'zh' : 'en'; } catch { return 'en'; }
   })();
   let currentRoute = parseHash();
@@ -74,7 +76,7 @@
   }
 
   window.addEventListener('wheel', (e) => {
-    if (prefersReducedMotion || isTouchDevice() || isNavOpen() || isTransitioning) return;
+    if (prefersReducedMotion || isTouchDevice() || isNavOpen() || isTransitioning || mediaLightbox?.classList.contains('is-open')) return;
     if (e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     let delta = e.deltaY;
@@ -101,12 +103,12 @@
     }
   }, { passive: true });
 
-  function scrollSmoothToElement(selector) {
+  function scrollSmoothToElement(selector, offset = 0) {
     const el = document.querySelector(selector);
     if (!el) return;
-    const destY = Math.max(0, Math.min(maxScrollY(), el.getBoundingClientRect().top + (window.scrollY || 0)));
+    const destY = Math.max(0, Math.min(maxScrollY(), el.getBoundingClientRect().top + (window.scrollY || 0) - offset));
     if (prefersReducedMotion || isTouchDevice()) {
-      window.scrollTo({ top: destY, behavior: 'smooth' });
+      window.scrollTo({ top: destY, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
     } else {
       targetScroll = destY;
       isWheelActive = true;
@@ -508,7 +510,7 @@
     const tourAttr = tile.tour ? ` data-tour-id="${tile.tour}"` : '';
     const routeAttr = ` data-route="/work/${tile.id}"`;
     if (tile.type === 'video') {
-      const mobilePosterOnly = isMobileDevice();
+      const mobilePosterOnly = isMobileDevice() || prefersReducedMotion;
       return `
         <a href="#/work/${tile.id}" class="gallery-tile is-media" style="background:${tile.bg}; color:${tile.fg};"${routeAttr}${tourAttr}>
           <div class="tile-media-frame">
@@ -625,7 +627,7 @@
               <li class="work-item" data-work-idx="${idx}">
                 <a href="#/work/${w.id}" class="work-row" data-route="/work/${w.id}">
                   <h3 class="work-title">${w.title}</h3>
-                  <span class="work-role">${w.role}</span>
+                  <span class="work-role">${w.workLabel || w.role}</span>
                 </a>
               </li>
             `).join('')}
@@ -657,6 +659,70 @@
     `;
   }
 
+  // Keep every step in reading order. Small screens and reduced motion use normal document flow.
+  function renderScrollTour(tour) {
+    return `
+      <section class="scroll-tour" id="scrollTour" aria-labelledby="tourHeading" style="--steps:${tour.items.length}">
+        <div class="tour-viewport">
+          <div class="container">
+            <header class="tour-heading">
+              <span class="micro-label">${tour.kicker}</span>
+              <h3 class="device-caption-title" id="tourHeading">${tour.title}</h3>
+            </header>
+            <div class="tour-track">
+              ${tour.items.map((item) => `
+                <article class="tour-step" data-step="${item.id}">
+                  <div class="tour-copy">
+                    <span class="tour-label">${item.label}</span>
+                    <h4>${item.title}</h4>
+                    <p class="device-caption-sub">${item.desc}</p>
+                    <a class="screen-original" href="${item.img}" target="_blank" rel="noopener">${tour.original} ↗</a>
+                  </div>
+                  <button type="button" class="admin-cockpit-stage js-zoomable" data-zoom-src="${item.img}" data-zoom-caption="${item.caption}">
+                    <img src="${item.img}" width="${item.width || 3600}" height="${item.height || 2250}" decoding="async" alt="${item.caption}" />
+                  </button>
+                </article>
+              `).join('')}
+            </div>
+            <div class="tour-status" aria-hidden="true">
+              <span class="mobile-reel-counter"><span class="reel-num-active">01</span> / ${String(tour.items.length).padStart(2, '0')}</span>
+              <div class="tour-meter"><div></div></div>
+              <span>${tour.hint} ↓</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // Only the page scrolls. A complete slide settles into place even if the wheel stops mid-step.
+  const wideTour = window.matchMedia('(min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+  let tourProgress = -1;
+  function updateScrollTour(tour) {
+    const slides = tour.getElementsByClassName('tour-step');
+    if (!wideTour.matches) {
+      if (tour.classList.contains('is-pinned')) {
+        tour.classList.remove('is-pinned');
+        for (const slide of slides) slide.inert = false;
+        delete tour.dataset.current;
+      }
+      return;
+    }
+    if (!tour.classList.contains('is-pinned')) tour.classList.add('is-pinned');
+    const bounds = tour.getBoundingClientRect();
+    const distance = Math.max(1, bounds.height - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -bounds.top / distance));
+    if (tourProgress === progress && tour.dataset.current !== undefined) return;
+    tourProgress = progress;
+    tour.querySelector('.tour-meter > div').style.transform = `scaleX(${progress})`;
+    const index = Math.round(progress * (slides.length - 1));
+    if (tour.dataset.current === String(index)) return;
+    tour.dataset.current = String(index);
+    tour.style.setProperty('--current', index);
+    tour.querySelector('.reel-num-active').textContent = String(index + 1).padStart(2, '0');
+    Array.from(slides).forEach((slide, i) => { slide.inert = i !== index; });
+  }
+
   function buildCaseHTML(workId) {
     const D = t();
     const idx = Math.max(0, D.works.findIndex((w) => w.id === workId));
@@ -674,6 +740,7 @@
     const orbAttrs = w.url ? 'target="_blank" rel="noopener noreferrer"' : 'download="栗润腾-AI产品经理简历.pdf"';
 
     const isShot = Boolean(w.screenshot);
+    const demo = ms?.playLabel;
     const heroMediaBlock = isShot
       ? `
         <div class="case-hero-media is-ui-stage">
@@ -696,11 +763,13 @@
 
     let deviceBlocksHTML = '';
     if (ms) {
+      const muteDemo = demo || (ms.playInView && !isMobileDevice() && !prefersReducedMotion);
       const firstTour = ms.tours && ms.tours[0];
       const firstScreen = ms.screenTours && ms.screenTours.items && ms.screenTours.items[0];
+      const proof = ms.engineeringProof || ms.agentWorkflow;
       deviceBlocksHTML = `
         ${ms.fullDemoVideo ? `
-        <!-- Block 1: Dark Cinema Theater Band (#0B0D14) — MacBook Pro 01:40 Full Walkthrough -->
+        <!-- Full product walkthrough -->
         <section class="block-device block-cinema">
           <div class="container medium">
             <div class="cinema-header">
@@ -708,11 +777,11 @@
               <h3 class="cinema-title">${ms.fullDemoTitle}</h3>
               <p class="cinema-sub">${ms.fullDemoCaption}</p>
             </div>
-            <div class="macbook-mockup">
+            <div class="macbook-mockup${ms.playInView ? ' recorded-demo' : ''}"${demo ? ' id="walkthrough"' : ''}>
               <div class="macbook-lid">
                 <div class="macbook-camera"></div>
                 <div class="macbook-screen">
-                  <video src="${ms.fullDemoVideo}" poster="${ms.fullDemoPoster}" controls preload="metadata" ${VIDEO_INLINE_ATTRS}></video>
+                  <video src="${ms.fullDemoVideo}" poster="${ms.fullDemoPoster}" controls aria-label="${ms.fullDemoTitle}" ${ms.playInView ? 'data-play-in-view' : ''} ${muteDemo ? 'muted' : ''} preload="${demo || ms.playInView ? 'none' : 'metadata'}" ${VIDEO_INLINE_ATTRS}></video>
                 </div>
               </div>
               <div class="macbook-base"></div>
@@ -721,8 +790,9 @@
         </section>
         ` : ''}
 
+        ${ms.scrollTour ? renderScrollTour(ms.scrollTour) : ''}
+
         ${firstScreen ? `
-        <!-- Block 1B: Dark Interactive Multi-Screen Retina Workbench Stage -->
         <section class="block-device block-cinema" id="screenTourStage">
           <div class="container">
             <div class="cinema-header">
@@ -730,20 +800,20 @@
               <h3 class="cinema-title">${ms.screenTours.title}</h3>
               <p class="cinema-sub">${ms.screenTours.sub}</p>
             </div>
-            <div class="screen-tour-bar" role="tablist">
+            <div class="screen-tour-bar" role="group" aria-label="${ms.screenTours.title}">
               ${ms.screenTours.items.map((item) => `
-                <button type="button" class="screen-tour-pill ${item.id === firstScreen.id ? 'is-active' : ''}" data-screen-switch="${item.id}">
+                <button type="button" class="screen-tour-pill ${item.id === firstScreen.id ? 'is-active' : ''}" data-screen-switch="${item.id}" aria-pressed="${item.id === firstScreen.id}">
                   ${item.tab}
                 </button>
               `).join('')}
             </div>
-            <div class="screen-tour-meta">
+            <div class="screen-tour-meta" aria-live="polite">
               <h4 id="screenTourTitle">${firstScreen.title}</h4>
               <p id="screenTourDesc">${firstScreen.desc}</p>
             </div>
-            <div class="screen-tour-frame js-zoomable" id="screenTourFrame" data-zoom-src="${firstScreen.img}" data-zoom-caption="${firstScreen.caption}">
+            <button type="button" class="screen-tour-frame js-zoomable" id="screenTourFrame" data-zoom-src="${firstScreen.img}" data-zoom-caption="${firstScreen.caption}">
               <img id="screenTourImg" src="${firstScreen.img}" alt="${firstScreen.caption}" />
-            </div>
+            </button>
           </div>
         </section>
         ` : ''}
@@ -944,17 +1014,17 @@
         </section>
         ` : ''}
 
-        ${ms.engineeringProof ? `
-        <!-- Block 6: Tinted Stage — Git Contribution Proof -->
+        ${proof ? `
+        <!-- Supporting evidence -->
         <section class="case-editorial-block is-tinted">
           <div class="container medium">
             <div class="git-proof-grid">
               <div class="git-proof-copy">
-                <span class="micro-label">${ms.engineeringProof.kicker}</span>
-                <h3 class="device-caption-title">${ms.engineeringProof.title}</h3>
-                <p class="device-caption-sub" style="margin-top:14px;">${ms.engineeringProof.desc}</p>
+                <span class="micro-label">${proof.kicker}</span>
+                <h3 class="device-caption-title">${proof.title}</h3>
+                <p class="device-caption-sub" style="margin-top:14px;">${proof.desc}</p>
                 <div class="git-proof-ledger">
-                  ${ms.engineeringProof.highlights.map((h) => `
+                  ${proof.highlights.map((h) => `
                     <div class="git-ledger-row">
                       <span class="git-ledger-period">${h.period}</span>
                       <div class="git-ledger-right">
@@ -965,8 +1035,8 @@
                   `).join('')}
                 </div>
               </div>
-              <div class="git-proof-card js-zoomable" data-zoom-src="${ms.engineeringProof.img}" data-zoom-caption="${ms.engineeringProof.title}">
-                <img src="${ms.engineeringProof.img}" alt="${ms.engineeringProof.title}" loading="lazy" />
+              <div class="git-proof-card js-zoomable" data-zoom-src="${proof.fullImage || proof.img}" data-zoom-caption="${proof.title}">
+                <img src="${proof.img}" alt="${proof.title}" loading="lazy" />
               </div>
             </div>
           </div>
@@ -1029,10 +1099,15 @@
                 <p class="case-manifesto">${w.summary}</p>
               </div>
               <div class="case-live-orb-wrap" id="caseLiveOrbParallax">
-                <a href="${orbHref}" ${orbAttrs} class="btn-round btn-blue btn-case-orb magnetic" data-strength="100" data-strength-text="50">
+                ${demo ? `
+                <button type="button" class="btn-round btn-blue btn-case-orb magnetic" data-strength="100" data-strength-text="50" id="playWalkthrough" aria-controls="walkthrough">
+                  <span class="btn-fill"></span>
+                  <span class="btn-text">${demo} ↓</span>
+                </button>
+                ` : `<a href="${orbHref}" ${orbAttrs} class="btn-round btn-blue btn-case-orb magnetic" data-strength="100" data-strength-text="50">
                   <span class="btn-fill"></span>
                   <span class="btn-text">${orbLabel}</span>
-                </a>
+                </a>`}
               </div>
             </div>
 
@@ -1095,7 +1170,7 @@
                 <div class="next-case-peek-card" style="background:${nextW.bg};">
                   <div class="next-case-peek-inner ${nextW.screenshot ? 'is-shot' : ''}" style="background:${nextPeekInnerBg}; color:${nextPeekInnerFg};">
                     ${nextW.screenshot
-                      ? `<img src="${nextW.screenshot}" alt="${nextW.title}" />`
+                      ? `<img src="${nextW.thumb || nextW.screenshot}" alt="${nextW.title}" />`
                       : `<span class="float-slide-tag">${nextW.previewTag}</span><div class="float-slide-stat">${nextW.previewStat}</div>`}
                   </div>
                 </div>
@@ -1186,7 +1261,7 @@
                     <span class="about-exp-company">${e.company}</span>
                     <span class="about-exp-role">${e.role}</span>
                   </div>
-                  <p class="about-exp-desc">${e.desc}</p>
+                  <p class="about-exp-desc">${e.desc}${e.caseId ? `<br><a class="experience-case" href="#/work/${e.caseId}" data-route="/work/${e.caseId}">${e.caseLabel} ↗</a>` : ''}</p>
                 </div>
               `).join('')}
             </div>
@@ -1222,10 +1297,23 @@
   function observeAutoVideos() {
     if (videoObserver) videoObserver.disconnect();
     const mobile = isMobileDevice();
-    const videos = Array.from(document.querySelectorAll(mobile ? 'video' : '.auto-play-video'));
+    const videos = Array.from(document.querySelectorAll(mobile ? 'video' : '.auto-play-video, [data-play-in-view]'));
     if (!videos.length || !('IntersectionObserver' in window)) return;
     videoObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
+        const video = entry.target;
+        if (video.hasAttribute('data-play-in-view')) {
+          // Respect manual pauses and never resume with sound on scroll.
+          if (!entry.isIntersecting) {
+            video.toggleAttribute('data-resume', !video.paused && video.muted);
+            video.pause();
+          } else if (!mobile && !prefersReducedMotion && entry.intersectionRatio >= 0.6 &&
+                     video.muted && (video.currentTime === 0 || video.hasAttribute('data-resume'))) {
+            video.removeAttribute('data-resume');
+            video.play().catch(() => {});
+          }
+          return;
+        }
         if (mobile) {
           // On mobile (esp. QQ/Quark/UC/X5 browsers), never hijack-autoplay; always pause when scrolled away
           if (!entry.isIntersecting && !entry.target.paused) entry.target.pause();
@@ -1234,7 +1322,7 @@
           else entry.target.pause();
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: videos.some(v => v.hasAttribute('data-play-in-view')) ? [0, 0.6] : 0.12 });
     videos.forEach((v) => videoObserver.observe(v));
   }
 
@@ -1280,7 +1368,7 @@
         <div class="float-slide" style="background:${w.bg};">
           <div class="float-slide-inner ${w.screenshot ? 'is-shot' : ''}" style="background:${innerBg}; color:${innerFg};">
             ${w.screenshot
-              ? `<img src="${w.screenshot}" alt="${w.title}" />`
+              ? `<img src="${w.thumb || w.screenshot}" alt="${w.title}" />`
               : `<span class="float-slide-tag">${w.previewTag}</span><div class="float-slide-stat">${w.previewStat}</div><span class="float-slide-sub">${w.previewSub}</span>`}
           </div>
         </div>
@@ -1320,6 +1408,26 @@
       }
     }
 
+    const tour = document.getElementById('scrollTour');
+    if (tour) updateScrollTour(tour);
+
+    const playDemo = document.getElementById('playWalkthrough');
+    if (playDemo) {
+      const video = document.querySelector('#walkthrough video');
+      playDemo.addEventListener('click', () => {
+        const laptop = document.getElementById('walkthrough');
+        // Keep the full heading in view when it fits, otherwise frame just the laptop.
+        const heading = laptop.previousElementSibling;
+        const headerHeight = laptop.offsetTop - heading.offsetTop;
+        const freeSpace = window.innerHeight - laptop.offsetHeight;
+        const inset = freeSpace >= headerHeight + 112
+          ? headerHeight + Math.min(96, Math.max(76, (freeSpace - headerHeight) / 2))
+          : Math.min(48, Math.max(0, freeSpace / 2));
+        scrollSmoothToElement('#walkthrough', inset);
+        video.play().catch(() => video.focus({ preventScroll: true }));
+      });
+    }
+
     // Bind Home Recent Work 3-layer hover
     const workList = document.getElementById('workList');
     if (workList) {
@@ -1351,8 +1459,9 @@
         if (!item) return;
         const stage = document.getElementById('screenTourStage');
         if (stage) {
-          stage.querySelectorAll('.screen-tour-pill').forEach((b) => {
+          stage.querySelectorAll('[data-screen-switch]').forEach((b) => {
             b.classList.toggle('is-active', b.dataset.screenSwitch === item.id);
+            b.setAttribute('aria-pressed', String(b.dataset.screenSwitch === item.id));
           });
         }
         const img = document.getElementById('screenTourImg');
@@ -1506,6 +1615,9 @@
         row2.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
       }
     }
+
+    const tour = document.getElementById('scrollTour');
+    if (tour) updateScrollTour(tour);
 
     // 5) Case Study header "Live site" blue orb subtle scroll float + vertical parallax media frames
     const caseOrb = document.getElementById('caseLiveOrbParallax');
@@ -1722,6 +1834,11 @@
 
   function toggleLang() {
     lang = lang === 'zh' ? 'en' : 'zh';
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    }
     try { localStorage.setItem('lrt-lang-v2', lang); } catch {}
     renderRoute();
   }
@@ -1776,7 +1893,7 @@
       targetScroll = destY;
       isWheelActive = true;
     } else {
-      window.scrollTo({ top: destY, behavior: 'smooth' });
+      window.scrollTo({ top: destY, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
     }
   }
 

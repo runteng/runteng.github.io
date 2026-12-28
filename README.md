@@ -6,6 +6,7 @@ Personal portfolio website showcasing shipped AI-native products, open-source ag
 - **Featured Case Studies**:
   - **Waynex** — AI-native campus career platform (`12,673` users, `300K+` applications, `50.7%` core codebase share)
   - **Linco Bridge** — Open-source cross-device local Agent bridge (`93★` MIT, WeChat Mini Program + Web + AI Skill growth)
+  - **InsightAgent** — Feedback analysis and PRD drafting at Xiaomi, illustrated with simulated data (`#/work/insightagent`)
   - **Enterprise Eval** — Kaitong Finance 12-module LLM Benchmark Studio (`+83.3%` eval speedup) & Xiaomi MiMo Trend Agent (`+90%` QA gain)
   - **Vertical AI & Lab** — Multimodal Agri-LLM ("QeeG"), National 1st Prize Medical AI, Embodied Robotics & 2 Invention Patents
 

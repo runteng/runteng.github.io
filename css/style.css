@@ -2967,3 +2967,107 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .gallery-row { grid-template-columns: 1fr; }
   .bottom-footer { flex-direction: column; align-items: flex-start; }
 }
+
+/* Product walkthrough and high-resolution stills */
+.experience-case { display:inline-block; margin-top:.4em; color:var(--color-accent-ink); }
+.experience-case:hover, .screen-original:hover { text-decoration:underline; text-underline-offset:4px; }
+.block-cinema:has(#walkthrough, .recorded-demo) .cinema-title { text-wrap: balance; }
+.block-cinema:has(#walkthrough, .recorded-demo) .micro-label { opacity: 1; color: #a6adbe; }
+#walkthrough { max-width: min(100%, 122vh); }
+/* Scroll through the product in one pass. */
+.scroll-tour {
+  --current: 0;
+  padding-block: clamp(56px, 9vh, 112px);
+}
+.tour-heading { margin-bottom: 2.5rem; }
+.tour-step {
+  display: grid;
+  gap: 1.5rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 2rem;
+}
+.tour-step + .tour-step { margin-top: clamp(48px, 8vh, 92px); }
+.tour-step .admin-cockpit-stage { display: block; }
+.tour-label {
+  color: var(--color-accent-ink);
+  font: 500 .86rem var(--font-mono);
+}
+.tour-copy h4 {
+  margin: .75em 0 .6em;
+  font-size: clamp(1.35rem, 2.05vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.tour-copy .screen-original {
+  display: inline-block;
+  color: var(--color-accent-ink);
+  margin-top: 1.2rem;
+  font-size: .86rem;
+}
+.tour-status { display: none; }
+
+.scroll-tour.is-pinned {
+  padding: 0;
+  height: calc(100vh + (var(--steps) - 1) * clamp(320px, 48vh, 560px));
+}
+.is-pinned .tour-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  align-content: center;
+  overflow: clip;
+}
+.is-pinned .container {
+  min-width: 0;
+  max-width: min(100em, 194vh);
+  clip-path: inset(-5rem calc(var(--container-padding) - 4rem));
+}
+.is-pinned .tour-heading {
+  margin: 0 0 clamp(28px, 5vh, 64px);
+  padding-right: 150px;
+}
+.is-pinned .tour-track {
+  display: flex;
+  transform: translate3d(calc(var(--current) * -120%), 0, 0);
+  transition: transform .48s cubic-bezier(.22, .72, .14, 1);
+}
+.is-pinned .tour-step {
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 26fr) minmax(0, 70fr);
+  gap: 4%;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  margin: 0 20% 0 0;
+}
+.is-pinned .tour-status {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(36px, 6vh, 74px);
+  color: #606572;
+  font-size: .84rem;
+}
+.tour-meter {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border);
+}
+.tour-meter > div {
+  height: 100%;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Preserve the original desktop capture and its burned-in subtitles. */
+.recorded-demo { max-width: min(100%, 121vh); }
+.recorded-demo .macbook-screen { aspect-ratio: 1844 / 1080; }
+.recorded-demo video { background: #000; }
+@media (max-width: 720px) {
+  .recorded-demo .macbook-lid { padding: 6px; border-radius: 10px; }
+  .recorded-demo .macbook-base, .recorded-demo .macbook-camera { display: none; }
+}
