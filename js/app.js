@@ -659,68 +659,68 @@
     `;
   }
 
-  // Keep every step in reading order. Small screens and reduced motion use normal document flow.
-  function renderScrollTour(tour) {
+  // Apple / Awwwards Sticky Full-Width Stacking Gallery (pure vertical wheel scroll, zero side-text clutter)
+  function renderStackGallery(sg) {
+    const total = String(sg.items.length).padStart(2, '0');
     return `
-      <section class="scroll-tour" id="scrollTour" aria-labelledby="tourHeading" style="--steps:${tour.items.length}">
-        <div class="tour-viewport">
-          <div class="container">
-            <header class="tour-heading">
-              <span class="micro-label">${tour.kicker}</span>
-              <h3 class="device-caption-title" id="tourHeading">${tour.title}</h3>
-            </header>
-            <div class="tour-track">
-              ${tour.items.map((item) => `
-                <article class="tour-step" data-step="${item.id}">
-                  <div class="tour-copy">
-                    <span class="tour-label">${item.label}</span>
-                    <h4>${item.title}</h4>
-                    <p class="device-caption-sub">${item.desc}</p>
-                    <a class="screen-original" href="${item.img}" target="_blank" rel="noopener">${tour.original} ↗</a>
+      <section class="stack-gallery-section" id="stackGallery">
+        <div class="container">
+          <div class="stack-gallery-head">
+            <span class="micro-label">${sg.kicker}</span>
+            <h2 class="stack-gallery-title">${sg.title}</h2>
+          </div>
+          <div class="stack-gallery-list">
+            ${sg.items.map((item, i) => `
+              <article class="stack-card" style="--stack-i:${i};">
+                <div class="stack-card-inner">
+                  <div class="stack-card-bar">
+                    <div class="stack-card-left">
+                      <span class="stack-card-num">${String(i + 1).padStart(2, '0')} / ${total}</span>
+                      <h3 class="stack-card-title">${item.title}</h3>
+                    </div>
+                    <span class="stack-card-tag">${item.tag}</span>
                   </div>
-                  <button type="button" class="admin-cockpit-stage js-zoomable" data-zoom-src="${item.img}" data-zoom-caption="${item.caption}">
-                    <img src="${item.img}" width="${item.width || 3600}" height="${item.height || 2250}" decoding="async" alt="${item.caption}" />
-                  </button>
-                </article>
-              `).join('')}
-            </div>
-            <div class="tour-status" aria-hidden="true">
-              <span class="mobile-reel-counter"><span class="reel-num-active">01</span> / ${String(tour.items.length).padStart(2, '0')}</span>
-              <div class="tour-meter"><div></div></div>
-              <span>${tour.hint} ↓</span>
-            </div>
+                  <div class="stack-card-media js-zoomable" data-zoom-src="${item.img}" data-zoom-caption="${item.title}">
+                    <img src="${item.img}" alt="${item.title}" loading="eager" decoding="async" />
+                  </div>
+                </div>
+              </article>
+            `).join('')}
           </div>
         </div>
       </section>
     `;
   }
 
-  // Only the page scrolls. A complete slide settles into place even if the wheel stops mid-step.
-  const wideTour = window.matchMedia('(min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
-  let tourProgress = -1;
-  function updateScrollTour(tour) {
-    const slides = tour.getElementsByClassName('tour-step');
-    if (!wideTour.matches) {
-      if (tour.classList.contains('is-pinned')) {
-        tour.classList.remove('is-pinned');
-        for (const slide of slides) slide.inert = false;
-        delete tour.dataset.current;
-      }
+  function updateStackGallery(galleryEl) {
+    const cards = Array.from(galleryEl.querySelectorAll('.stack-card'));
+    if (!cards.length) return;
+    if (window.innerWidth <= 900 || prefersReducedMotion) {
+      cards.forEach((c) => {
+        const inner = c.querySelector('.stack-card-inner');
+        if (inner) { inner.style.transform = ''; inner.style.filter = ''; }
+      });
       return;
     }
-    if (!tour.classList.contains('is-pinned')) tour.classList.add('is-pinned');
-    const bounds = tour.getBoundingClientRect();
-    const distance = Math.max(1, bounds.height - window.innerHeight);
-    const progress = Math.min(1, Math.max(0, -bounds.top / distance));
-    if (tourProgress === progress && tour.dataset.current !== undefined) return;
-    tourProgress = progress;
-    tour.querySelector('.tour-meter > div').style.transform = `scaleX(${progress})`;
-    const index = Math.round(progress * (slides.length - 1));
-    if (tour.dataset.current === String(index)) return;
-    tour.dataset.current = String(index);
-    tour.style.setProperty('--current', index);
-    tour.querySelector('.reel-num-active').textContent = String(index + 1).padStart(2, '0');
-    Array.from(slides).forEach((slide, i) => { slide.inert = i !== index; });
+    const vh = window.innerHeight || 900;
+    cards.forEach((card, i) => {
+      const inner = card.querySelector('.stack-card-inner');
+      if (!inner) return;
+      const next = cards[i + 1];
+      if (!next) {
+        inner.style.transform = 'scale(1)';
+        inner.style.filter = 'brightness(1)';
+        return;
+      }
+      const curTop = card.getBoundingClientRect().top;
+      const nextTop = next.getBoundingClientRect().top;
+      const gap = nextTop - curTop;
+      const overlap = Math.max(0, Math.min(1, 1 - gap / (vh * 0.72)));
+      const scale = 1 - overlap * 0.055;
+      const bright = 1 - overlap * 0.12;
+      inner.style.transform = `scale(${scale.toFixed(4)})`;
+      inner.style.filter = `brightness(${bright.toFixed(3)})`;
+    });
   }
 
   function buildCaseHTML(workId) {
@@ -775,7 +775,7 @@
             <div class="cinema-header">
               <span class="micro-label">${ms.fullDemoKicker}</span>
               <h3 class="cinema-title">${ms.fullDemoTitle}</h3>
-              <p class="cinema-sub">${ms.fullDemoCaption}</p>
+              ${ms.fullDemoCaption ? `<p class="cinema-sub">${ms.fullDemoCaption}</p>` : ''}
             </div>
             <div class="macbook-mockup${ms.playInView ? ' recorded-demo' : ''}"${demo ? ' id="walkthrough"' : ''}>
               <div class="macbook-lid">
@@ -786,11 +786,10 @@
               </div>
               <div class="macbook-base"></div>
             </div>
+            ${ms.fullDemoFootnote ? `<p class="cinema-footnote">${ms.fullDemoFootnote}</p>` : ''}
           </div>
         </section>
         ` : ''}
-
-        ${ms.scrollTour ? renderScrollTour(ms.scrollTour) : ''}
 
         ${firstScreen ? `
         <section class="block-device block-cinema" id="screenTourStage">
@@ -819,7 +818,7 @@
         ` : ''}
 
         ${ms.mobileShowcase ? `
-        <!-- Block 2: Apple / Awwwards Sticky Horizontal Scroll-Driven 6-iPhone Reel -->
+        <!-- Block 2: Apple / Awwwards Sticky Horizontal Scroll-Driven iPhone Reel + Floating Glass Dock -->
         <section class="mobile-scroll-stage" id="mobileScrollStage" data-reel-count="${ms.mobileShowcase.screens.length}">
           <div class="mobile-sticky-viewport">
             <div class="container">
@@ -829,20 +828,33 @@
                   <h3 class="mobile-reel-title">${ms.mobileShowcase.title}</h3>
                 </div>
                 <div class="mobile-reel-controls">
-                  <div class="mobile-reel-counter" aria-live="polite">
-                    <span class="reel-num-active" id="mobileReelCounter">01</span>
-                    <span class="reel-num-sep">/</span>
-                    <span class="reel-num-total">0${ms.mobileShowcase.screens.length}</span>
-                  </div>
-                  <div class="mobile-reel-arrows">
-                    <button type="button" class="reel-arrow-btn" data-reel-step="-1" aria-label="上一屏">←</button>
-                    <button type="button" class="reel-arrow-btn" data-reel-step="1" aria-label="下一屏">→</button>
+                  <div class="reel-stepper-pill" role="group" aria-label="${ms.mobileShowcase.title}">
+                    <button type="button" class="reel-step-btn is-disabled" id="mobileReelPrev" data-reel-step="-1" aria-label="上一屏">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M9.75 3.75L5.5 8L9.75 12.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                    <div class="reel-odometer" aria-live="polite">
+                      <span class="reel-digit-window">
+                        <span class="reel-digit-strip" id="mobileReelDigitStrip">
+                          ${ms.mobileShowcase.screens.map((_, i) => `<span>${String(i + 1).padStart(2, '0')}</span>`).join('')}
+                        </span>
+                      </span>
+                      <span class="reel-num-sep">/</span>
+                      <span class="reel-num-total">${String(ms.mobileShowcase.screens.length).padStart(2, '0')}</span>
+                    </div>
+                    <button type="button" class="reel-step-btn" id="mobileReelNext" data-reel-step="1" aria-label="下一屏">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M6.25 3.75L10.5 8L6.25 12.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="mobile-reel-window" id="mobileReelWindow">
+              <div class="mobile-stage-aura" id="mobileStageAura" aria-hidden="true"></div>
               <div class="mobile-reel-track" id="mobileReelTrack">
                 ${ms.mobileShowcase.screens.map((sc, i) => `
                   <article class="mobile-reel-card ${i === 0 ? 'is-focused' : ''}" data-reel-idx="${i}">
@@ -872,15 +884,23 @@
 
             <div class="container">
               <div class="mobile-reel-foot">
-                <div class="mobile-reel-progress-bar" aria-hidden="true">
-                  <div class="mobile-reel-progress-fill" id="mobileReelProgress"></div>
-                </div>
-                <div class="mobile-reel-tabs" role="tablist">
-                  ${ms.mobileShowcase.screens.map((sc, i) => `
-                    <button type="button" class="mobile-reel-tab ${i === 0 ? 'is-active' : ''}" data-reel-goto="${i}">
-                      ${sc.shortTab}
-                    </button>
-                  `).join('')}
+                <div class="reel-dock-wrap">
+                  <div class="reel-dock" id="mobileReelDock" role="tablist" aria-label="${ms.mobileShowcase.title}">
+                    <div class="reel-dock-pill" id="mobileReelDockPill" aria-hidden="true">
+                      <span class="reel-dock-pill-glow"></span>
+                    </div>
+                    ${ms.mobileShowcase.screens.map((sc, i) => {
+                      const m = String(sc.shortTab || '').match(/^(\d{2})\s+(.*)$/);
+                      const tabNum = m ? m[1] : String(i + 1).padStart(2, '0');
+                      const tabLabel = m ? m[2] : sc.shortTab;
+                      return `
+                        <button type="button" class="reel-dock-tab ${i === 0 ? 'is-active' : ''}" data-reel-goto="${i}" role="tab" aria-selected="${i === 0}">
+                          <span class="reel-dock-num">${tabNum}</span>
+                          <span class="reel-dock-label">${tabLabel}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
                 </div>
               </div>
             </div>
@@ -981,8 +1001,10 @@
         </section>
         ` : ''}
 
+        ${ms.stackGallery ? renderStackGallery(ms.stackGallery) : ''}
+
         ${ms.ossExperience ? `
-        <!-- Block 5C: Cool Mist Tinted Stage — Open-Source Links, 6 Pillars & Scannable WeChat Mini Program QR -->
+        <!-- Block 5C: Open-Source Links, 6 Pillars & Scannable WeChat Mini Program QR -->
         <section class="block-admin-cockpit is-tinted">
           <div class="container medium">
             <div class="oss-experience-grid">
@@ -1004,7 +1026,7 @@
               </div>
               <div class="oss-qr-card">
                 <div class="oss-qr-img-wrap js-zoomable" data-zoom-src="${ms.ossExperience.qrImg}" data-zoom-caption="${ms.ossExperience.qrTitle}">
-                  <img src="${ms.ossExperience.qrImg}" alt="${ms.ossExperience.qrTitle}" loading="lazy" />
+                  <img src="${ms.ossExperience.qrImg}" alt="${ms.ossExperience.qrTitle}" loading="eager" decoding="async" />
                 </div>
                 <div class="oss-qr-title">${ms.ossExperience.qrTitle}</div>
                 <p class="oss-qr-sub">${ms.ossExperience.qrSub}</p>
@@ -1069,7 +1091,8 @@
           </div>
         </section>
       `
-      : `
+      : (w.sections && w.sections.length
+        ? `
         <section class="case-editorial-block">
           <div class="container medium">
             <div class="case-story-rows">
@@ -1085,7 +1108,8 @@
             </div>
           </div>
         </section>
-      `;
+      `
+        : '');
 
     return `
       <div class="case-page">
@@ -1151,6 +1175,14 @@
         ${deviceBlocksHTML}
 
         ${closingEditorialHTML}
+
+        ${w.complianceNote ? `
+        <aside class="case-compliance-bar" aria-label="Compliance notice">
+          <div class="container medium">
+            <p class="case-compliance-note">${w.complianceNote}</p>
+          </div>
+        </aside>
+        ` : ''}
       </div>
 
       <!-- 1:1 Dennis Curved Dark "Next Case" Peek Footer -->
@@ -1408,8 +1440,8 @@
       }
     }
 
-    const tour = document.getElementById('scrollTour');
-    if (tour) updateScrollTour(tour);
+    const stackGal = document.getElementById('stackGallery');
+    if (stackGal) updateStackGallery(stackGal);
 
     const playDemo = document.getElementById('playWalkthrough');
     if (playDemo) {
@@ -1475,9 +1507,57 @@
       });
     });
 
-    // Bind Mobile Horizontal Reel native swipe sync (<= 1024px)
+    // Bind Mobile Horizontal Reel native swipe sync (<= 1024px) & interactive dock scrubbing
     const reelWin = document.getElementById('mobileReelWindow');
     const reelStageEl = document.getElementById('mobileScrollStage');
+    const reelDockEl = document.getElementById('mobileReelDock');
+    if (reelStageEl) {
+      // Position liquid pill immediately on mount & after fonts/resize settle
+      requestAnimationFrame(() => updateMobileReelControls(reelStageEl, 0, parseInt(reelStageEl.dataset.reelCount || '5', 10), false));
+    }
+    if (reelDockEl && reelStageEl) {
+      let draggingDock = false;
+      let dockStartX = 0;
+      let dockMoved = false;
+      const scrubToClientX = (clientX) => {
+        const tabs = Array.from(reelDockEl.querySelectorAll('.reel-dock-tab'));
+        if (tabs.length < 2) return;
+        const firstR = tabs[0].getBoundingClientRect();
+        const lastR = tabs[tabs.length - 1].getBoundingClientRect();
+        const minX = firstR.left + firstR.width / 2;
+        const maxX = lastR.left + lastR.width / 2;
+        const ratio = Math.max(0, Math.min(1, (clientX - minX) / Math.max(1, maxX - minX)));
+        scrollMobileReelToRatio(ratio);
+      };
+      reelDockEl.addEventListener('pointerdown', (e) => {
+        if (window.innerWidth <= 1024 || e.button !== 0) return;
+        draggingDock = true;
+        dockMoved = false;
+        dockStartX = e.clientX;
+        reelDockEl.setPointerCapture(e.pointerId);
+      });
+      reelDockEl.addEventListener('pointermove', (e) => {
+        if (!draggingDock) return;
+        if (!dockMoved && Math.abs(e.clientX - dockStartX) > 6) {
+          dockMoved = true;
+          reelDockEl.classList.add('is-scrubbing');
+        }
+        if (dockMoved) scrubToClientX(e.clientX);
+      });
+      const endDockDrag = (e) => {
+        if (!draggingDock) return;
+        draggingDock = false;
+        reelDockEl.classList.remove('is-scrubbing');
+        if (reelDockEl.hasPointerCapture && reelDockEl.hasPointerCapture(e.pointerId)) {
+          reelDockEl.releasePointerCapture(e.pointerId);
+        }
+        if (dockMoved) {
+          reelDockEl.dataset.suppressClickUntil = String(Date.now() + 120);
+        }
+      };
+      reelDockEl.addEventListener('pointerup', endDockDrag);
+      reelDockEl.addEventListener('pointercancel', endDockDrag);
+    }
     if (reelWin && reelStageEl) {
       let swipeRaf = 0;
       reelWin.addEventListener('scroll', () => {
@@ -1497,14 +1577,7 @@
           });
           reelStageEl.dataset.activeIdx = String(bestIdx);
           cards.forEach((c, i) => c.classList.toggle('is-focused', i === bestIdx));
-          const counterEl = document.getElementById('mobileReelCounter');
-          if (counterEl) counterEl.textContent = String(bestIdx + 1).padStart(2, '0');
-          const fillEl = document.getElementById('mobileReelProgress');
-          const prog = cards.length > 1 ? bestIdx / (cards.length - 1) : 1;
-          if (fillEl) fillEl.style.transform = `scaleX(${(0.06 + prog * 0.94).toFixed(4)})`;
-          reelStageEl.querySelectorAll('.mobile-reel-tab').forEach((tab, i) => {
-            tab.classList.toggle('is-active', i === bestIdx);
-          });
+          updateMobileReelControls(reelStageEl, bestIdx, cards.length, true);
         });
       }, { passive: true });
     }
@@ -1616,8 +1689,8 @@
       }
     }
 
-    const tour = document.getElementById('scrollTour');
-    if (tour) updateScrollTour(tour);
+    const stackGal = document.getElementById('stackGallery');
+    if (stackGal) updateStackGallery(stackGal);
 
     // 5) Case Study header "Live site" blue orb subtle scroll float + vertical parallax media frames
     const caseOrb = document.getElementById('caseLiveOrbParallax');
@@ -1636,16 +1709,27 @@
         }
       });
 
-      // 5b) Apple / Awwwards Sticky Horizontal Scroll-Driven 6-iPhone Reel
+      // 5b) Apple / Awwwards Sticky Horizontal Scroll-Driven iPhone Reel + Entry/Exit Dwell + Crisp 1:1 Focus + Liquid Dock
       const reelStage = document.getElementById('mobileScrollStage');
       const reelTrack = document.getElementById('mobileReelTrack');
       if (reelStage && reelTrack) {
+        const REEL_DWELL = 0.12;
         const sRect = reelStage.getBoundingClientRect();
         const scrollable = Math.max(1, reelStage.offsetHeight - vh);
-        const prog = Math.max(0, Math.min(1, -sRect.top / scrollable));
+        const rawProg = Math.max(0, Math.min(1, -sRect.top / scrollable));
+        const prog = Math.max(0, Math.min(1, (rawProg - REEL_DWELL) / (1 - REEL_DWELL * 2)));
+
+        // Subtle aura breathing during entry/exit dwell (never scale the phone itself so text & UI stay 1:1 razor sharp)
+        let auraScale = 1;
+        if (rawProg < REEL_DWELL) {
+          auraScale = 0.92 + (rawProg / REEL_DWELL) * 0.08;
+        } else if (rawProg > 1 - REEL_DWELL) {
+          auraScale = 1 - ((rawProg - (1 - REEL_DWELL)) / REEL_DWELL) * 0.08;
+        }
+
         const maxShift = Math.max(0, reelTrack.scrollWidth - window.innerWidth);
         const shiftX = Math.round(prog * maxShift);
-        reelTrack.style.transform = `translate3d(${-shiftX}px, 0, 0)`;
+        reelTrack.style.transform = shiftX === 0 ? 'none' : `translateX(${-shiftX}px)`;
 
         const cards = reelTrack.querySelectorAll('.mobile-reel-card');
         const count = cards.length;
@@ -1654,24 +1738,31 @@
         reelStage.dataset.activeIdx = String(activeIdx);
 
         cards.forEach((card, i) => {
-          const dist = Math.abs(i - activeFloat);
-          const focus = Math.max(0, 1 - dist * 0.65);
-          const scale = 0.90 + focus * 0.10;
-          const liftY = Math.round((1 - focus) * 20);
-          const opa = 0.45 + focus * 0.55;
-          card.style.transform = `translate3d(0, ${liftY}px, 0) scale(${scale.toFixed(4)})`;
-          card.style.opacity = opa.toFixed(3);
+          const signedDist = i - activeFloat;
+          const absDist = Math.abs(signedDist);
+          // Snap centered active phone to transform: none so Chromium renders native HiDPI text & Retina UI with zero 3D texture blur
+          if (absDist < 0.025) {
+            card.style.transform = 'none';
+            card.style.opacity = '1';
+          } else {
+            const focus = Math.max(0, 1 - absDist * 0.62);
+            const scale = 0.89 + focus * 0.11;
+            const liftY = Math.round((1 - focus) * 18);
+            const rotY = Math.max(-10, Math.min(10, -signedDist * 5.2));
+            const opa = 0.42 + focus * 0.58;
+            card.style.transform = `perspective(1400px) translate3d(0, ${liftY}px, 0) scale(${scale.toFixed(4)}) rotateY(${rotY.toFixed(2)}deg)`;
+            card.style.opacity = opa.toFixed(3);
+          }
           card.classList.toggle('is-focused', i === activeIdx);
         });
 
-        const counterEl = document.getElementById('mobileReelCounter');
-        if (counterEl) counterEl.textContent = String(activeIdx + 1).padStart(2, '0');
-        const fillEl = document.getElementById('mobileReelProgress');
-        if (fillEl) fillEl.style.transform = `scaleX(${(0.06 + prog * 0.94).toFixed(4)})`;
+        const aura = document.getElementById('mobileStageAura');
+        if (aura) {
+          const auraX = (prog - 0.5) * 48;
+          aura.style.transform = `translate3d(calc(-50% + ${auraX.toFixed(1)}px), -50%, 0) scale(${auraScale.toFixed(3)})`;
+        }
 
-        reelStage.querySelectorAll('.mobile-reel-tab').forEach((tab, i) => {
-          tab.classList.toggle('is-active', i === activeIdx);
-        });
+        updateMobileReelControls(reelStage, activeFloat, count, false);
       }
     }
 
@@ -1874,6 +1965,75 @@
     showToast(msg);
   }
 
+  function updateMobileReelControls(reelStage, activeFloat, count, centerTabOnMobile) {
+    const clampedFloat = Math.max(0, Math.min(Math.max(0, count - 1), activeFloat));
+    const activeIdx = Math.round(clampedFloat);
+
+    // 1) Odometer vertical rolling digits
+    const digitStrip = document.getElementById('mobileReelDigitStrip');
+    if (digitStrip) {
+      digitStrip.style.transform = `translate3d(0, ${-activeIdx * 20}px, 0)`;
+    }
+    const prevBtn = document.getElementById('mobileReelPrev');
+    const nextBtn = document.getElementById('mobileReelNext');
+    if (prevBtn) prevBtn.classList.toggle('is-disabled', activeIdx <= 0);
+    if (nextBtn) nextBtn.classList.toggle('is-disabled', activeIdx >= count - 1);
+
+    // 2) Liquid sliding pill inside floating frosted glass dock
+    const dock = document.getElementById('mobileReelDock');
+    const pill = document.getElementById('mobileReelDockPill');
+    if (!dock) return;
+    const tabs = Array.from(dock.querySelectorAll('.reel-dock-tab'));
+    if (!tabs.length) return;
+
+    tabs.forEach((tab, i) => {
+      const isAct = i === activeIdx;
+      tab.classList.toggle('is-active', isAct);
+      tab.setAttribute('aria-selected', String(isAct));
+    });
+
+    if (pill) {
+      const i0 = Math.floor(clampedFloat);
+      const i1 = Math.min(tabs.length - 1, i0 + 1);
+      const frac = clampedFloat - i0;
+      const eased = frac < 0.5 ? 2 * frac * frac : 1 - Math.pow(-2 * frac + 2, 2) / 2;
+      const t0 = tabs[i0];
+      const t1 = tabs[i1];
+      if (t0 && t1) {
+        const left = t0.offsetLeft + (t1.offsetLeft - t0.offsetLeft) * eased;
+        const width = t0.offsetWidth + (t1.offsetWidth - t0.offsetWidth) * eased;
+        const stretch = Math.sin(frac * Math.PI) * 6;
+        pill.style.transform = `translate3d(${(left - stretch * 0.5).toFixed(1)}px, 0, 0)`;
+        pill.style.width = `${(width + stretch).toFixed(1)}px`;
+        pill.style.opacity = '1';
+      }
+    }
+
+    if (centerTabOnMobile && tabs[activeIdx]) {
+      const tEl = tabs[activeIdx];
+      const targetLeft = tEl.offsetLeft - (dock.clientWidth - tEl.offsetWidth) / 2;
+      dock.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  }
+
+  function scrollMobileReelToRatio(ratio) {
+    const stage = document.getElementById('mobileScrollStage');
+    if (!stage) return;
+    const REEL_DWELL = 0.12;
+    const clampedRatio = Math.max(0, Math.min(1, ratio));
+    const mappedRatio = REEL_DWELL + clampedRatio * (1 - REEL_DWELL * 2);
+    const vh = window.innerHeight || 800;
+    const stageTop = stage.getBoundingClientRect().top + (window.scrollY || 0);
+    const scrollable = Math.max(1, stage.offsetHeight - vh);
+    const destY = Math.max(0, Math.min(maxScrollY(), stageTop + mappedRatio * scrollable));
+    if (!prefersReducedMotion && !isTouchDevice()) {
+      targetScroll = destY;
+      isWheelActive = true;
+    } else {
+      window.scrollTo({ top: destY, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
+    }
+  }
+
   function scrollMobileReelToIndex(idx) {
     const stage = document.getElementById('mobileScrollStage');
     if (!stage) return;
@@ -1884,23 +2044,19 @@
       if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       return;
     }
-    const vh = window.innerHeight || 800;
-    const stageTop = stage.getBoundingClientRect().top + (window.scrollY || 0);
-    const scrollable = Math.max(1, stage.offsetHeight - vh);
     const ratio = count > 1 ? clamped / (count - 1) : 0;
-    const destY = Math.max(0, Math.min(maxScrollY(), stageTop + ratio * scrollable));
-    if (!prefersReducedMotion && !isTouchDevice()) {
-      targetScroll = destY;
-      isWheelActive = true;
-    } else {
-      window.scrollTo({ top: destY, behavior: prefersReducedMotion ? 'instant' : 'smooth' });
-    }
+    scrollMobileReelToRatio(ratio);
   }
 
   document.addEventListener('click', (e) => {
     // -1) Mobile Horizontal Reel controls (tabs, prev/next arrows, clicking side phone to focus vs centered phone to zoom)
     const reelGoto = e.target.closest('[data-reel-goto]');
     if (reelGoto) {
+      const dock = document.getElementById('mobileReelDock');
+      if (dock && Number(dock.dataset.suppressClickUntil || 0) > Date.now()) {
+        e.preventDefault();
+        return;
+      }
       e.preventDefault();
       scrollMobileReelToIndex(parseInt(reelGoto.dataset.reelGoto || '0', 10));
       return;

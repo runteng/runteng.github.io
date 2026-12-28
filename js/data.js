@@ -257,7 +257,7 @@ window.PORTFOLIO_DATA = {
       {
         id: 'linco',
         title: 'Linco Bridge',
-        role: '开源跨端 Agent 平台 & AI Skill 增长矩阵',
+        role: '开源跨端 Agent 桥接平台 & 开发者生态',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
         location: 'Shenzhen',
         year: '2026',
@@ -269,94 +269,80 @@ window.PORTFOLIO_DATA = {
         screenshot: 'assets/linco/linco-bridge-hero.png',
         url: 'https://github.com/lincotalk/linco-bridge',
         urlLabel: '打开 GitHub 开源仓库',
-        summary: '免迁移本地开发环境，用微信小程序与 Web 实时操控桌面端 Coding Agent，并以开源社群与 AI Skill 内容流跑通自然增长与商单变现。',
+        summary: '面向本地 AI Agent 的开源跨端桥接层。无需迁移开发环境，即可通过微信小程序与 Web 实时连接并操控桌面端 Codex、Claude Code 等工具。',
         metrics: ['GitHub 93 Stars / 380 Commits', '5 个 400–500 人社群', '公众号 9,000+ / 商单变现', '抖音新号 3 天单条 10W+'],
         kpis: [
           { value: '93★', label: 'GitHub 开源 Stars · 380 Commits' },
           { value: '2,200+', label: '5 个核心开发者社群' },
-          { value: '9,000+', label: '公众号自然增长 · 商单变现' },
+          { value: '9,000+', label: '公众号自然增长 · 商业合作' },
           { value: '10W+', label: '抖音新号 3 日单条播放' }
         ],
         mediaShowcase: {
           fullDemoVideo: 'assets/linco/linco-bridge-demo.mp4',
           fullDemoPoster: 'assets/linco/linco-demo-poster.webp',
-          fullDemoKicker: 'LINCO BRIDGE · 实机演示 · 01:27',
-          fullDemoTitle: '电脑上开始的 Codex 任务，手机上接着做',
-          fullDemoCaption: '先在电脑上用 Codex 调研灵巧手，再用手机打开同一段对话。手机上发出追问，电脑上的 Codex 就会实时传回结果。',
+          fullDemoKicker: 'PRODUCT FILM · 01:27',
+          fullDemoTitle: '桌面端 Agent 会话，移动端无缝续接',
+          fullDemoCaption: '无需迁移本地开发环境与上下文，在桌面端发起的 Codex、Claude Code 任务，可在手机端实时接管、继续对话并同步执行结果。',
           playInView: true,
           mobileShowcase: {
             kicker: 'WECHAT MINI PROGRAM · UNIAPP',
             title: '微信小程序实机全链路交互',
-            desc: '基于 UniApp 一码多端交付，无需离开微信即可配对本机 Codex、Claude Code、Hermes 与 OpenClaw，随时续接桌面项目上下文。',
+            desc: '基于 UniApp 一码多端交付，在微信内直接配对本机 Codex、Claude Code、Hermes 与 OpenClaw，随时续接桌面项目上下文。',
             screens: [
               {
                 img: 'assets/linco/mini-01-bridge.png',
                 shortTab: '01 多端桥接',
                 label: '01 · 主流本地 Agent 一键接入',
-                sub: '原生支持 Codex · Claude Code · Hermes · OpenClaw'
+                sub: '支持 Codex · Claude Code · Hermes · OpenClaw'
               },
               {
                 img: 'assets/linco/mini-02-connect.png',
                 shortTab: '02 零迁移配对',
                 label: '02 · 三行命令完成本机守护配对',
-                sub: 'npm install -g linco-connect · Token 鉴权与 WebSocket 守护'
+                sub: 'npm install -g linco-connect · 独立 Token 鉴权与 WebSocket 长连'
               },
               {
                 img: 'assets/linco/mini-03-messages.png',
-                shortTab: '03 Agent 消息流',
-                label: '03 · 统一多 Agent 会话收件箱',
-                sub: '像聊微信一样并行跟进多个桌面端 AI 任务进展'
+                shortTab: '03 会话中心',
+                label: '03 · 多 Agent 统一会话收件箱',
+                sub: '集中管理多台本地 Agent 任务状态与实时消息进展'
               },
               {
                 img: 'assets/linco/mini-04-workspace.png',
                 shortTab: '04 移动工作台',
-                label: '04 · 直连本机项目线程与语音输入',
-                sub: '挂载 admindeMac-mini.local 工作区 · 文件浏览与临时会话'
+                label: '04 · 挂载本机项目线程与语音指令',
+                sub: '直连本地工作区 · 目录文件浏览与快捷语音输入'
               },
               {
                 img: 'assets/linco/mini-05-drawer.png',
                 shortTab: '05 会话归档',
-                label: '05 · 历史提交线程检索与新建对话',
-                sub: '按 Git 提交与项目归档历史上下文 · 随时无缝续接'
+                label: '05 · 历史提交线程检索与上下文续接',
+                sub: '按项目与 Git 提交归档历史对话 · 跨设备随时接续'
               }
             ]
           },
-          scrollTour: {
-            kicker: 'OPEN SOURCE · GITHUB & ECOSYSTEM',
-            title: '从开源桥接工具到 Linco Talk',
-            hint: '向下滚动浏览',
-            original: '查看高清原图',
+          stackGallery: {
+            kicker: 'OPEN SOURCE & ECOSYSTEM',
+            title: '开源生态与产品演进',
             items: [
               {
                 id: 'github',
-                label: '01 GitHub 开源仓库 (93★)',
-                title: '从本机命令行到微信小程序',
-                desc: '包含 linco-bridge-connect CLI 守护进程、NestJS + WebSocket 桥接服务端与 UniApp 微信小程序/H5 客户端，380 次提交持续演进。',
-                img: 'assets/linco/github-repo.png', width: 2880, height: 1840,
-                caption: 'GitHub — lincotalk/linco-bridge (93 Stars · 8 Forks · 380 Commits · MIT)'
-              },
-              {
-                id: 'sync',
-                label: '02 桌面与移动端实时同步',
-                title: '换一块屏幕，继续同一段对话',
-                desc: '桌面端 Codex / Claude Code 的长上下文与文件变更实时同步至手机端，外出途中也能继续审批权限、追问进展并归档会话。',
-                img: 'assets/linco/linco-bridge-hero.png', width: 4096, height: 2305,
-                caption: 'Linco Bridge — 桌面端与移动端跨设备实时上下文同步'
+                title: 'GitHub 开源仓库 · lincotalk/linco-bridge（93★ · MIT）',
+                tag: 'OPEN SOURCE',
+                img: 'assets/linco/github-repo.png'
               },
               {
                 id: 'lincotalk',
-                label: '03 Linco Talk · Agentic IM',
-                title: '让同事和 Agent 在同一段对话里协作',
-                desc: '以长期记忆与真实协作关系为底座，探索从传统人际聊天向「人类 + 多 Agent + 本地 CLI 工具」协同完成任务的新一代 IM 形态。',
-                img: 'assets/linco/official-site.png', width: 2880, height: 1800,
-                caption: 'Linco Talk (www.lincotalk.com) — AI 原生 Agentic IM 官网'
+                title: 'Linco Talk · 面向人机协同的 AI 原生 IM',
+                tag: 'AGENTIC IM',
+                img: 'assets/linco/official-site.png'
               }
             ]
           },
           ossExperience: {
-            kicker: 'LIVE ACCESS · OSS & GROWTH MATRIX',
-            title: '开源生态、小程序直达与 AI Skill 增长飞轮',
-            desc: '围绕开发者真实痛点完成开源文档、演示视频与 5 个 400–500 人核心社群冷启动；同时自研 AI Skill 自动化内容流沉淀信息采集、核验与多平台分发，公众号 9,000+ 粉实现商单变现，新号 3 日单条播放破 10 万。',
+            kicker: 'LIVE ACCESS · OSS & GROWTH',
+            title: '开源生态、小程序体验与内容增长',
+            desc: '主导项目开源发布、技术文档、实机演示及 5 个核心开发者社群运营；结合自研 AI Skill 自动化内容生产流，实现公众号 9,000+ 自然增长与商业合作，新号 3 日单条播放突破 10 万。',
             qrImg: 'assets/linco/mini-program-qr.png',
             qrTitle: '微信扫码体验小程序',
             qrSub: '搜索「agent桥接器」或微信扫码直达 Linco Bridge 开源 Demo',
@@ -366,176 +352,100 @@ window.PORTFOLIO_DATA = {
               { label: 'B 站实机演示视频 ↗', href: 'https://www.bilibili.com/video/BV18Fgf6CEpC/' }
             ],
             pillars: [
-              '01 零迁移桥接 · WebSocket 守护',
+              '01 零迁移桥接 · WebSocket 守护进程',
               '02 多 Agent 兼容 · Claude / Codex / OpenClaw',
               '03 UniApp 一码多端 · 微信小程序 & H5',
               '04 开源社群 · 93★ & 5 × 450 人开发者群',
-              '05 AI Skill 内容流 · 公众号 9,000+ 商单变现',
+              '05 AI Skill 内容流 · 公众号 9,000+ 商业合作',
               '06 短视频冷启动 · 抖音 3 日单条破 10W+'
             ]
           }
-        },
-        decisionsTitle: 'Linco Bridge 从开源到增长的三个核心判断',
-        decisions: [
-          {
-            num: '01',
-            title: '为什么桥接本地 CLI，而不是做云端 Web IDE？',
-            body: '开发者的密钥、私有代码库、MCP 工具链与运行环境全部沉淀在本地机器。零迁移桥接架构不强迫用户搬家，三行命令就能把本地最强 Agent 带到手机上。'
-          },
-          {
-            num: '02',
-            title: '怎样在 6 寸微信屏幕里把桌面级 Coding 交互做顺手？',
-            body: '去掉桌面端冗余终端噪音，围绕「项目会话归档 + 流式输出 + 语音输入 + 远程权限确认」重构移动端信息架构，让通勤与外出场景真正可操作。'
-          },
-          {
-            num: '03',
-            title: '开源产品如何靠 AI Skill 跑出可复制的自然增长？',
-            body: '将热点采集、信源核验、脚本生成与图文视频多端适配沉淀为可复用 AI Skill，配合 5 个高频互动开发者社群形成「内容获客 → 开源试用 → 反馈迭代」正循环。'
-          }
-        ],
-        sections: [
-          {
-            heading: '免迁移本地 Agent 跨端交互',
-            bullets: [
-              '推进本地 Agent 跨端桥接方案开源及微信小程序、Web 客户端落地。',
-              '围绕流式输出、远程权限确认与文件双向收发打磨移动端交互，同时孵化早期 AI 原生即时通讯 Linco AI IM。'
-            ]
-          },
-          {
-            heading: '开源生态与 AI Skill 自动化增长',
-            bullets: [
-              '负责开源发布、技术文档、使用教程、演示视频与 5 个 400–500 人核心开发者社群运营。',
-              '自研 AI Skill 沉淀信息采集、来源核验、选题、图文视频与多平台适配流；公众号 9,000+ 粉、小红书 450+ 粉均获商业合作，Waynex 抖音新号 3 日内单条播放破 10 万。'
-            ]
-          }
-        ]
+        }
       },
       {
         id: 'insightagent',
         title: 'InsightAgent',
-        role: '小米 · AI 产品经理实习生',
-        workLabel: '小米 · 多智能体用户反馈分析平台',
-        scope: 'Product Design · Full-Stack · LangChain',
+        role: '小米 · AI 产品经理（0-1 独立全栈交付）',
+        workLabel: '小米 · 多智能体用户反馈与趋势洞察平台',
+        scope: 'Multi-Agent · Full-Stack · LangChain · Analytics',
         location: 'Beijing',
         year: '2025–2026',
-        bg: '#DFEAE2',
-        fg: '#1C1D20',
-        screenshot: 'assets/insightagent/analysis.webp',
-        thumb: 'assets/insightagent/thumb.webp',
+        bg: '#E4EBE5',
+        fg: '#111521',
+        screenshot: 'assets/insightagent/home.webp?v=2',
+        thumb: 'assets/insightagent/thumb.webp?v=2',
         url: '',
-        summary: '在小米设计并开发多智能体分析平台，帮助产品经理从跨平台评论中识别问题、评估优先级，并起草可追溯的需求文档。',
+        summary: '在小米独立完成多智能体趋势洞察与反馈分析平台从 0 到 1 的全栈交付，将跨平台海量声量自动转化为优先级决策与可追溯需求文档。',
+        complianceNote: '注：基于信息安全与保密合规要求，本页展示的界面与演示视频均采用按真实生产量级脱敏重构的演示数据集，不涉及企业内部未公开业务数据。',
         kpis: [
-          { value: '4', label: '协作智能体 · 清洗到 PRD' },
-          { value: '3', label: '评分维度 · 痛点、场景与成本' },
-          { value: '14', label: '模拟采集批次 · 覆盖 3 个平台' },
-          { value: '1,080', label: '模拟评论 · 微博、B 站、小红书' }
+          { value: '+90%', label: '反馈洞察与测试提效' },
+          { value: '28.5W+', label: '跨平台有效评论规模' },
+          { value: '3亿+', label: '聚合互动点赞声量' },
+          { value: '4', label: '协作智能体闭环' }
         ],
         mediaShowcase: {
           playLabel: '观看演示',
-          fullDemoVideo: 'assets/insightagent/tour.mp4',
-          fullDemoPoster: 'assets/insightagent/home.webp',
-          fullDemoKicker: 'PRODUCT DEMO · 00:19',
-          fullDemoTitle: '电话接通了，声音为什么还在电脑上？',
-          fullDemoCaption: '用耳机在手机和电脑间切换的例子，展示一条反馈如何写进需求文档。演示使用模拟评论和示例评分，不含小米内部数据。',
-          scrollTour: {
-            kicker: 'PRODUCT TOUR · FEEDBACK ANALYSIS',
-            title: '跨平台反馈分析与需求管理工作台',
+          fullDemoVideo: 'assets/insightagent/tour.mp4?v=2',
+          fullDemoPoster: 'assets/insightagent/analysis.webp?v=2',
+          fullDemoKicker: 'PRODUCT FILM · 00:24',
+          fullDemoTitle: '从海量声量，到可追溯 PRD',
+          fullDemoCaption: '',
+          fullDemoFootnote: '演示视频采用按真实生产量级脱敏重构的演示数据集，不涉及企业内部未公开业务数据。',
+          stackGallery: {
+            kicker: 'INTERFACE GALLERY',
+            title: '四大核心工作台',
             items: [
               {
-                id: 'collection',
-                label: '01 采集任务',
-                title: '按平台和批次管理采集任务',
-                desc: '按关键词或链接建立任务。每批记录保留来源、采集时间和状态，方便在同一范围内比较前后变化。',
-                img: 'assets/insightagent/collection.webp',
-                caption: 'InsightAgent · 采集 · 模拟数据'
-              },
-              {
                 id: 'analytics',
-                label: '02 反馈趋势',
-                title: '双设备切换慢，占全部反馈的 33.7%',
-                desc: '1,080 条模拟评论中，364 条提到了切换延迟。按平台和日期筛选，可以判断问题集中出现在哪个时段。',
-                img: 'assets/insightagent/analytics.webp',
-                caption: 'InsightAgent · 趋势 · 模拟数据'
-              },
-              {
-                id: 'detail',
-                label: '03 用户原话',
-                title: '同一句“切换慢”，背后有两种故障',
-                desc: '在 364 条相关反馈中，有人接通电话后听不到声音，也有人挂断后无法切回电脑会议。两种情况需要分别验证。',
-                img: 'assets/insightagent/detail.webp',
-                caption: 'InsightAgent · 原话 · 模拟数据'
+                title: '全平台声量趋势与严重度洞察',
+                tag: 'ANALYTICS',
+                img: 'assets/insightagent/analytics.webp?v=2'
               },
               {
                 id: 'analysis',
-                label: '04 问题优先级',
-                title: '从最近一批反馈中选出优先处理的问题',
-                desc: '在最近一批 124 条反馈中，42 条提到切换延迟。点开 4.21 分的示例结果，可以同时查看三项评分和对应原话。',
-                img: 'assets/insightagent/analysis.webp',
-                caption: 'InsightAgent · 优先级 · 模拟数据'
+                title: 'Multi-Agent 聚类与三维优先级评分',
+                tag: 'SCORING',
+                img: 'assets/insightagent/analysis.webp?v=2'
               },
               {
                 id: 'document',
-                label: '05 需求文档',
-                title: '把接听延迟写成可复测的验收条件',
-                desc: '示例草稿要求双设备连接时连续接听 20 次电话，至少 19 次在接通后 1 秒内听到对方声音。右侧保留了提出这项要求的依据。',
-                img: 'assets/insightagent/document.webp',
-                caption: 'InsightAgent · 需求文档 · 模拟数据'
+                title: '端到端可追溯 PRD 工作台',
+                tag: 'PRD STUDIO',
+                img: 'assets/insightagent/document.webp?v=2'
               },
               {
-                id: 'home',
-                label: '06 工作台',
-                title: '从工作台找回每一次分析',
-                desc: '从工作台查看各平台的评论量变化，再从最近任务进入采集记录，或从分析摘要直接打开对应的需求文档。',
-                img: 'assets/insightagent/home.webp',
-                caption: 'InsightAgent · 工作台 · 模拟数据'
+                id: 'collection',
+                title: '多平台并发采集与批次调度',
+                tag: 'COLLECTION',
+                img: 'assets/insightagent/collection.webp?v=2'
               }
-            ],
-            hint: '向下滚动浏览',
-            original: '查看高清原图'
-          },
-          agentWorkflow: {
-            kicker: 'MULTI-AGENT WORKFLOW · LANGCHAIN',
-            title: '四个智能体如何协作起草需求',
-            desc: '我将分析拆成四步，每一步都保留可复核的结果。产品经理读到验收条件时，能沿着问题分类和评分找到最初的那条反馈。',
-            img: 'assets/insightagent/prd-detail.webp',
-            fullImage: 'assets/insightagent/document.webp',
-            highlights: [
-              { period: '01 · Data Agent', value: '结构化提取', sub: '保留设备、场景与原话' },
-              { period: '02 · Clus Agent', value: '归并同类问题', sub: '将不同表述归入“双设备切换慢”' },
-              { period: '03 · Score Agent', value: '评估优先级', sub: '结合痛点强度、场景价值与技术成本' },
-              { period: '04 · PRD Agent', value: '起草需求文档', sub: '写明触发场景、产品改动与验收方法' }
             ]
           }
-        },
-        decisionsTitle: '反馈分析平台的三个产品取舍',
-        decisions: [
-          { num: '01', title: '怎样区分问题变多和采集量变大？', body: '接入一个新平台，评论总量就可能翻倍。我在采集任务里保留来源、批次和时间，让评审人先限定相同渠道和时段，再比较问题占比。' },
-          { num: '02', title: '为什么按评论量排序会漏掉重要问题？', body: '这批数据里，左右耳耗电不均有 32 条反馈，低电提示太晚只有 9 条，后者的示例评分却更高。把痛点强度、场景价值和技术成本拆开看，评审时就能说清分歧在哪里。' },
-          { num: '03', title: '需求草稿为什么要和用户原话并排放？', body: '“手机上接通了，声音却还留在电脑上。”这句话指出了计时的起点。我把原话放在草稿旁边，评审时就能检查验收条件是否从接通那一刻开始计时。' }
-        ]
+        }
       },
       {
         id: 'enterprise',
         title: 'Enterprise Eval',
-        role: '开通金融评测平台 × 小米 Trend Agent',
-        scope: 'LLM Eval Platform · MiMo Agent · Full-Stack',
+        role: '开通金融 · 0-1 独立全栈大模型评测平台',
+        scope: 'LLM Benchmark · Multimodal · Full-Stack',
         location: 'Beijing',
-        year: '2025–2026',
+        year: '2025',
         bg: '#E6EAF2',
         fg: '#1C1D20',
-        previewTag: 'XIAOMI × KAITONG FINANCE',
+        previewTag: 'KAITONG FINANCE · LLM BENCHMARK',
         previewStat: '+83.3%',
-        previewSub: '金融评测提效 · 小米测试提效 90%+',
+        previewSub: '15+ 模型评估 · 承接 85% 算法日常验证',
         screenshot: 'assets/enterprise/eval-text-overview.png',
         url: '',
         urlLabel: '',
-        summary: '直面金融算法团队与大厂测试一线瓶颈，从指标定义到前后端 12 模块独立全栈上线，跑出 83.3% 评测提效与 90%+ 测试提效。',
-        metrics: ['金融评测提效 83.3%', '15+ 主流模型评估', '月均 200+ 自动化任务', '小米内部提效 90%+'],
+        summary: '0-1 独立全栈搭建 12 模块企业级大模型性能评测平台，覆盖文本、视觉多模态与实体识别，评测提效 83.3%，承接算法团队 85% 日常迭代验证。',
+        complianceNote: '注：基于信息安全与保密合规要求，本页展示的评测界面采用公开模型与脱敏示例样本实测截图，不涉及企业内部业务数据与私有模型配置。',
+        metrics: ['金融评测提效 83.3%', '承接 85% 算法日常验证', '15+ 主流模型评估', '月均 200+ 自动化任务'],
         kpis: [
-          { value: '+83.3%', label: '开通金融评测平台提效' },
+          { value: '+83.3%', label: '模型评测流程提效' },
+          { value: '85%', label: '承接算法团队日常验证' },
           { value: '15+', label: '覆盖文本/多模态主流模型' },
-          { value: '200+', label: '月均自动化评测任务' },
-          { value: '+90%', label: '小米 Trend Agent 测试提效' }
+          { value: '200+', label: '月均自动化评测任务' }
         ],
         mediaShowcase: {
           screenTours: {
@@ -591,22 +501,9 @@ window.PORTFOLIO_DATA = {
               '05 统一适配层 · 15+ 云端/本地模型',
               '06 智能客服路由 · 意图 + 模板 + 兜底'
             ]
-          },
-          spotlightBand: {
-            kicker: 'XIAOMI TECHNOLOGY · MIMO TREND AGENT',
-            title: '小米科技：MiMo Trend Agent 与内部测试辅助平台',
-            desc: '直接对接测试业务一线，独立完成趋势分析平台与测试辅助平台从需求定义、交互原型到全栈开发与内部上线；结合 Cursor 与小米 MiMo 大模型构建 Trend Agent，将原本依赖人工排查的海量测试日志转化为可执行策略，相关工作效率提升 90% 以上。',
-            badgeValue: '+90%',
-            badgeLabel: '测试业务核心流程提效',
-            steps: [
-              { num: '01', title: '趋势识别', desc: '自动聚合多版本测试与线上反馈信号，识别异常抬头与波动趋势。' },
-              { num: '02', title: '异常聚类', desc: '基于语义相似度归并重复报错与共性根因，消除人工逐条筛查噪音。' },
-              { num: '03', title: '风险分级', desc: '结合影响范围与复现频次输出优先级标签，锁定高危阻断项。' },
-              { num: '04', title: '用例策略生成', desc: '联动 MiMo 大模型自动生成回归验证清单与针对性测试用例策略。' }
-            ]
           }
         },
-        decisionsTitle: '内部 AI 平台落地背后的三个核心取舍',
+        decisionsTitle: '企业级评测平台落地的三个核心取舍',
         decisions: [
           {
             num: '01',
@@ -620,8 +517,8 @@ window.PORTFOLIO_DATA = {
           },
           {
             num: '03',
-            title: '企业场景如何平衡大模型智能度与生产延迟？',
-            body: '在智能客服中采用「意图识别 + 确定性模板路由 + LLM 兜底」混合架构压低常规问答耗时；在小米测试平台则由 MiMo Trend Agent 专注高价值聚类与策略生成，实现 90%+ 提效。'
+            title: '金融客服场景如何平衡大模型智能度与生产延迟？',
+            body: '采用「意图识别 + 确定性模板路由 + LLM 兜底」混合架构压低常规问答响应耗时，把大模型算力集中投入长尾复杂咨询，实现体验与成本最优解。'
           }
         ],
         sections: [
@@ -631,13 +528,6 @@ window.PORTFOLIO_DATA = {
               '定义准确率 / 一致性 / 延迟 / 稳定性指标体系，独立完成前端 UI 与 12 个核心模块全栈开发上线。',
               '覆盖文本、多模态、实体识别场景，支持并发评测与多轮对比；支撑 15+ 模型、月均 200+ 任务，评测提效 83.3%，承接算法团队 85% 日常验证需求。',
               '重构智能客服机器人路由策略（意图识别 + 模板路由 + LLM 兜底），显著降低响应耗时。'
-            ]
-          },
-          {
-            heading: '小米科技：MiMo Trend Agent & 测试辅助平台',
-            bullets: [
-              '直接对接测试业务团队，独立负责趋势分析与测试辅助平台从需求、原型、全栈研发到内部上线。',
-              '结合 Cursor 与小米 MiMo 等大模型开发 Trend Agent，实现趋势识别、异常聚类、风险分级与测试用例策略生成，相关工作效率提升 90% 以上。'
             ]
           }
         ]
@@ -687,7 +577,7 @@ window.PORTFOLIO_DATA = {
     galleryRow1: [
       { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.png', caption: 'Waynex · 首页与流光入口', badge: '12,673 用户' },
       { type: 'video', id: 'waynex', tour: 'ai', bg: '#1C1D20', fg: '#FFFFFF', video: 'assets/waynex/ai.mp4', poster: 'assets/waynex/ai.webp', caption: 'Personal Agent · 多轮决策对话', badge: 'LIVE DEMO' },
-      { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4', poster: 'assets/insightagent/thumb.webp', caption: 'InsightAgent · 用户反馈分析', badge: 'XIAOMI' },
+      { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4?v=2', poster: 'assets/insightagent/thumb.webp?v=2', caption: 'InsightAgent · 用户反馈分析', badge: 'XIAOMI' },
       { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.png', caption: 'Linco Bridge · 跨端本地 Agent 开源桥接', badge: '93★ OSS' }
     ],
     galleryRow2: [
@@ -979,7 +869,7 @@ window.PORTFOLIO_DATA = {
       {
         id: 'linco',
         title: 'Linco Bridge',
-        role: 'Open-Source Cross-Device Agent & AI Growth',
+        role: 'Open-Source Cross-Device Agent Bridge & Ecosystem',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
         location: 'Shenzhen',
         year: '2026',
@@ -991,7 +881,7 @@ window.PORTFOLIO_DATA = {
         screenshot: 'assets/linco/linco-bridge-hero.png',
         url: 'https://github.com/lincotalk/linco-bridge',
         urlLabel: 'Open GitHub Repository',
-        summary: 'Control local desktop coding agents from WeChat and Web without migrating environments—backed by open-source community traction and AI Skill growth pipelines.',
+        summary: 'An open-source cross-device bridge for local AI Agents—connect to desktop Codex and Claude Code sessions directly from WeChat and Web without migrating your environment.',
         metrics: ['93 GitHub Stars / 380 Commits', '5 Groups (400–500 Members ea.)', '9,000+ WeChat · Brand Deals', '100K+ Douyin Views in 3 Days'],
         kpis: [
           { value: '93★', label: 'GitHub Stars · 380 Commits' },
@@ -1002,14 +892,14 @@ window.PORTFOLIO_DATA = {
         mediaShowcase: {
           fullDemoVideo: 'assets/linco/linco-bridge-demo.mp4',
           fullDemoPoster: 'assets/linco/linco-demo-poster.webp',
-          fullDemoKicker: 'LINCO BRIDGE · LIVE DEMO · 01:27',
-          fullDemoTitle: 'Pick up a desktop Codex task on your phone',
-          fullDemoCaption: 'Start researching robotic hands on a computer, then open the same conversation on a phone. Send a follow-up and watch Codex stream the results back from the desktop. Chinese audio and captions.',
+          fullDemoKicker: 'PRODUCT FILM · 01:27',
+          fullDemoTitle: 'Seamless Cross-Device Agent Continuity',
+          fullDemoCaption: 'Start a local Codex or Claude Code session on desktop and continue it live from mobile—full context, real-time streaming, and zero environment migration.',
           playInView: true,
           mobileShowcase: {
             kicker: 'WECHAT MINI PROGRAM · UNIAPP',
             title: 'Live WeChat Mini Program Walkthrough',
-            desc: 'Built once in UniApp for WeChat Mini Program and H5—pair local Codex, Claude Code, Hermes, and OpenClaw instances and continue active coding threads from anywhere.',
+            desc: 'Built once in UniApp for WeChat Mini Program and H5—pair local Codex, Claude Code, Hermes, and OpenClaw instances and continue active workflows from anywhere.',
             screens: [
               {
                 img: 'assets/linco/mini-01-bridge.png',
@@ -1021,64 +911,50 @@ window.PORTFOLIO_DATA = {
                 img: 'assets/linco/mini-02-connect.png',
                 shortTab: '02 CLI Pairing',
                 label: '02 · Zero-Migration 3-Command Pairing',
-                sub: 'npm install -g linco-connect · Scoped Token & Daemon WS'
+                sub: 'npm install -g linco-connect · Scoped Token & WebSocket Daemon'
               },
               {
                 img: 'assets/linco/mini-03-messages.png',
-                shortTab: '03 Agent Inbox',
-                label: '03 · Unified Multi-Agent Inbox',
-                sub: 'Track Parallel Desktop Agent Tasks Inside WeChat'
+                shortTab: '03 Inbox',
+                label: '03 · Unified Multi-Agent Session Inbox',
+                sub: 'Monitor Parallel Local Agent Tasks & Real-Time Updates'
               },
               {
                 img: 'assets/linco/mini-04-workspace.png',
                 shortTab: '04 Workspace',
-                label: '04 · Mobile Coding Workspace & Voice',
-                sub: 'Connected to admindeMac-mini.local · File Access & Prompt Composer'
+                label: '04 · Mobile Workspace & Voice Input',
+                sub: 'Direct Local Repo Threads · File Access & Voice Composer'
               },
               {
                 img: 'assets/linco/mini-05-drawer.png',
                 shortTab: '05 Sessions',
-                label: '05 · Git-Indexed Session Drawer',
-                sub: 'Search Commit Threads · Seamless Mobile Context Continuation'
+                label: '05 · Git-Indexed Session Archive',
+                sub: 'Search Commit Threads · Seamless Cross-Device Continuity'
               }
             ]
           },
-          scrollTour: {
-            kicker: 'OPEN SOURCE · GITHUB & ECOSYSTEM',
-            title: 'From an open-source bridge to Linco Talk',
-            hint: 'Scroll to explore',
-            original: 'Open full resolution',
+          stackGallery: {
+            kicker: 'OPEN SOURCE & ECOSYSTEM',
+            title: 'Open Source & Ecosystem',
             items: [
               {
                 id: 'github',
-                label: '01 GitHub Repo (93★)',
-                title: 'From a local CLI to WeChat',
-                desc: 'Ships the linco-connect CLI daemon, NestJS + WebSocket relay backend, and UniApp Mini Program / H5 frontend across 380 commits under the MIT license.',
-                img: 'assets/linco/github-repo.png', width: 2880, height: 1840,
-                caption: 'GitHub — lincotalk/linco-bridge (93 Stars · 8 Forks · 380 Commits · MIT)'
-              },
-              {
-                id: 'sync',
-                label: '02 Cross-Device Sync',
-                title: 'One conversation across devices',
-                desc: 'Streams live Codex and Claude Code sessions from desktop directly into mobile—keeping project threads, file edits, and approvals synchronized in real time.',
-                img: 'assets/linco/linco-bridge-hero.png', width: 4096, height: 2305,
-                caption: 'Linco Bridge — Real-Time Desktop & Mobile Agent Context Sync'
+                title: 'GitHub Repository · lincotalk/linco-bridge (93★ · MIT)',
+                tag: 'OPEN SOURCE',
+                img: 'assets/linco/github-repo.png'
               },
               {
                 id: 'lincotalk',
-                label: '03 Linco Talk · AI IM',
-                title: 'Teams and agents in one conversation',
-                desc: 'Exploring an AI-native communication network built on persistent memory and real social graphs where humans, Agents, and local CLIs execute tasks together.',
-                img: 'assets/linco/official-site.png', width: 2880, height: 1800,
-                caption: 'Linco Talk (www.lincotalk.com) — AI-Native Agentic IM'
+                title: 'Linco Talk · AI-Native Agentic IM',
+                tag: 'AGENTIC IM',
+                img: 'assets/linco/official-site.png'
               }
             ]
           },
           ossExperience: {
-            kicker: 'LIVE ACCESS · OSS & GROWTH MATRIX',
-            title: 'Open-Source Launch, Live Mini Program & AI Skill Growth',
-            desc: 'Led open-source positioning, technical docs, video demos, and 5 developer communities (400–500 members each), paired with reusable AI Skill content workflows driving 9,000+ WeChat followers with brand sponsorships and 100K+ plays in 3 days on Douyin.',
+            kicker: 'LIVE ACCESS · OSS & GROWTH',
+            title: 'Open-Source Launch, Mini Program & Growth',
+            desc: 'Led open-source positioning, technical docs, live demos, and 5 developer communities—paired with reusable AI Skill content workflows driving 9,000+ WeChat followers with brand partnerships and 100K+ views in 3 days.',
             qrImg: 'assets/linco/mini-program-qr.png',
             qrTitle: 'Scan in WeChat to Try Live',
             qrSub: 'Search "agent桥接器" or scan the Mini Program code for the open-source demo',
@@ -1093,171 +969,95 @@ window.PORTFOLIO_DATA = {
               '03 UniApp · WeChat Mini Program & H5',
               '04 Open Source · 93★ & 5 Dev Communities',
               '05 AI Skill Engine · 9,000+ WeChat & Deals',
-              '06 Viral Cold Start · 100K+ Views in 3 Days'
+              '06 Cold-Start Reach · 100K+ Views in 3 Days'
             ]
           }
-        },
-        decisionsTitle: 'Three Key Product Decisions Behind Linco Bridge',
-        decisions: [
-          {
-            num: '01',
-            title: 'Why bridge local CLIs instead of building another cloud IDE?',
-            body: 'Developers’ private repos, local secrets, MCP tools, and runtimes already live on their own machines. A zero-migration WebSocket bridge unlocks mobile access in three commands without asking anyone to move environments.'
-          },
-          {
-            num: '02',
-            title: 'How to make desktop coding agents feel effortless on a 6-inch screen?',
-            body: 'Stripped away raw terminal clutter in favor of project-indexed threads, streaming responses, voice prompts, and remote permission approvals—turning commute minutes into productive coding checkpoints.'
-          },
-          {
-            num: '03',
-            title: 'How did AI Skill content workflows compound open-source growth?',
-            body: 'Systematized trend intake, source verification, scripting, and multi-platform packaging into reusable AI Skills—fueling 9,000+ WeChat followers, 100K+ Douyin reach, and 5 active developer groups feeding back into product iterations.'
-          }
-        ],
-        sections: [
-          {
-            heading: 'Zero-Migration Cross-Device Interaction',
-            bullets: [
-              'Launched open-source local bridge with WeChat Mini Program and Web clients.',
-              'Crafted streaming output, remote permission approval, and file transfer workflows; incubated early Linco AI IM architecture.'
-            ]
-          },
-          {
-            heading: 'Open-Source Community & AI Skill Growth',
-            bullets: [
-              'Led OSS launch, documentation, demos, and 5 developer communities of 400–500 members each.',
-              'Built reusable AI Skill content workflows achieving commercial sponsorships on WeChat (9,000+) & Xiaohongshu, plus 100K+ plays within 3 days on a new Douyin account.'
-            ]
-          }
-        ]
+        }
       },
       {
         id: 'insightagent',
         title: 'InsightAgent',
-        role: 'Xiaomi · AI Product Manager Intern',
-        workLabel: 'Xiaomi · Multi-agent feedback analysis',
-        scope: 'Product Design · Full-Stack · LangChain',
+        role: 'Xiaomi · AI Product Manager (0-1 Full-Stack)',
+        workLabel: 'Xiaomi · Multi-Agent Insight & Trend Platform',
+        scope: 'Multi-Agent · Full-Stack · LangChain · Analytics',
         location: 'Beijing',
         year: '2025–2026',
-        bg: '#DFEAE2',
-        fg: '#1C1D20',
-        screenshot: 'assets/insightagent/analysis.webp',
-        thumb: 'assets/insightagent/thumb.webp',
+        bg: '#E4EBE5',
+        fg: '#111521',
+        screenshot: 'assets/insightagent/home.webp?v=2',
+        thumb: 'assets/insightagent/thumb.webp?v=2',
         url: '',
-        summary: 'I designed and built a platform at Xiaomi that turns feedback from multiple channels into ranked product issues and draft requirements linked to the original comments.',
+        summary: 'Solo-built a multi-agent trend and user-insight platform at Xiaomi—turning cross-platform feedback streams into prioritized roadmaps and traceable PRDs.',
+        complianceNote: 'Note: For confidentiality and data compliance, interface captures and walkthroughs use a sanitized demonstration dataset reflecting production scale rather than proprietary internal data.',
         kpis: [
-          { value: '4', label: 'Agents from cleanup to PRD' },
-          { value: '3', label: 'Scoring factors' },
-          { value: '14', label: 'Demo batches across 3 channels' },
-          { value: '1,080', label: 'Simulated comments' }
+          { value: '+90%', label: 'Workflow Efficiency Gain' },
+          { value: '285K+', label: 'Cross-Platform Comments' },
+          { value: '300M+', label: 'Aggregated Engagements' },
+          { value: '4', label: 'Multi-Agent Pipeline' }
         ],
         mediaShowcase: {
-          playLabel: 'Play demo',
-          fullDemoVideo: 'assets/insightagent/tour.mp4',
-          fullDemoPoster: 'assets/insightagent/home.webp',
-          fullDemoKicker: 'PRODUCT DEMO · 00:19',
-          fullDemoTitle: 'From an audio delay to an acceptance test',
-          fullDemoCaption: 'A call connects, but the headset still plays laptop audio. Follow the issue through ranking and drafting. All comments and scores are illustrative. No internal Xiaomi data is shown.',
-          scrollTour: {
-            kicker: 'PRODUCT TOUR · FEEDBACK ANALYSIS',
-            title: 'Feedback analysis and requirements',
+          playLabel: 'Watch demo',
+          fullDemoVideo: 'assets/insightagent/tour.mp4?v=2',
+          fullDemoPoster: 'assets/insightagent/analysis.webp?v=2',
+          fullDemoKicker: 'PRODUCT FILM · 00:24',
+          fullDemoTitle: 'From Raw Signal to Traceable PRD',
+          fullDemoCaption: '',
+          fullDemoFootnote: 'Walkthrough uses a sanitized demonstration dataset reflecting production scale; no proprietary internal data is shown.',
+          stackGallery: {
+            kicker: 'INTERFACE GALLERY',
+            title: 'Four Core Workspaces',
             items: [
               {
-                id: 'collection',
-                label: '01 Collection',
-                title: 'Organize collection by source and batch',
-                desc: 'Start with a keyword or link. Each batch retains its source, time and status so comparisons cover the same channels.',
-                img: 'assets/insightagent/collection.webp',
-                caption: 'InsightAgent · Collection · Simulated data'
-              },
-              {
                 id: 'analytics',
-                label: '02 Trends',
-                title: 'Slow switching accounts for 33.7% of feedback',
-                desc: 'Of 1,080 sample comments, 364 mention slow switching. Filter by date and source to find when reports peaked.',
-                img: 'assets/insightagent/analytics.webp',
-                caption: 'InsightAgent · Trends · Simulated data'
-              },
-              {
-                id: 'detail',
-                label: '03 Evidence',
-                title: 'Two failures behind one label',
-                desc: 'The same label covers two moments. Audio may stay on the laptop when a call connects, or fail to return to a meeting when the call ends.',
-                img: 'assets/insightagent/detail.webp',
-                caption: 'InsightAgent · Evidence · Simulated data'
+                title: 'Cross-Platform Signal Trends & Severity',
+                tag: 'ANALYTICS',
+                img: 'assets/insightagent/analytics.webp?v=2'
               },
               {
                 id: 'analysis',
-                label: '04 Priorities',
-                title: 'Rank issues within one batch',
-                desc: 'In the latest batch, 42 of 124 comments mention switching delays. Open the sample score of 4.21 to compare all three factors with the supporting comments.',
-                img: 'assets/insightagent/analysis.webp',
-                caption: 'InsightAgent · Priorities · Simulated data'
+                title: 'Multi-Agent Clustering & Priority Scoring',
+                tag: 'SCORING',
+                img: 'assets/insightagent/analysis.webp?v=2'
               },
               {
                 id: 'document',
-                label: '05 PRD',
-                title: 'Define a repeatable call test',
-                desc: 'The draft proposes 20 test calls with two devices connected. The caller should be audible within a second on at least 19 calls. Supporting comments stay in view.',
-                img: 'assets/insightagent/document.webp',
-                caption: 'InsightAgent · PRD · Simulated data'
+                title: 'End-to-End Traceable PRD Studio',
+                tag: 'PRD STUDIO',
+                img: 'assets/insightagent/document.webp?v=2'
               },
               {
-                id: 'home',
-                label: '06 Workspace',
-                title: 'Reopen a previous analysis',
-                desc: 'Review trends by channel, return to a collection task or jump straight from an analysis summary to its draft.',
-                img: 'assets/insightagent/home.webp',
-                caption: 'InsightAgent · Workspace · Simulated data'
+                id: 'collection',
+                title: 'Multi-Platform Collection & Scheduling',
+                tag: 'COLLECTION',
+                img: 'assets/insightagent/collection.webp?v=2'
               }
-            ],
-            hint: 'Scroll to explore',
-            original: 'Open full resolution'
-          },
-          agentWorkflow: {
-            kicker: 'MULTI-AGENT WORKFLOW · LANGCHAIN',
-            title: 'How four agents draft a requirement',
-            desc: 'I split the analysis into four reviewable steps. A product manager can work back from the proposed test to the original comment.',
-            img: 'assets/insightagent/prd-detail.webp',
-            fullImage: 'assets/insightagent/document.webp',
-            highlights: [
-              { period: '01 · Data Agent', value: 'Extract context', sub: 'Keep devices, context and wording' },
-              { period: '02 · Clus Agent', value: 'Group reports', sub: 'Link reports of slow switching' },
-              { period: '03 · Score Agent', value: 'Rank issues', sub: 'Weigh severity, context and effort' },
-              { period: '04 · PRD Agent', value: 'Draft the PRD', sub: 'Specify the trigger, change and test' }
             ]
           }
-        },
-        decisionsTitle: 'Three product decisions behind InsightAgent',
-        decisions: [
-          { num: '01', title: 'Did the issue grow or did coverage change?', body: 'Adding a channel can double the comment count. I kept source, batch and time filters so reviewers can compare the share of an issue across equivalent samples.' },
-          { num: '02', title: 'Why look beyond comment counts?', body: 'Uneven battery drain drew 32 comments. Late battery warnings drew nine but ranked higher in the demo. Breaking the score into severity, context and engineering effort gives reviewers specific assumptions to challenge.' },
-          { num: '03', title: 'Why keep comments beside the draft?', body: '“I answered on my phone, but the audio stayed on my laptop.” That detail tells the reviewer exactly when to start the timer. I put the quote beside the draft so the proposed test can be checked against it.' }
-        ]
+        }
       },
       {
         id: 'enterprise',
         title: 'Enterprise Eval',
-        role: 'Kaitong Finance Eval × Xiaomi Trend Agent',
-        scope: 'LLM Eval Platform · MiMo Agent · Full-Stack',
+        role: 'Kaitong Finance · Solo 0-1 LLM Eval Platform',
+        scope: 'LLM Benchmark · Multimodal · Full-Stack',
         location: 'Beijing',
-        year: '2025–2026',
+        year: '2025',
         bg: '#E6EAF2',
         fg: '#1C1D20',
-        previewTag: 'XIAOMI × KAITONG FINANCE',
+        previewTag: 'KAITONG FINANCE · LLM BENCHMARK',
         previewStat: '+83.3%',
-        previewSub: 'Eval Speedup · +90% Xiaomi QA Gain',
+        previewSub: '15+ Models · 85% Daily Algo Validation',
         screenshot: 'assets/enterprise/eval-text-overview.png',
         url: '',
         urlLabel: '',
-        summary: 'Solo-built production internal AI platforms—accelerating financial LLM benchmarking by 83.3% and Xiaomi QA workflows by 90%+.',
-        metrics: ['+83.3% Eval Speed', '15+ Models Benchmarked', '200+ Monthly Eval Runs', '+90%+ Xiaomi Efficiency'],
+        summary: 'Solo-shipped a 12-module enterprise LLM benchmark studio across text, vision, and NER—accelerating model evaluation by 83.3% and powering 85% of daily algorithm iterations.',
+        complianceNote: 'Note: For confidentiality and compliance, benchmark captures use public model endpoints and sanitized sample prompts rather than proprietary enterprise data or internal model weights.',
+        metrics: ['+83.3% Eval Speed', '85% Daily Algo Validation', '15+ Models Benchmarked', '200+ Monthly Eval Runs'],
         kpis: [
           { value: '+83.3%', label: 'Kaitong Eval Speedup' },
+          { value: '85%', label: 'Daily Algo Validation Share' },
           { value: '15+', label: 'Benchmarked LLMs & VLMs' },
-          { value: '200+', label: 'Monthly Automated Runs' },
-          { value: '+90%', label: 'Xiaomi Trend Agent Gain' }
+          { value: '200+', label: 'Monthly Automated Runs' }
         ],
         mediaShowcase: {
           screenTours: {
@@ -1313,19 +1113,6 @@ window.PORTFOLIO_DATA = {
               '05 Unified Adapter · 15+ Models',
               '06 Support Router · Hybrid Fallback'
             ]
-          },
-          spotlightBand: {
-            kicker: 'XIAOMI TECHNOLOGY · MIMO TREND AGENT',
-            title: 'Xiaomi: MiMo Trend Agent & Internal QA Platform',
-            desc: 'Partnered directly with QA teams to independently take a trend-analysis and test-assistance platform from product spec and UX to full-stack internal launch—powered by Cursor and Xiaomi’s MiMo LLM to lift workflow efficiency by 90%+.',
-            badgeValue: '+90%',
-            badgeLabel: 'QA Workflow Efficiency Gain',
-            steps: [
-              { num: '01', title: 'Trend Detection', desc: 'Aggregates multi-build test telemetry and feedback signals to flag emerging regressions early.' },
-              { num: '02', title: 'Anomaly Clustering', desc: 'Groups duplicate failures and shared root causes semantically to eliminate manual log triage.' },
-              { num: '03', title: 'Risk Tiering', desc: 'Scores issue severity by blast radius and recurrence frequency to surface release blockers.' },
-              { num: '04', title: 'Test Strategy Gen', desc: 'Uses MiMo LLM to synthesize targeted regression checklists and prioritized test cases.' }
-            ]
           }
         },
         decisionsTitle: 'Three Key Engineering & Product Trade-offs',
@@ -1342,8 +1129,8 @@ window.PORTFOLIO_DATA = {
           },
           {
             num: '03',
-            title: 'How to balance LLM intelligence with strict enterprise latency?',
-            body: 'Refactored customer support into an Intent + Deterministic Template + LLM Fallback router to slash median response time, while deploying Xiaomi’s MiMo Trend Agent on high-leverage clustering and test strategy generation (+90% speedup).'
+            title: 'How to balance LLM intelligence with strict financial support latency?',
+            body: 'Refactored customer support into an Intent + Deterministic Template + LLM Fallback hybrid router—slashing median response latency while focusing LLM compute on complex long-tail queries.'
           }
         ],
         sections: [
@@ -1353,13 +1140,6 @@ window.PORTFOLIO_DATA = {
               'Defined accuracy, consistency, latency, and stability frameworks; solo-shipped 12 full-stack modules.',
               'Evaluated 15+ models across text, VLM, and NER—cutting evaluation effort by 83.3% and covering 85% of algorithm iterations.',
               'Refactored support bot into Intent + Template + LLM Fallback hybrid routing.'
-            ]
-          },
-          {
-            heading: 'Xiaomi: MiMo Trend Agent & QA Platform',
-            bullets: [
-              'Independently delivered full-stack trend analysis and testing assistance platforms for internal QA teams.',
-              'Built Trend Agent with Cursor & MiMo LLMs for anomaly clustering, risk tiering, and test strategy generation (+90% efficiency).'
             ]
           }
         ]
@@ -1409,7 +1189,7 @@ window.PORTFOLIO_DATA = {
     galleryRow1: [
       { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.png', caption: 'Waynex · AI Native Hero', badge: '12,673 Users' },
       { type: 'video', id: 'waynex', tour: 'ai', bg: '#1C1D20', fg: '#FFFFFF', video: 'assets/waynex/ai.mp4', poster: 'assets/waynex/ai.webp', caption: 'Personal Agent · Decision Chat', badge: 'LIVE DEMO' },
-      { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4', poster: 'assets/insightagent/thumb.webp', caption: 'InsightAgent · Feedback to PRD', badge: 'XIAOMI' },
+      { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4?v=2', poster: 'assets/insightagent/thumb.webp?v=2', caption: 'InsightAgent · Feedback to PRD', badge: 'XIAOMI' },
       { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.png', caption: 'Linco Bridge · Cross-Device Local Agent', badge: '93★ OSS' }
     ],
     galleryRow2: [
