@@ -26,15 +26,17 @@ window.PORTFOLIO_DATA = {
     footerStatusText: '深圳 · 开放 AI PM 机会交流',
     marqueeHTML: 'Runteng Li <span class="spacer">—</span> 栗润腾 <span class="spacer">—</span>',
 
+    introStatementLead: '把 AI 产品从 0 写到上线，让 Agent 在真实业务里跑出增长。',
+    introStatementSub: '不画空洞静态原型，用真实代码、真实用户与商业闭环定义下一代产品。',
     introStatement: '把 AI 产品从 0 写到上线，让 Agent 在真实业务里跑出增长。不画空洞静态原型，用真实代码、真实用户与商业闭环定义下一代产品。',
     introBody: '控制工程硕士（清华大学联合培养），兼具算法研发、全栈交付与商业化增长经验。主导打造 1.26 万+ 用户 AI 求职平台与开源跨端 Agent 生态。',
     aboutBtn: '关于我',
 
-    recentWorkLabel: 'RECENT WORK · 代表作品',
+    recentWorkLabel: 'RECENT WORK',
     recentWorkHint: '2024 — 2026',
     ctaWaynexPill: '体验 Waynex 线上产品',
     ctaBridgePill: 'Linco Bridge 开源仓库',
-    ctaResumePill: '下载完整简历',
+    ctaResumePill: '完整简历',
     caseMetaRole: '职责',
     caseMetaScope: '范围',
     caseMetaLocation: '地点',
@@ -68,6 +70,7 @@ window.PORTFOLIO_DATA = {
         id: 'waynex',
         category: 'AI 求职平台',
         title: 'Waynex',
+        workLabel: 'AI 求职平台 · 0-1 & 全栈',
         role: 'AI Native 求职平台 · 0-1 主导 & 全栈交付',
         scope: 'Web · Mobile KMP · Agent · Admin',
         year: '2026',
@@ -261,6 +264,7 @@ window.PORTFOLIO_DATA = {
         id: 'linco',
         category: '开源跨端 Agent',
         title: 'Linco Bridge',
+        workLabel: '开源跨端 Agent 桥接',
         role: '开源跨端 Agent 桥接平台 & 开发者生态',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
         location: 'Shenzhen',
@@ -371,7 +375,7 @@ window.PORTFOLIO_DATA = {
         category: '用户反馈分析',
         title: 'InsightAgent',
         role: '小米 · AI 产品经理（0-1 独立全栈交付）',
-        workLabel: '小米 · 多智能体用户反馈与趋势洞察平台',
+        workLabel: '小米 · Multi-Agent 洞察平台',
         scope: 'Multi-Agent · Full-Stack · LangChain · Analytics',
         location: 'Beijing',
         year: '2025–2026',
@@ -432,6 +436,7 @@ window.PORTFOLIO_DATA = {
         id: 'enterprise',
         category: '大模型评测',
         title: 'Enterprise Eval',
+        workLabel: '开通金融 · 大模型评测平台',
         role: '开通金融 · 0-1 独立全栈大模型评测平台',
         scope: 'LLM Benchmark · Multimodal · Full-Stack',
         location: 'Beijing',
@@ -491,6 +496,7 @@ window.PORTFOLIO_DATA = {
         id: 'vertical',
         category: '垂直应用与研究',
         title: 'Vertical AI & Lab',
+        workLabel: '多模态研究 · 医疗 & 机器人',
         role: '农业大模型 · 多模态医疗 & 具身机器人',
         scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
         year: '2024–2025',
@@ -569,6 +575,28 @@ window.PORTFOLIO_DATA = {
         '天池 CCF 大模型安全挑战赛初赛第 2 / 复赛第 4',
         '2025 研究生电子设计竞赛华北赛区省一等奖',
         '2 项发明专利成果（多模态病历信息抽取方法；多模态测控仪器智能连接方法及装置）& 1 篇学术论文'
+      ],
+      portrait: {
+        img: 'assets/about/macau-walk.jpg',
+        alt: '栗润腾 · 澳门雨夜',
+        caption: 'MACAU · 2025 — 澳门科技大学暑期交流期间'
+      },
+      momentsTitle: '代码之外 · 个人瞬间',
+      moments: [
+        {
+          img: 'assets/about/graduation.jpg',
+          pos: '50% 24%',
+          tag: 'BEIJING · 2026',
+          title: '硕士毕业 · 自动化学院（人工智能学院）',
+          sub: '控制工程硕士 · 清华大学联合培养'
+        },
+        {
+          img: 'assets/about/macau-profile.jpg',
+          pos: '50% 38%',
+          tag: 'MACAU · 2025',
+          title: '澳门旧城雨夜 · 暑期交流',
+          sub: '澳门科技大学 · 具身智能与多模态大模型方向'
+        }
       ]
     }
   },
@@ -594,6 +622,8 @@ window.PORTFOLIO_DATA = {
     footerStatusText: 'Shenzhen · Open to AI PM Roles',
     marqueeHTML: 'Runteng Li <span class="spacer">—</span> 栗润腾 <span class="spacer">—</span>',
 
+    introStatementLead: 'Shipping AI products from 0 to live, scaling real-world Agent growth.',
+    introStatementSub: 'Replacing static mockups with production code, live users, and sustainable unit economics.',
     introStatement: 'Shipping AI products from 0 to live, scaling real-world Agent growth. Replacing static mockups with production code, live users, and sustainable unit economics.',
     introBody: 'M.Eng. in Control Engineering (jointly supervised with Tsinghua University). Bridging algorithm R&D, full-stack execution, and growth—leading a 12,673-user AI career platform and open-source Agent tools.',
     aboutBtn: 'About me',
@@ -602,7 +632,7 @@ window.PORTFOLIO_DATA = {
     recentWorkHint: '2024 — 2026',
     ctaWaynexPill: 'Visit Waynex Live',
     ctaBridgePill: 'Linco Bridge on GitHub',
-    ctaResumePill: 'Download Resume',
+    ctaResumePill: 'Resume',
     caseMetaRole: 'Role',
     caseMetaScope: 'Scope',
     caseMetaLocation: 'Location',
@@ -636,6 +666,7 @@ window.PORTFOLIO_DATA = {
         id: 'waynex',
         category: 'AI career platform',
         title: 'Waynex',
+        workLabel: '0–1 Product & Full-Stack',
         role: 'AI Native Career Platform · 0-1 & Full-Stack',
         scope: 'Web · Mobile KMP · Agent · Admin',
         year: '2026',
@@ -829,6 +860,7 @@ window.PORTFOLIO_DATA = {
         id: 'linco',
         category: 'Open-source agent bridge',
         title: 'Linco Bridge',
+        workLabel: 'Open-Source & Ecosystem',
         role: 'Open-Source Cross-Device Agent Bridge & Ecosystem',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
         location: 'Shenzhen',
@@ -939,7 +971,7 @@ window.PORTFOLIO_DATA = {
         category: 'Feedback analytics',
         title: 'InsightAgent',
         role: 'Xiaomi · AI Product Manager (0-1 Full-Stack)',
-        workLabel: 'Xiaomi · Multi-Agent Insight & Trend Platform',
+        workLabel: 'Xiaomi · Multi-Agent Platform',
         scope: 'Multi-Agent · Full-Stack · LangChain · Analytics',
         location: 'Beijing',
         year: '2025–2026',
@@ -1000,6 +1032,7 @@ window.PORTFOLIO_DATA = {
         id: 'enterprise',
         category: 'LLM evaluation',
         title: 'Enterprise Eval',
+        workLabel: 'LLM Benchmark Studio',
         role: 'Kaitong Finance · Solo 0-1 LLM Eval Platform',
         scope: 'LLM Benchmark · Multimodal · Full-Stack',
         location: 'Beijing',
@@ -1059,6 +1092,7 @@ window.PORTFOLIO_DATA = {
         id: 'vertical',
         category: 'Applied AI research',
         title: 'Vertical AI & Lab',
+        workLabel: 'Research & Embodied AI',
         role: 'Agri-LLM · Medical AI & Embodied Robotics',
         scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
         year: '2024–2025',
@@ -1137,6 +1171,28 @@ window.PORTFOLIO_DATA = {
         'Tianchi CCF LLM Security Challenge — Prelim Rank 2 / Final Rank 4',
         '2025 Graduate Electronic Design Contest (North China) — Provincial 1st Prize',
         '2 Invention Patents (Multimodal Medical Extraction; Multimodal Lab Connector) & 1 Academic Paper'
+      ],
+      portrait: {
+        img: 'assets/about/macau-walk.jpg',
+        alt: 'Runteng Li in Macau',
+        caption: 'MACAU · 2025 — Summer Exchange at MUST'
+      },
+      momentsTitle: 'Beyond the Screen',
+      moments: [
+        {
+          img: 'assets/about/graduation.jpg',
+          pos: '50% 24%',
+          tag: 'BEIJING · 2026',
+          title: 'M.Eng. Graduation · School of Automation & AI',
+          sub: 'Control Engineering · Jointly Supervised with Tsinghua'
+        },
+        {
+          img: 'assets/about/macau-profile.jpg',
+          pos: '50% 38%',
+          tag: 'MACAU · 2025',
+          title: 'Rainy Night Walk · Old Town Macau',
+          sub: 'MUST Exchange · Embodied AI & Multimodal LLMs'
+        }
       ]
     }
   }

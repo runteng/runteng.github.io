@@ -603,7 +603,10 @@
         <div class="container medium">
           <div class="intro-row">
             <div class="intro-left">
-              <h2 class="intro-statement reveal-up">${D.introStatement}</h2>
+              <h2 class="intro-statement reveal-up">
+                <span class="stmt-lead">${D.introStatementLead}</span>
+                <span class="stmt-sub">${D.introStatementSub}</span>
+              </h2>
             </div>
             <div class="intro-right">
               <p class="intro-body reveal-up">${D.introBody}</p>
@@ -640,14 +643,6 @@
         </div>
 
         <div class="center-btn-row">
-          <a href="https://waynex.lincolab.com/" target="_blank" rel="noopener noreferrer" class="btn-pill magnetic" data-strength="26">
-            <span class="btn-fill"></span>
-            <span class="btn-text"><span>${D.ctaWaynexPill}</span><sup class="pill-count">12.6K</sup></span>
-          </a>
-          <a href="https://github.com/lincotalk/linco-bridge" target="_blank" rel="noopener noreferrer" class="btn-pill magnetic" data-strength="26">
-            <span class="btn-fill"></span>
-            <span class="btn-text"><span>${D.ctaBridgePill}</span><sup class="pill-count">93★</sup></span>
-          </a>
           <a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="btn-pill magnetic" data-strength="26">
             <span class="btn-fill"></span>
             <span class="btn-text"><span>${D.ctaResumePill}</span><sup class="pill-count">PDF</sup></span>
@@ -1251,9 +1246,12 @@
                   </a>
                 </div>
               </div>
-              <div class="about-photo-frame">
-                <img src="assets/hero-original.jpg" alt="栗润腾" />
-              </div>
+              <figure class="about-photo-figure">
+                <div class="about-photo-frame js-zoomable" data-zoom-src="${(ab.portrait && ab.portrait.img) || 'assets/hero-original.jpg'}" data-zoom-caption="${(ab.portrait && ab.portrait.caption) || '栗润腾'}">
+                  <img src="${(ab.portrait && ab.portrait.img) || 'assets/hero-original.jpg'}" alt="${(ab.portrait && ab.portrait.alt) || '栗润腾'}" />
+                </div>
+                ${ab.portrait && ab.portrait.caption ? `<figcaption class="about-photo-caption">${ab.portrait.caption}</figcaption>` : ''}
+              </figure>
             </div>
           </div>
         </section>
@@ -1308,6 +1306,28 @@
             </div>
           </div>
         </section>
+
+        ${ab.moments && ab.moments.length ? `
+          <section class="about-pillars about-moments-section">
+            <div class="container medium">
+              <h2 class="about-section-h2">${ab.momentsTitle}</h2>
+              <div class="about-moments-grid">
+                ${ab.moments.map((m) => `
+                  <figure class="about-moment-card">
+                    <div class="about-moment-media js-zoomable" data-zoom-src="${m.img}" data-zoom-caption="${m.title} — ${m.sub}">
+                      <img src="${m.img}" alt="${m.title}" style="object-position:${m.pos || '50% 45%'};" loading="lazy" />
+                    </div>
+                    <figcaption class="about-moment-meta">
+                      <span class="about-moment-tag">${m.tag}</span>
+                      <div class="about-moment-title">${m.title}</div>
+                      <p class="about-moment-sub">${m.sub}</p>
+                    </figcaption>
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        ` : ''}
       </div>
 
       ${renderStandardFooter()}

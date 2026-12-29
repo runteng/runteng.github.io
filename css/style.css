@@ -27,6 +27,9 @@
   --font-sans: "DM Sans", "Inter", "Noto Sans SC", "PingFang SC", "Segoe UI Variable Text", sans-serif;
   --font-mono: "JetBrains Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-monospace, monospace;
 }
+html[data-lang="zh"] {
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html {
@@ -177,6 +180,22 @@ img { display: block; max-width: 100%; }
 .btn-pill-dark.is-hovered {
   color: var(--color-white);
   border-color: var(--color-accent);
+}
+.btn-pill-solid {
+  background: var(--color-dark-deep);
+  border-color: var(--color-dark-deep);
+  color: var(--color-white);
+  box-shadow: 0 18px 38px -18px rgba(11, 13, 20, 0.45);
+}
+.btn-pill-solid .btn-fill {
+  background: var(--color-accent);
+}
+.btn-pill-solid.is-hovered {
+  color: var(--color-white);
+  border-color: var(--color-accent);
+}
+.btn-pill-solid .pill-count {
+  opacity: 0.78;
 }
 .pill-count {
   font-family: var(--font-mono);
@@ -878,43 +897,66 @@ body.on-dark-surface .btn-hamburger .btn-click {
 /* ==================== 02. WHITE EDITORIAL INTRO ==================== */
 .home-intro {
   background: var(--color-white);
-  padding: var(--section-padding) 0 calc(var(--section-padding) * 0.72);
+  padding: clamp(80px, 14vh, 168px) 0 clamp(68px, 11vh, 132px);
 }
 .intro-row {
   display: grid;
-  grid-template-columns: 1.48fr 0.72fr;
-  gap: clamp(32px, 6vw, 88px);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+  gap: clamp(40px, 7.5vw, 116px);
   align-items: start;
 }
 .intro-statement {
   margin: 0;
-  font-size: clamp(1.5rem, 2.25vw, 2.35rem);
-  font-weight: 400;
-  line-height: 1.46;
-  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52em;
+  max-width: 21em;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
+}
+.intro-statement .stmt-lead {
+  display: block;
+  font-size: clamp(1.75rem, 2.55vw, 2.58rem);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.022em;
   color: var(--color-dark);
+}
+.intro-statement .stmt-sub {
+  display: block;
+  font-size: clamp(1.22rem, 1.62vw, 1.66rem);
+  font-weight: 400;
+  line-height: 1.56;
+  letter-spacing: -0.012em;
+  color: rgba(17, 21, 33, 0.48);
 }
 .intro-right {
   position: relative;
-  padding-top: 6px;
+  padding-top: 8px;
 }
 .intro-body {
-  margin: 0 0 3.6em;
-  font-size: 0.96em;
-  line-height: 1.72;
-  color: rgba(28, 29, 32, 0.72);
-  max-width: 22em;
+  margin: 0 0 2.6em;
+  font-size: 0.95em;
+  line-height: 1.82;
+  color: rgba(17, 21, 33, 0.7);
+  max-width: 22.5em;
+  font-variant-numeric: tabular-nums;
+  text-wrap: pretty;
 }
 .intro-btn-wrap {
   display: flex;
   justify-content: flex-start;
   will-change: transform;
 }
+.intro-btn-wrap .btn-round {
+  width: clamp(8.2em, 9.8vw, 9.6em);
+  height: clamp(8.2em, 9.8vw, 9.6em);
+}
 
 /* ==================== 03. RECENT WORK GIANT LIST ==================== */
 .work-section {
   background: var(--color-white);
-  padding: 24px 0 calc(var(--section-padding) * 0.45);
+  padding: clamp(20px, 3vh, 36px) 0 calc(var(--section-padding) * 0.45);
 }
 .work-subhead {
   display: flex;
@@ -947,8 +989,8 @@ body.on-dark-surface .btn-hamburger .btn-click {
   transition: transform 0.45s var(--ease-primary);
 }
 .work-role {
-  font-size: 0.96em;
-  color: var(--color-dark);
+  font-size: 0.95em;
+  color: rgba(17, 21, 33, 0.72);
   text-align: right;
   transition: transform 0.45s var(--ease-primary);
 }
@@ -958,11 +1000,9 @@ body.on-dark-surface .btn-hamburger .btn-click {
 
 .center-btn-row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 16px;
-  padding: clamp(56px, 8vh, 96px) 24px 20px;
+  padding: clamp(56px, 8vh, 92px) 24px 20px;
 }
 
 /* 3-Layer Cursor-Following Work Preview (Exact Dennis Snellenberg /12, /7, /6 Physics) */
@@ -1231,7 +1271,7 @@ body.on-dark-surface .btn-hamburger .btn-click {
 }
 .footer-top-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
 }
@@ -1276,7 +1316,8 @@ body.on-dark-surface .btn-hamburger .btn-click {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.56);
-  padding-bottom: 14px;
+  padding-top: 22px;
+  white-space: nowrap;
 }
 .footer-status-dot {
   width: 7px;
@@ -1288,7 +1329,7 @@ body.on-dark-surface .btn-hamburger .btn-click {
 
 .footer-stripe-wrap {
   position: relative;
-  margin: clamp(54px, 7.5vh, 84px) 0 clamp(46px, 6.5vh, 72px);
+  margin: clamp(68px, 9vh, 102px) 0 clamp(48px, 6.8vh, 76px);
 }
 .stripe-light {
   height: 1px;
@@ -2668,18 +2709,34 @@ body.on-dark-surface .btn-hamburger .btn-click {
   line-height: 1.82;
   color: rgba(28, 29, 32, 0.8);
 }
+.about-photo-figure {
+  margin: 0;
+}
 .about-photo-frame {
   aspect-ratio: 4 / 4.8;
   overflow: hidden;
   border-radius: 3px;
   background: #18191c;
+  cursor: zoom-in;
 }
 .about-photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 62%;
-  filter: saturate(0.72) contrast(1.04);
+  object-position: 50% 44%;
+  filter: saturate(0.86) contrast(1.03);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+.about-photo-frame:hover img {
+  transform: scale(1.025);
+  filter: saturate(0.96) contrast(1.04);
+}
+.about-photo-caption {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(28, 29, 32, 0.52);
 }
 .about-pillars {
   padding: clamp(56px, 8vh, 108px) 0;
@@ -2755,6 +2812,54 @@ body.on-dark-surface .btn-hamburger .btn-click {
   border-bottom: 1px solid var(--color-border);
   font-size: 0.95em;
   line-height: 1.6;
+}
+.about-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.6vw, 44px);
+}
+.about-moment-card {
+  margin: 0;
+}
+.about-moment-media {
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #18191c;
+  cursor: zoom-in;
+}
+.about-moment-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.03);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+.about-moment-media:hover img {
+  transform: scale(1.03);
+  filter: saturate(0.98) contrast(1.04);
+}
+.about-moment-meta {
+  margin-top: 16px;
+}
+.about-moment-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--color-accent-ink);
+  margin-bottom: 6px;
+}
+.about-moment-title {
+  font-size: 1.06em;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.about-moment-sub {
+  margin: 4px 0 0;
+  font-size: 0.88em;
+  line-height: 1.6;
+  color: rgba(28, 29, 32, 0.66);
 }
 
 /* Dark Interactive Multi-Screen Retina Workbench Stage (Enterprise Eval) */
@@ -3000,6 +3105,7 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .oss-pillars-grid,
   .about-pillars-grid,
   .about-honors-grid,
+  .about-moments-grid,
   .admin-pillars-strip { grid-template-columns: 1fr; }
   .mobile-scroll-stage { height: auto; padding: 64px 0; --reel-card-w: 270px; }
   .mobile-sticky-viewport { position: static; height: auto; gap: 28px; }
@@ -3017,8 +3123,8 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .hero-role-wrap { right: auto; left: var(--container-padding); top: 36%; }
   .hero-role { white-space: normal; }
   .work-subhead, .work-row { padding-inline: 0; }
-  .work-row { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .work-role { text-align: left; opacity: 0.65; }
+  .work-row { flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 26px; }
+  .work-role { text-align: left; font-size: 0.9rem; color: rgba(17, 21, 33, 0.56); }
   .mouse-pos-list-image, .mouse-pos-list-btn, .mouse-pos-list-span { display: none; }
   .gallery-row { width: 100%; margin-left: 0; grid-template-columns: repeat(2, 1fr); padding-inline: var(--container-padding); gap: 16px; }
   .footer-orb-parallax {
@@ -3033,6 +3139,46 @@ body.on-dark-surface .btn-hamburger .btn-click {
 @media (max-width: 720px) {
   :root {
     --container-padding: 20px;
+  }
+  .home-header {
+    min-height: 100svh;
+  }
+  .hero-ambient-blur,
+  .frame-caption {
+    display: none;
+  }
+  .editorial-portrait-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none !important;
+  }
+  .editorial-portrait-img {
+    transform: none;
+    object-position: 50% 56%;
+    filter: saturate(0.76) contrast(1.04) brightness(0.92);
+  }
+  .frame-film-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 13, 20, 0.54) 0%,
+      rgba(11, 13, 20, 0.22) 26%,
+      rgba(11, 13, 20, 0.04) 52%,
+      rgba(11, 13, 20, 0.16) 72%,
+      rgba(11, 13, 20, 0.78) 100%
+    );
+  }
+  .hero-role-wrap {
+    top: 20%;
+    left: var(--container-padding);
+    right: var(--container-padding);
+    transform: none;
+  }
+  .hero-role {
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
   }
   .nav-links { display: none; }
   .btn-hamburger {
@@ -3060,16 +3206,16 @@ body.on-dark-surface .btn-hamburger .btn-click {
   }
   /* Mobile High-Density Action Pills — replace bulky PC circular orbs on touch screens */
   .home-intro {
-    padding: 46px 0 28px;
+    padding: 64px 0 48px;
   }
   .intro-row {
-    gap: 16px;
+    gap: 20px;
   }
   .intro-body {
-    margin: 0 0 22px;
+    margin: 0 0 28px;
     max-width: none;
     font-size: 0.94rem;
-    line-height: 1.68;
+    line-height: 1.72;
   }
   .intro-btn-wrap {
     transform: none !important;
@@ -3082,10 +3228,13 @@ body.on-dark-surface .btn-hamburger .btn-click {
     font-size: 0.9rem;
     font-weight: 500;
     letter-spacing: 0.01em;
-    box-shadow: 0 12px 26px -12px rgba(11, 13, 20, 0.32);
+    box-shadow: 0 12px 26px -12px rgba(11, 13, 20, 0.28);
   }
   .work-section {
-    padding-top: 16px;
+    padding-top: 32px;
+  }
+  .center-btn-row {
+    padding: 44px 20px 24px;
   }
   .about-divider-row {
     margin: 28px 0 32px;
@@ -3095,8 +3244,16 @@ body.on-dark-surface .btn-hamburger .btn-click {
   }
   /* Crisp Mobile Typography — zero awkward orphan wraps */
   .intro-statement {
-    font-size: clamp(1.38rem, 5.4vw, 1.8rem);
-    line-height: 1.45;
+    gap: 12px;
+    max-width: none;
+  }
+  .intro-statement .stmt-lead {
+    font-size: clamp(1.48rem, 5.9vw, 1.82rem);
+    line-height: 1.38;
+  }
+  .intro-statement .stmt-sub {
+    font-size: clamp(1.04rem, 4.1vw, 1.2rem);
+    line-height: 1.62;
   }
   .about-hero-title {
     font-size: clamp(1.85rem, 7.6vw, 2.5rem);
@@ -3139,10 +3296,11 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .footer-status-note {
     white-space: nowrap;
     font-size: 0.84rem;
+    padding-top: 0;
     padding-bottom: 0;
   }
   .footer-stripe-wrap {
-    margin: 50px 0 58px;
+    margin: 62px 0 64px;
   }
   .footer-orb-parallax {
     position: absolute;
