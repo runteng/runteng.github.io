@@ -50,7 +50,28 @@ window.PORTFOLIO_DATA = {
     downloadResume: '下载简历',
     nextCaseLabel: 'Next case · 下一个作品',
     nextCaseCursor: '下一个',
-    allWorkBtn: '返回全部作品',
+    allWorkBtn: '查看全部作品',
+    workPageHeadline: '以真实上线代码与增长，<br/>定义下一代 AI 产品',
+    workFilterAll: '全部作品',
+    workFilterProduct: 'AI 产品与平台',
+    workFilterOss: '开源与科研',
+    workColProject: '项目',
+    workColLocation: '城市',
+    workColScope: '职责范围',
+    workColYear: '年份',
+    contactPageHeadline: '<span class="cta-line">一起开启</span><span class="cta-line">下一次 AI 合作</span>',
+    contactDetailsLabel: '联系方式',
+    contactLocationLabel: '所在城市与时区',
+    contactLocationVal: '中国 · 深圳（开放全国 AI PM 机会）',
+    contactSendBtn: '发送消息',
+    contactSentToast: '已为您唤起邮件客户端并复制留言内容',
+    contactFields: [
+      { id: 'name', num: '01', label: '你的称呼', placeholder: '例如：张明 · 产品总监', required: true },
+      { id: 'email', num: '02', label: '你的邮箱', placeholder: 'name@company.com', type: 'email', required: true },
+      { id: 'org', num: '03', label: '公司或团队名称', placeholder: '例如：某某科技 / AI 产品部' },
+      { id: 'topic', num: '04', label: '交流方向（岗位 / 合作）', placeholder: 'AI 产品经理岗位交流、Agent 项目合作或技术探讨' },
+      { id: 'message', num: '05', label: '补充说明', placeholder: '你好润腾，想聊聊...', textarea: true }
+    ],
     aboutPageHeadline: '以全栈工程落地 AI 产品，用真实增长定义下一代交互。',
     aboutPillarsTitle: '我能为团队带来的核心能力',
     aboutPillars: [
@@ -533,7 +554,58 @@ window.PORTFOLIO_DATA = {
               '融乘数科 AI 算法工程师经历：垂直数据构建、LoRA 微调、RAG 优化与开源模型国产化部署验证。'
             ]
           }
-        ]
+        ],
+        recognition: {
+          kicker: 'SELECTED RECOGNITION · 5 NATIONAL & REGIONAL HONORS',
+          title: '精选国家级竞赛与科研实证',
+          proofLabel: '凭证',
+          stageImg: 'assets/awards/jd-health-stage.webp',
+          stageTag: 'CAAI · JD HEALTH · 2024',
+          stageTitle: '京东健康 · 全球医疗 AI 创新大赛全国总决赛一等奖',
+          stageSub: '中国人工智能学会主办 · 医疗健康大模型赛道 · 50,000 元',
+          items: [
+            {
+              year: '2024',
+              title: '京东健康 · 全球医疗 AI 创新大赛（CAAI）',
+              detail: '医疗健康大模型应用 · 50,000 元奖金',
+              award: '全国一等奖',
+              cert: 'assets/awards/jd-health-cert.webp',
+              certCaption: '京东健康 · 全球医疗 AI 创新大赛（中国人工智能学会）全国总决赛一等奖'
+            },
+            {
+              year: '2024',
+              title: '“申昊杯”第六届中国研究生机器人创新设计大赛',
+              detail: '第一完成人 · 无人实验室多模态认知机器人',
+              award: '全国二等奖',
+              cert: 'assets/awards/shenhao-cup.webp',
+              certCaption: '“申昊杯”第六届中国研究生机器人创新设计大赛全国总决赛二等奖'
+            },
+            {
+              year: '2024',
+              title: 'CCF 大模型安全挑战赛 · 阿里云天池',
+              detail: '第一完成人 · 全球 310 队红队安全攻防',
+              award: '复赛第 4 / 初赛第 2',
+              cert: 'assets/awards/ccf-llm-sec.webp',
+              certCaption: '2024 CCF 大模型安全挑战赛（阿里云天池）复赛第 4 名'
+            },
+            {
+              year: '2024',
+              title: '数字中国创新大赛 · 数据要素赛道',
+              detail: '肝柔相济医疗大模型 · 4 / 2,200',
+              award: '全国三等奖',
+              cert: 'assets/awards/digital-china.webp',
+              certCaption: '2024 数字中国创新大赛全国总决赛三等奖'
+            },
+            {
+              year: '2025',
+              title: '第二十届中国研究生电子设计竞赛',
+              detail: '第一完成人 · 大模型蔬菜数字孪生系统',
+              award: '华北一等奖',
+              cert: 'assets/awards/gdec-2025.webp',
+              certCaption: '第二十届中国研究生电子设计竞赛华北分赛区团队一等奖'
+            }
+          ]
+        }
       }
     ],
 
@@ -566,16 +638,56 @@ window.PORTFOLIO_DATA = {
         { period: '2023.12 – 2024.03', company: '苏州市融乘数科智能科技有限责任公司', role: 'AI 算法工程师（实习）', desc: '负责多领域数据集构建、Prompt 与 LoRA 微调、RAG 优化及开源模型国产化部署验证。' }
       ],
       education: [
-        { school: '北京信息科技大学 · 控制工程（全日制硕士）', period: '2023.09 – 2026.06', detail: '清华大学联合培养（导师：清华孙富春）· 研究方向：大模型垂直领域应用；2025.07–08 赴澳门科技大学交流（具身智能与多模态大模型）。' },
-        { school: '安阳师范学院 · 电气工程及其自动化（全日制学士）', period: '2018.09 – 2022.06', detail: '物理与电气工程学院' }
+        { school: '北京信息科技大学 · 控制工程（全日制硕士）', period: '2023.09 – 2026.06', detail: '清华大学联合培养（导师：清华孙富春）· 研究方向：大模型垂直领域应用；2025.07–08 赴澳门科技大学交流（具身智能与多模态大模型）。' }
       ],
+      honorsProofLabel: '凭证',
       honors: [
-        '京东健康 · 全球医疗 AI 创新大赛（医疗健康大模型应用）全国总决赛一等奖',
-        '“申昊杯”第六届中国研究生机器人创新设计大赛全国总决赛二等奖',
-        '2024 数字中国创新大赛全国总决赛三等奖（4 / 2200）',
-        '天池 CCF 大模型安全挑战赛初赛第 2 / 复赛第 4',
-        '2025 研究生电子设计竞赛华北赛区省一等奖',
-        '2 项发明专利成果（多模态病历信息抽取方法；多模态测控仪器智能连接方法及装置）& 1 篇学术论文'
+        {
+          year: '2024',
+          title: '京东健康 · 全球医疗 AI 创新大赛（CAAI 主办）',
+          detail: '医疗健康大模型创新应用 · 50,000 元奖金',
+          award: '全国总决赛一等奖',
+          cert: 'assets/awards/jd-health-cert.webp',
+          certCaption: '京东健康 · 全球医疗 AI 创新大赛（中国人工智能学会）全国总决赛一等奖'
+        },
+        {
+          year: '2024',
+          title: '“申昊杯”第六届中国研究生机器人创新设计大赛',
+          detail: '第一完成人 · 多模态认知大模型无人实验室柔顺连接机器人',
+          award: '全国总决赛二等奖',
+          cert: 'assets/awards/shenhao-cup.webp',
+          certCaption: '“申昊杯”第六届中国研究生机器人创新设计大赛全国总决赛二等奖'
+        },
+        {
+          year: '2024',
+          title: 'CCF 大模型安全挑战赛 · 阿里云天池',
+          detail: '第一完成人 · 内容安全检测器红队攻击（全球 310 支队伍）',
+          award: '复赛第 4 / 初赛第 2',
+          cert: 'assets/awards/ccf-llm-sec.webp',
+          certCaption: '2024 CCF 大模型安全挑战赛（阿里云天池）复赛第 4 名'
+        },
+        {
+          year: '2024',
+          title: '数字中国创新大赛 · 数据要素赛道',
+          detail: '“肝柔相济”医疗大模型医患交互平台（4 / 2,200）',
+          award: '全国总决赛三等奖',
+          cert: 'assets/awards/digital-china.webp',
+          certCaption: '2024 数字中国创新大赛全国总决赛三等奖'
+        },
+        {
+          year: '2025',
+          title: '第二十届中国研究生电子设计竞赛',
+          detail: '第一完成人 · 基于大语言模型的蔬菜生长数字孪生决策系统',
+          award: '华北赛区一等奖',
+          cert: 'assets/awards/gdec-2025.webp',
+          certCaption: '第二十届中国研究生电子设计竞赛华北分赛区团队一等奖'
+        },
+        {
+          year: '2024–25',
+          title: '核心知识产权与学术成果',
+          detail: '多模态病历信息抽取方法；多模态测控仪器智能连接方法及装置',
+          award: '2 项发明专利 & 1 篇论文'
+        }
       ],
       portrait: {
         img: 'assets/about/macau-walk.jpg',
@@ -648,6 +760,27 @@ window.PORTFOLIO_DATA = {
     nextCaseLabel: 'Next case',
     nextCaseCursor: 'Next case',
     allWorkBtn: 'All work',
+    workPageHeadline: 'Creating next level<br/>AI products',
+    workFilterAll: 'All',
+    workFilterProduct: 'AI Products',
+    workFilterOss: 'OSS & Research',
+    workColProject: 'PROJECT',
+    workColLocation: 'LOCATION',
+    workColScope: 'SERVICES',
+    workColYear: 'YEAR',
+    contactPageHeadline: '<span class="cta-line">Let\'s start a</span><span class="cta-line">project together</span>',
+    contactDetailsLabel: 'CONTACT DETAILS',
+    contactLocationLabel: 'LOCATION & TIME',
+    contactLocationVal: 'Shenzhen, China (Open to AI PM Roles)',
+    contactSendBtn: 'Send it!',
+    contactSentToast: 'Mail client opened & inquiry copied to clipboard',
+    contactFields: [
+      { id: 'name', num: '01', label: "What's your name?", placeholder: 'Alex Chen *', required: true },
+      { id: 'email', num: '02', label: "What's your email?", placeholder: 'alex@company.com *', type: 'email', required: true },
+      { id: 'org', num: '03', label: "What's the name of your organization?", placeholder: 'Company / AI Team' },
+      { id: 'topic', num: '04', label: 'What role or collaboration are you exploring?', placeholder: 'AI PM role, Agent product, advisory...' },
+      { id: 'message', num: '05', label: 'Your message', placeholder: 'Hello Runteng, can we chat about...', textarea: true }
+    ],
     aboutPageHeadline: 'Shipping AI-native products from zero to production growth.',
     aboutPillarsTitle: 'How I help teams ship',
     aboutPillars: [
@@ -1130,7 +1263,58 @@ window.PORTFOLIO_DATA = {
               'Prior AI Algorithm Engineer intern covering datasets, LoRA fine-tuning, RAG, and open-source model deployment.'
             ]
           }
-        ]
+        ],
+        recognition: {
+          kicker: 'SELECTED RECOGNITION · 5 NATIONAL & REGIONAL HONORS',
+          title: 'Selected Competitions & Research Verification',
+          proofLabel: 'Proof',
+          stageImg: 'assets/awards/jd-health-stage.webp',
+          stageTag: 'CAAI · JD HEALTH · 2024',
+          stageTitle: 'JD Health Global Medical AI Challenge — National 1st Prize',
+          stageSub: 'Hosted by CAAI & JD Health · Medical LLM Track (¥50,000 Prize)',
+          items: [
+            {
+              year: '2024',
+              title: 'JD Health Global Medical AI Innovation Challenge (CAAI)',
+              detail: 'Medical LLM Application Track · ¥50,000 Grand Prize',
+              award: 'National 1st Prize',
+              cert: 'assets/awards/jd-health-cert.webp',
+              certCaption: 'JD Health Global Medical AI Innovation Challenge (CAAI) — National 1st Prize'
+            },
+            {
+              year: '2024',
+              title: '6th China Graduate Robotics Innovation Design Competition',
+              detail: 'Lead Author · Multimodal LLM Unmanned Lab Robot',
+              award: 'National 2nd Prize',
+              cert: 'assets/awards/shenhao-cup.webp',
+              certCaption: '6th China Graduate Robotics Innovation Design Competition (Shenhao Cup) — National 2nd Prize'
+            },
+            {
+              year: '2024',
+              title: 'CCF LLM Security Challenge · Alibaba Cloud Tianchi',
+              detail: 'Lead Author · Red-Teaming Track (310 Global Teams)',
+              award: 'Final #4 / Prelim #2',
+              cert: 'assets/awards/ccf-llm-sec.webp',
+              certCaption: '2024 CCF LLM Security Challenge (Alibaba Tianchi) — Final Rank #4'
+            },
+            {
+              year: '2024',
+              title: 'Digital China Innovation Contest · National Summit',
+              detail: 'Hepatology LLM Clinical Assistant · Rank 4 / 2,200',
+              award: 'National 3rd Prize',
+              cert: 'assets/awards/digital-china.webp',
+              certCaption: '2024 Digital China Innovation Contest — National 3rd Prize'
+            },
+            {
+              year: '2025',
+              title: '20th China Graduate Electronic Design Contest',
+              detail: 'Lead Author · LLM Agricultural Digital Twin System',
+              award: 'North China 1st Prize',
+              cert: 'assets/awards/gdec-2025.webp',
+              certCaption: '20th China Graduate Electronic Design Contest (North China) — 1st Prize'
+            }
+          ]
+        }
       }
     ],
 
@@ -1163,16 +1347,56 @@ window.PORTFOLIO_DATA = {
         { period: '2023.12 – 2024.03', company: 'Suzhou Rongcheng Digital Tech', role: 'AI Algorithm Engineer (Intern)', desc: 'Dataset curation, Prompt & LoRA fine-tuning, local RAG optimization, and open-source model deployment.' }
       ],
       education: [
-        { school: 'Beijing Information Science & Technology University · M.Eng. Control Engineering', period: '2023.09 – 2026.06', detail: 'Jointly supervised with Tsinghua University (Prof. Fuchun Sun) · Vertical LLM Applications; 2025.07–08 Exchange at MUST (Embodied AI & Multimodal LLMs).' },
-        { school: 'Anyang Normal University · B.Eng. Electrical Engineering & Automation', period: '2018.09 – 2022.06', detail: 'School of Physics and Electrical Engineering' }
+        { school: 'Beijing Information Science & Technology University · M.Eng. Control Engineering', period: '2023.09 – 2026.06', detail: 'Jointly supervised with Tsinghua University (Prof. Fuchun Sun) · Vertical LLM Applications; 2025.07–08 Exchange at MUST (Embodied AI & Multimodal LLMs).' }
       ],
+      honorsProofLabel: 'Proof',
       honors: [
-        'JD Health Global Medical AI Innovation Challenge (LLM Track) — National 1st Prize',
-        '6th China Graduate Robotics Innovation Design Competition (Shenhao Cup) — National 2nd Prize',
-        '2024 Digital China Innovation Contest — National 3rd Prize (Rank 4 / 2,200)',
-        'Tianchi CCF LLM Security Challenge — Prelim Rank 2 / Final Rank 4',
-        '2025 Graduate Electronic Design Contest (North China) — Provincial 1st Prize',
-        '2 Invention Patents (Multimodal Medical Extraction; Multimodal Lab Connector) & 1 Academic Paper'
+        {
+          year: '2024',
+          title: 'JD Health Global Medical AI Innovation Challenge (CAAI)',
+          detail: 'Medical LLM Application Track · ¥50,000 Grand Prize',
+          award: 'National 1st Prize',
+          cert: 'assets/awards/jd-health-cert.webp',
+          certCaption: 'JD Health Global Medical AI Innovation Challenge (CAAI) — National 1st Prize'
+        },
+        {
+          year: '2024',
+          title: '6th China Graduate Robotics Innovation Design Competition',
+          detail: 'Lead Author · Multimodal LLM Unmanned Lab Compliant Robot',
+          award: 'National 2nd Prize',
+          cert: 'assets/awards/shenhao-cup.webp',
+          certCaption: '6th China Graduate Robotics Innovation Design Competition (Shenhao Cup) — National 2nd Prize'
+        },
+        {
+          year: '2024',
+          title: 'CCF LLM Security Challenge · Alibaba Cloud Tianchi',
+          detail: 'Lead Author · Red-Teaming Content Safety Track (310 Global Teams)',
+          award: 'Final #4 / Prelim #2',
+          cert: 'assets/awards/ccf-llm-sec.webp',
+          certCaption: '2024 CCF LLM Security Challenge (Alibaba Tianchi) — Final Rank #4'
+        },
+        {
+          year: '2024',
+          title: 'Digital China Innovation Contest · National Summit',
+          detail: 'Hepatology LLM Clinical Assistant · Rank 4 / 2,200',
+          award: 'National 3rd Prize',
+          cert: 'assets/awards/digital-china.webp',
+          certCaption: '2024 Digital China Innovation Contest — National 3rd Prize'
+        },
+        {
+          year: '2025',
+          title: '20th China Graduate Electronic Design Contest',
+          detail: 'Lead Author · LLM-Powered Agricultural Growth Digital Twin',
+          award: 'North China 1st Prize',
+          cert: 'assets/awards/gdec-2025.webp',
+          certCaption: '20th China Graduate Electronic Design Contest (North China) — 1st Prize'
+        },
+        {
+          year: '2024–25',
+          title: 'Intellectual Property & Academic Output',
+          detail: 'Multimodal Medical Record Extraction; Intelligent Multimodal Instrument Connector',
+          award: '2 Invention Patents & 1 Paper'
+        }
       ],
       portrait: {
         img: 'assets/about/macau-walk.jpg',

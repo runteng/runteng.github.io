@@ -31,9 +31,11 @@
   const VIDEO_INLINE_ATTRS = 'playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"';
 
   function parseHash() {
-    const raw = (window.location.hash || '#/').replace(/^#/, '');
-    if (!raw || raw === '/') return { view: 'home' };
+    const raw = (window.location.hash || '#/').replace(/^#/, '').replace(/\/+$/, '') || '/';
+    if (raw === '/') return { view: 'home' };
+    if (raw === '/work') return { view: 'works' };
     if (raw === '/about') return { view: 'about' };
+    if (raw === '/contact') return { view: 'contact' };
     const m = raw.match(/^\/work\/([a-z0-9-]+)$/i);
     if (m) return { view: 'work', id: m[1] };
     return { view: 'home' };
@@ -42,7 +44,9 @@
   function routeLabel(route) {
     const D = t();
     if (route.view === 'home') return lang === 'zh' ? '栗润腾' : 'Home';
+    if (route.view === 'works') return lang === 'zh' ? '作品' : 'Work';
     if (route.view === 'about') return lang === 'zh' ? '关于与履历' : 'About';
+    if (route.view === 'contact') return lang === 'zh' ? '联系我' : 'Contact';
     if (route.view === 'work') {
       const w = D.works.find((x) => x.id === route.id);
       return w ? w.title : 'Work';
@@ -146,11 +150,15 @@
 
     const newHash = nextRoute.view === 'home'
       ? '#/'
-      : nextRoute.view === 'about'
-        ? '#/about'
-        : `#/work/${nextRoute.id}`;
+      : nextRoute.view === 'works'
+        ? '#/work'
+        : nextRoute.view === 'about'
+          ? '#/about'
+          : nextRoute.view === 'contact'
+            ? '#/contact'
+            : `#/work/${nextRoute.id}`;
 
-    if (prefersReducedMotion || !transitionScreen) {
+    if (!transitionScreen) {
       currentRoute = nextRoute;
       if (window.location.hash !== newHash) history.pushState(null, '', newHash);
       renderRoute();
@@ -166,78 +174,145 @@
     document.documentElement.style.cursor = 'wait';
     if (transitionTitle) transitionTitle.textContent = routeLabel(nextRoute);
 
-    // Stage 0: Reset curtain below viewport with convex top lip ready
+    const arcHeight = window.innerWidth > 540 ? '16vh' : '8vh';
+
+    // Stage 0: Reset curtain below viewport with lush convex top & bottom arcs
     transitionScreen.style.transition = 'none';
-    transitionScreen.style.transform = 'translate3d(0, 108%, 0)';
+    transitionScreen.style.transform = 'translate3d(0, 118%, 0)';
     transitionTopArc.style.transition = 'none';
-    transitionTopArc.style.height = window.innerWidth > 540 ? '10vh' : '5vh';
+    transitionTopArc.style.height = arcHeight;
     transitionBottomArc.style.transition = 'none';
-    transitionBottomArc.style.height = window.innerWidth > 540 ? '10vh' : '5vh';
+    transitionBottomArc.style.height = arcHeight;
     transitionWords.style.transition = 'none';
     transitionWords.style.opacity = '0';
-    transitionWords.style.transform = 'translate(-50%, -25%)';
+    transitionWords.style.transform = 'translate(-50%, -18%)';
 
-    // Force reflow
-    void transitionScreen.offsetHeight;
+    // Double-rAF guarantees Chromium GPU compositor commits Stage 0 before starting Stage 1 transition
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        // Stage 1 (0 -> 580ms): Rise from bottom with curved leading lip flattening into full dark veil
+        transitionScreen.style.transition = 'transform 0.58s cubic-bezier(0.76, 0, 0.24, 1)';
+        transitionScreen.style.transform = 'translate3d(0, 0%, 0)';
+        transitionTopArc.style.transition = 'height 0.56s cubic-bezier(0.76, 0, 0.24, 1)';
+        transitionTopArc.style.height = '0vh';
 
-    // Stage 1 (0 -> 480ms): Rise from bottom (Power4.easeIn feel)
-    transitionScreen.style.transition = 'transform 0.48s cubic-bezier(0.76, 0, 0.24, 1)';
-    transitionScreen.style.transform = 'translate3d(0, 0%, 0)';
-    transitionTopArc.style.transition = 'height 0.42s cubic-bezier(0.76, 0, 0.24, 1)';
-    transitionTopArc.style.height = '0vh';
+        // Route title glides cleanly into center
+        setTimeout(() => {
+          transitionWords.style.transition = 'opacity 0.36s ease, transform 0.56s cubic-bezier(0.16, 1, 0.3, 1)';
+          transitionWords.style.opacity = '1';
+          transitionWords.style.transform = 'translate(-50%, -50%)';
+        }, 150);
 
-    // Word glides up into center
-    setTimeout(() => {
-      transitionWords.style.transition = 'opacity 0.36s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
-      transitionWords.style.opacity = '1';
-      transitionWords.style.transform = 'translate(-50%, -50%)';
-    }, 180);
+        // Stage 2 (600ms): Swap full page invisibly behind black curtain
+        setTimeout(() => {
+          currentRoute = nextRoute;
+          if (window.location.hash !== newHash) history.pushState(null, '', newHash);
+          renderRoute();
+          hardResetScroll(0);
+        }, 600);
 
-    // Stage 2 (500ms): Swap full page invisibly behind black curtain
-    setTimeout(() => {
-      currentRoute = nextRoute;
-      if (window.location.hash !== newHash) history.pushState(null, '', newHash);
+        // Stage 3 (940ms -> 1820ms): Pull curtain cleanly up out the top with prominent trailing curved lip
+        // while simultaneously lifting the new page (.once-in) from 34vh -> 0 in one unified motion
+        setTimeout(() => {
+          transitionWords.style.transition = 'opacity 0.36s ease, transform 0.55s cubic-bezier(0.76, 0, 0.24, 1)';
+          transitionWords.style.opacity = '0';
+          transitionWords.style.transform = 'translate(-50%, -82%)';
+
+          transitionScreen.style.transition = 'transform 0.88s cubic-bezier(0.76, 0, 0.24, 1)';
+          transitionScreen.style.transform = 'translate3d(0, -118%, 0)';
+          transitionBottomArc.style.transition = 'height 0.92s cubic-bezier(0.76, 0, 0.24, 1)';
+          transitionBottomArc.style.height = '0vh';
+
+          triggerOnceIn();
+        }, 940);
+
+        // Stage 4 (1880ms): Cleanup & optional scroll to section/tour
+        setTimeout(() => {
+          transitionScreen.style.transition = 'none';
+          transitionScreen.style.transform = 'translate3d(0, 120%, 0)';
+          document.documentElement.style.cursor = '';
+          isTransitioning = false;
+
+          if (pendingAnchorScroll) {
+            const sel = pendingAnchorScroll;
+            pendingAnchorScroll = null;
+            setTimeout(() => scrollSmoothToElement(sel), 60);
+          } else if (pendingTourId) {
+            const tid = pendingTourId;
+            pendingTourId = null;
+            setTimeout(() => activateCaseTour(tid, true), 60);
+          }
+        }, 1880);
+      });
+    });
+  }
+
+  function runOpeningPreloader() {
+    if (!transitionScreen) {
       renderRoute();
-      hardResetScroll(0);
-    }, 500);
+      return;
+    }
 
-    // Stage 3 (800ms -> 1550ms): Pull curtain out the top with curved trailing bottom lip + trigger .once-in
-    setTimeout(() => {
-      transitionWords.style.transition = 'opacity 0.35s ease, transform 0.5s ease';
-      transitionWords.style.opacity = '0';
-      transitionWords.style.transform = 'translate(-50%, -72%)';
+    isTransitioning = true;
+    const arcHeight = window.innerWidth > 540 ? '18vh' : '9vh';
+    const isHome = currentRoute.view === 'home';
+    const greetings = isHome
+      ? (lang === 'zh' ? ['Hello', '你好', '栗润腾'] : ['Hello', '你好', 'Runteng Li'])
+      : [routeLabel(currentRoute)];
 
-      transitionScreen.style.transition = 'transform 0.78s cubic-bezier(0.76, 0, 0.24, 1)';
-      transitionScreen.style.transform = 'translate3d(0, -108%, 0)';
-      transitionBottomArc.style.transition = 'height 0.82s cubic-bezier(0.76, 0, 0.24, 1)';
-      transitionBottomArc.style.height = '0vh';
+    // Cover screen immediately before mounting route behind it
+    transitionScreen.style.transition = 'none';
+    transitionScreen.style.transform = 'translate3d(0, 0%, 0)';
+    transitionTopArc.style.transition = 'none';
+    transitionTopArc.style.height = '0vh';
+    transitionBottomArc.style.transition = 'none';
+    transitionBottomArc.style.height = arcHeight;
+    transitionWords.style.transition = 'none';
+    transitionWords.style.opacity = '0';
+    transitionWords.style.transform = 'translate(-50%, -30%)';
+    if (transitionTitle) transitionTitle.textContent = greetings[0];
 
-      triggerOnceIn();
-    }, 800);
+    renderRoute();
+    hardResetScroll(0);
 
-    // Stage 4 (1600ms): Cleanup & optional scroll to section/tour
-    setTimeout(() => {
-      transitionScreen.style.transition = 'none';
-      transitionScreen.style.transform = 'translate3d(0, 115%, 0)';
-      document.documentElement.style.cursor = '';
-      isTransitioning = false;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        transitionWords.style.transition = 'opacity 0.3s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1)';
+        transitionWords.style.opacity = '1';
+        transitionWords.style.transform = 'translate(-50%, -50%)';
 
-      if (pendingAnchorScroll) {
-        const sel = pendingAnchorScroll;
-        pendingAnchorScroll = null;
-        setTimeout(() => scrollSmoothToElement(sel), 60);
-      } else if (pendingTourId) {
-        const tid = pendingTourId;
-        pendingTourId = null;
-        setTimeout(() => activateCaseTour(tid, true), 60);
-      }
-    }, 1580);
+        if (isHome) {
+          setTimeout(() => { if (transitionTitle) transitionTitle.textContent = greetings[1]; }, 280);
+          setTimeout(() => { if (transitionTitle) transitionTitle.textContent = greetings[2]; }, 560);
+        }
+
+        const exitAt = isHome ? 940 : 480;
+        setTimeout(() => {
+          transitionWords.style.transition = 'opacity 0.34s ease, transform 0.52s cubic-bezier(0.76, 0, 0.24, 1)';
+          transitionWords.style.opacity = '0';
+          transitionWords.style.transform = 'translate(-50%, -82%)';
+
+          transitionScreen.style.transition = 'transform 0.9s cubic-bezier(0.76, 0, 0.24, 1)';
+          transitionScreen.style.transform = 'translate3d(0, -118%, 0)';
+          transitionBottomArc.style.transition = 'height 0.94s cubic-bezier(0.76, 0, 0.24, 1)';
+          transitionBottomArc.style.height = '0vh';
+
+          triggerOnceIn();
+        }, exitAt);
+
+        setTimeout(() => {
+          transitionScreen.style.transition = 'none';
+          transitionScreen.style.transform = 'translate3d(0, 120%, 0)';
+          isTransitioning = false;
+        }, exitAt + 960);
+      });
+    });
   }
 
   function triggerOnceIn() {
     const items = Array.from(document.querySelectorAll('.once-in'));
     items.forEach((el, i) => {
-      setTimeout(() => el.classList.add('is-entered'), 60 + i * 75);
+      setTimeout(() => el.classList.add('is-entered'), 40 + i * 75);
     });
   }
 
@@ -365,7 +440,7 @@
       mode !== 'none' &&
       (isTransitioning ||
         isNavOpen() ||
-        (mode === 'work' && currentRoute.view !== 'home') ||
+        (mode === 'work' && currentRoute.view !== 'home' && currentRoute.view !== 'works') ||
         (mode === 'next' && currentRoute.view !== 'work'))
     ) {
       mode = 'none';
@@ -419,9 +494,10 @@
         </a>
 
         <ul class="nav-links">
-          <li><a href="#/" class="nav-item magnetic ${activeNav === 'work' ? 'is-active' : ''}" data-strength="16" data-route="/" data-scroll-target="#work"><span class="btn-text">${D.navWork}</span></a></li>
+          <li><a href="#/" class="nav-item magnetic ${activeNav === 'home' ? 'is-active' : ''}" data-strength="16" data-route="/"><span class="btn-text">${D.navHome}</span></a></li>
+          <li><a href="#/work" class="nav-item magnetic ${activeNav === 'work' ? 'is-active' : ''}" data-strength="16" data-route="/work"><span class="btn-text">${D.navWork}</span></a></li>
           <li><a href="#/about" class="nav-item magnetic ${activeNav === 'about' ? 'is-active' : ''}" data-strength="16" data-route="/about"><span class="btn-text">${D.navAbout}</span></a></li>
-          <li><a href="#contact" class="nav-item magnetic" data-strength="16" data-local-scroll="#contact"><span class="btn-text">${D.navContact}</span></a></li>
+          <li><a href="#/contact" class="nav-item magnetic ${activeNav === 'contact' ? 'is-active' : ''}" data-strength="16" data-route="/contact"><span class="btn-text">${D.navContact}</span></a></li>
           <li><a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="nav-item magnetic" data-strength="16"><span class="btn-text">${D.navResumeShort}</span></a></li>
           <li><button type="button" class="nav-item lang-switch magnetic" data-strength="16" data-lang-toggle><span class="btn-text">${lang === 'zh' ? 'EN' : '中文'}</span></button></li>
           <li class="nav-mobile-only"><button type="button" class="nav-item nav-menu-trigger magnetic" data-strength="16" data-open-menu><span class="btn-text">${D.navMenu}</span></button></li>
@@ -453,7 +529,7 @@
             <div class="footer-stripe-wrap">
               <div class="stripe-light"></div>
               <div class="footer-orb-parallax" id="footerOrbParallax">
-                <a href="mailto:369805210@qq.com" class="btn-round btn-blue magnetic" data-strength="100" data-strength-text="50">
+                <a href="#/contact" class="btn-round btn-blue magnetic" data-strength="100" data-strength-text="50" data-route="/contact">
                   <span class="btn-fill"></span>
                   <span class="btn-text">${D.getInTouchBtn}</span>
                 </a>
@@ -667,9 +743,9 @@
         </div>
 
         <div class="center-btn-row">
-          <a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="btn-pill magnetic" data-strength="26">
+          <a href="#/work" class="btn-pill magnetic" data-strength="26" data-route="/work">
             <span class="btn-fill"></span>
-            <span class="btn-text"><span>${D.ctaResumePill}</span><sup class="pill-count">PDF</sup></span>
+            <span class="btn-text"><span>${D.allWorkBtn}</span><sup class="pill-count">${D.works.length}</sup></span>
           </a>
         </div>
       </section>
@@ -783,6 +859,35 @@
     if (external || watch) return external + watch;
     return `
       <a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="cover-action">${D.downloadResume}<span aria-hidden="true">↓</span></a>`;
+  }
+
+  function renderAwardLedger(items, proofLabel, isCompact = false) {
+    if (!items || !items.length) return '';
+    return `
+      <div class="award-ledger ${isCompact ? 'is-compact' : ''}">
+        ${items.map((item) => {
+          if (typeof item === 'string') {
+            return `<div class="award-row"><div class="award-main"><span class="award-title">${item}</span></div></div>`;
+          }
+          const hasCert = Boolean(item.cert);
+          const tag = hasCert ? 'button' : 'div';
+          const attrs = hasCert
+            ? `type="button" class="award-row is-clickable js-zoomable" data-zoom-src="${item.cert}" data-zoom-caption="${item.certCaption || item.title}"`
+            : `class="award-row"`;
+          return `
+            <${tag} ${attrs}>
+              <span class="award-year">${item.year}</span>
+              <div class="award-main">
+                <span class="award-title">${item.title}</span>
+                ${item.detail ? `<span class="award-detail">${item.detail}</span>` : ''}
+              </div>
+              <span class="award-tier">${item.award}</span>
+              <span class="award-action">${hasCert ? `${proofLabel} ↗` : ''}</span>
+            </${tag}>
+          `;
+        }).join('')}
+      </div>
+    `;
   }
 
   function renderCaseCover(w) {
@@ -1186,6 +1291,32 @@
 
         ${closingEditorialHTML}
 
+        ${w.recognition ? `
+        <section class="case-recognition-section">
+          <div class="container medium">
+            <div class="recognition-header">
+              <span class="micro-label">${w.recognition.kicker}</span>
+              <h2 class="decisions-heading">${w.recognition.title}</h2>
+            </div>
+            <div class="recognition-split">
+              <div class="recognition-ledger-col">
+                ${renderAwardLedger(w.recognition.items, w.recognition.proofLabel || '凭证', true)}
+              </div>
+              <figure class="recognition-stage-card">
+                <div class="recognition-stage-media js-zoomable" data-zoom-src="${w.recognition.stageImg}" data-zoom-caption="${w.recognition.stageTitle} — ${w.recognition.stageSub}">
+                  <img src="${w.recognition.stageImg}" alt="${w.recognition.stageTitle}" loading="lazy" />
+                </div>
+                <figcaption class="recognition-stage-meta">
+                  <span class="about-moment-tag">${w.recognition.stageTag}</span>
+                  <div class="recognition-stage-title">${w.recognition.stageTitle}</div>
+                  <p class="recognition-stage-sub">${w.recognition.stageSub}</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        ` : ''}
+
         ${w.complianceNote ? `
         <aside class="case-compliance-bar" aria-label="Compliance notice">
           <div class="container medium">
@@ -1220,7 +1351,7 @@
             </a>
             <div class="stripe-light"></div>
             <div class="next-case-all-row">
-              <a href="#/" class="btn-pill btn-pill-dark magnetic" data-strength="25" data-strength-text="15" data-route="/" data-scroll-target="#work">
+              <a href="#/work" class="btn-pill btn-pill-dark magnetic" data-strength="25" data-strength-text="15" data-route="/work">
                 <span class="btn-fill"></span>
                 <span class="btn-text"><span>${D.allWorkBtn}</span><sup class="pill-count">${D.works.length}</sup></span>
               </a>
@@ -1230,6 +1361,235 @@
           ${renderBottomBar()}
         </div>
       </footer>
+    `;
+  }
+
+  /* ==================== 6B. Standalone /work Archive & /contact Dark Page ==================== */
+  let workFilter = 'all';
+  let workViewMode = 'list';
+
+  function workMatchesFilter(w, f) {
+    if (f === 'all') return true;
+    const isOss = w.id === 'linco' || w.id === 'vertical';
+    return f === 'oss' ? isOss : !isOss;
+  }
+
+  function buildWorksHTML() {
+    const D = t();
+    const productCount = D.works.filter((w) => workMatchesFilter(w, 'product')).length;
+    const ossCount = D.works.filter((w) => workMatchesFilter(w, 'oss')).length;
+    const indexed = D.works.map((w, idx) => ({ w, idx })).filter(({ w }) => workMatchesFilter(w, workFilter));
+
+    return `
+      <div class="works-page">
+        ${renderNavBar('light', 'work')}
+
+        <section class="works-hero-wrap">
+          <div class="container medium">
+            <h1 class="works-hero-title once-in">${D.workPageHeadline}</h1>
+
+            <div class="works-controls-row once-in">
+              <div class="works-filter-group" role="tablist" aria-label="Filter projects">
+                <button type="button" class="btn-pill ${workFilter === 'all' ? 'btn-pill-solid' : ''} magnetic" data-strength="20" data-work-filter="all">
+                  <span class="btn-fill"></span>
+                  <span class="btn-text"><span>${D.workFilterAll}</span><sup class="pill-count">${D.works.length}</sup></span>
+                </button>
+                <button type="button" class="btn-pill ${workFilter === 'product' ? 'btn-pill-solid' : ''} magnetic" data-strength="20" data-work-filter="product">
+                  <span class="btn-fill"></span>
+                  <span class="btn-text"><span>${D.workFilterProduct}</span><sup class="pill-count">${productCount}</sup></span>
+                </button>
+                <button type="button" class="btn-pill ${workFilter === 'oss' ? 'btn-pill-solid' : ''} magnetic" data-strength="20" data-work-filter="oss">
+                  <span class="btn-fill"></span>
+                  <span class="btn-text"><span>${D.workFilterOss}</span><sup class="pill-count">${ossCount}</sup></span>
+                </button>
+              </div>
+
+              <div class="works-view-toggle" role="group" aria-label="Toggle layout">
+                <button type="button" class="view-icon-btn ${workViewMode === 'list' ? 'is-active' : ''} magnetic" data-strength="18" data-work-view="list" aria-label="List view">
+                  <span class="btn-fill"></span>
+                  <span class="btn-text">
+                    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                      <path d="M1 1.5H17M1 7H17M1 12.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </button>
+                <button type="button" class="view-icon-btn ${workViewMode === 'grid' ? 'is-active' : ''} magnetic" data-strength="18" data-work-view="grid" aria-label="Grid view">
+                  <span class="btn-fill"></span>
+                  <span class="btn-text">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="1" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                      <rect x="9.5" y="1" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                      <rect x="1" y="9.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                      <rect x="9.5" y="9.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="works-archive-section once-in">
+          <div class="container" id="worksArchiveBody">
+            ${renderWorksArchiveInner()}
+          </div>
+        </section>
+      </div>
+
+      ${renderStandardFooter()}
+    `;
+  }
+
+  function renderWorksArchiveInner() {
+    const D = t();
+    const indexed = D.works.map((w, idx) => ({ w, idx })).filter(({ w }) => workMatchesFilter(w, workFilter));
+    if (workViewMode === 'list') {
+      return `
+        <div class="works-table-head">
+          <span class="micro-label">${D.workColProject}</span>
+          <span class="micro-label">${D.workColLocation}</span>
+          <span class="micro-label">${D.workColScope}</span>
+          <span class="micro-label" style="text-align:right;">${D.workColYear}</span>
+        </div>
+        <ul class="work-list works-archive-list" id="workList">
+          ${indexed.map(({ w, idx }) => `
+            <li class="work-item" data-work-idx="${idx}">
+              <a href="#/work/${w.id}" class="work-row works-archive-row" data-route="/work/${w.id}">
+                <h3 class="work-title">${w.title}</h3>
+                <span class="work-meta-cell">${w.location || 'Shenzhen'}</span>
+                <span class="work-meta-cell">${w.workLabel || w.role}</span>
+                <span class="work-meta-year">${w.year}</span>
+              </a>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+    return `
+      <div class="works-card-grid">
+        ${indexed.map(({ w }) => `
+          <a href="#/work/${w.id}" class="work-grid-card" data-route="/work/${w.id}">
+            <div class="work-grid-thumb" style="background:${w.bg};">
+              ${w.screenshot
+                ? `<img src="${w.thumb || w.screenshot}" alt="${w.title}" loading="eager" />`
+                : `<div class="work-grid-art"><img src="assets/covers/lab-knot.webp" alt="${w.title}" /></div>`}
+            </div>
+            <div class="work-grid-info">
+              <h3 class="work-grid-title">${w.title}</h3>
+              <div class="work-grid-stripe"></div>
+              <div class="work-grid-foot">
+                <span>${w.workLabel || w.role}</span>
+                <span class="work-grid-year">${w.year}</span>
+              </div>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function updateWorksArchiveSmooth() {
+    const body = document.getElementById('worksArchiveBody');
+    if (!body) return;
+    setFloatMode('none');
+    document.querySelectorAll('[data-work-filter]').forEach((b) => {
+      b.classList.toggle('btn-pill-solid', b.dataset.workFilter === workFilter);
+    });
+    document.querySelectorAll('[data-work-view]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.workView === workViewMode);
+    });
+    body.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+    body.style.opacity = '0';
+    body.style.transform = 'translate3d(0, 12px, 0)';
+    setTimeout(() => {
+      body.innerHTML = renderWorksArchiveInner();
+      const wl = document.getElementById('workList');
+      if (wl) {
+        wl.onpointerleave = () => setFloatMode('none');
+        wl.querySelectorAll('.work-item').forEach((li) => {
+          li.addEventListener('pointerenter', () => setFloatMode('work', Number(li.dataset.workIdx)));
+        });
+      }
+      requestAnimationFrame(() => {
+        body.style.transition = 'opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)';
+        body.style.opacity = '1';
+        body.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }, 180);
+  }
+
+  function buildContactHTML() {
+    const D = t();
+    return `
+      <div class="contact-page">
+        ${renderNavBar('dark', 'contact')}
+
+        <section class="contact-hero-wrap">
+          <div class="container medium">
+            <div class="contact-hero-row once-in">
+              <h1 class="contact-hero-title">
+                <span class="contact-title-avatar"><img src="assets/hero-original.jpg" alt="栗润腾" /></span>
+                <span>${D.contactPageHeadline}</span>
+              </h1>
+              <span class="contact-hero-arrow" aria-hidden="true">↙</span>
+            </div>
+
+            <div class="contact-grid once-in">
+              <form class="contact-form" id="contactForm" novalidate>
+                ${D.contactFields.map((f) => `
+                  <div class="contact-field">
+                    <span class="contact-field-num">${f.num}</span>
+                    <div class="contact-field-body">
+                      <label for="cf_${f.id}">${f.label}</label>
+                      ${f.textarea
+                        ? `<textarea id="cf_${f.id}" name="${f.id}" rows="3" placeholder="${f.placeholder}"></textarea>`
+                        : `<input id="cf_${f.id}" name="${f.id}" type="${f.type || 'text'}" placeholder="${f.placeholder}" ${f.required ? 'required' : ''} />`}
+                    </div>
+                  </div>
+                `).join('')}
+                <div class="contact-submit-row">
+                  <div class="contact-submit-stripe"></div>
+                  <div class="contact-submit-orb">
+                    <button type="submit" class="btn-round btn-blue magnetic" data-strength="90" data-strength-text="45">
+                      <span class="btn-fill"></span>
+                      <span class="btn-text">${D.contactSendBtn}</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <aside class="contact-aside">
+                <div class="contact-aside-block">
+                  <h5 class="micro-label">${D.contactDetailsLabel}</h5>
+                  <ul class="contact-aside-list">
+                    <li><button type="button" class="underline-link" data-copy="369805210@qq.com">369805210@qq.com</button></li>
+                    <li><button type="button" class="underline-link" data-copy="+86 150 3720 8116">+86 150 3720 8116</button></li>
+                  </ul>
+                </div>
+
+                <div class="contact-aside-block">
+                  <h5 class="micro-label">${D.contactLocationLabel}</h5>
+                  <p class="contact-aside-val">${D.contactLocationVal}</p>
+                  <p class="contact-aside-time local-time-clock">--:-- GMT+8</p>
+                </div>
+
+                <div class="contact-aside-block">
+                  <h5 class="micro-label">${D.socialsLabel}</h5>
+                  <ul class="contact-aside-list">
+                    <li><a href="https://waynex.lincolab.com/" target="_blank" rel="noopener noreferrer" class="underline-link">Waynex ↗</a></li>
+                    <li><a href="https://github.com/lincotalk/linco-bridge" target="_blank" rel="noopener noreferrer" class="underline-link">GitHub · Linco Bridge ↗</a></li>
+                    <li><a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="underline-link">${D.navResumeShort} ↓</a></li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <div class="container medium contact-bottom-wrap">
+          ${renderBottomBar()}
+        </div>
+      </div>
     `;
   }
 
@@ -1325,9 +1685,7 @@
                 </div>
               `).join('')}
             </div>
-            <div class="about-honors-grid">
-              ${ab.honors.map((h) => `<div class="about-honor-item">${h}</div>`).join('')}
-            </div>
+            ${renderAwardLedger(ab.honors, ab.honorsProofLabel || '凭证', false)}
           </div>
         </section>
 
@@ -1449,7 +1807,8 @@
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
     document.body.classList.toggle('viewing-case', currentRoute.view === 'work');
-    document.title = currentRoute.view === 'work'
+    document.body.classList.toggle('viewing-contact', currentRoute.view === 'contact');
+    document.title = currentRoute.view !== 'home'
       ? `${routeLabel(currentRoute)} — ${D.pageTitle}`
       : D.pageTitle;
 
@@ -1464,8 +1823,9 @@
     document.querySelectorAll('#fixedNavLinks .fixed-nav-item').forEach((item) => {
       const key = item.dataset.navKey;
       const active = (currentRoute.view === 'home' && key === 'home')
-        || (currentRoute.view === 'work' && key === 'work')
-        || (currentRoute.view === 'about' && key === 'about');
+        || ((currentRoute.view === 'work' || currentRoute.view === 'works') && key === 'work')
+        || (currentRoute.view === 'about' && key === 'about')
+        || (currentRoute.view === 'contact' && key === 'contact');
       item.classList.toggle('is-active', active);
     });
 
@@ -1474,11 +1834,52 @@
     if (pageRoot) {
       if (currentRoute.view === 'work') {
         pageRoot.innerHTML = buildCaseHTML(currentRoute.id);
+      } else if (currentRoute.view === 'works') {
+        pageRoot.innerHTML = buildWorksHTML();
       } else if (currentRoute.view === 'about') {
         pageRoot.innerHTML = buildAboutHTML();
+      } else if (currentRoute.view === 'contact') {
+        pageRoot.innerHTML = buildContactHTML();
       } else {
         pageRoot.innerHTML = buildHomeHTML();
       }
+    }
+
+    // Bind /work filter pills & list/grid toggle (smooth archive transition without re-animating header)
+    document.querySelectorAll('[data-work-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (workFilter === (btn.dataset.workFilter || 'all')) return;
+        workFilter = btn.dataset.workFilter || 'all';
+        updateWorksArchiveSmooth();
+      });
+    });
+    document.querySelectorAll('[data-work-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (workViewMode === (btn.dataset.workView || 'list')) return;
+        workViewMode = btn.dataset.workView || 'list';
+        updateWorksArchiveSmooth();
+      });
+    });
+
+    // Bind /contact form submit (opens mailto + copies structured message to clipboard)
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(contactForm);
+        const name = String(fd.get('name') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const org = String(fd.get('org') || '').trim();
+        const topic = String(fd.get('topic') || '').trim();
+        const msg = String(fd.get('message') || '').trim();
+        const subject = encodeURIComponent(`[Portfolio] ${topic || 'AI PM / Collaboration'} — ${name || 'Visitor'}`);
+        const bodyText = `Name: ${name}\nEmail: ${email}\nOrg: ${org}\nTopic: ${topic}\n\n${msg}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(bodyText).catch(() => {});
+        }
+        showToast(D.contactSentToast);
+        window.location.href = `mailto:369805210@qq.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+      });
     }
 
     const stackGal = document.getElementById('stackGallery');
@@ -1665,10 +2066,11 @@
     const cinemaSection = document.querySelector('.block-cinema');
     const inDarkHero = heroSection ? heroSection.getBoundingClientRect().bottom > 80 : false;
     const inDarkFooter = curveTrigger ? curveTrigger.getBoundingClientRect().top < 90 : false;
+    const inDarkContact = currentRoute.view === 'contact';
     const inDarkCinema = cinemaSection
       ? (cinemaSection.getBoundingClientRect().top < 80 && cinemaSection.getBoundingClientRect().bottom > 80)
       : false;
-    document.body.classList.toggle('on-dark-surface', inDarkHero || inDarkFooter || inDarkCinema);
+    document.body.classList.toggle('on-dark-surface', inDarkHero || inDarkFooter || inDarkCinema || inDarkContact);
 
     // 0) Auto-dismiss floating preview if user scrolled past its trigger zone without moving pointer
     if (floatImage && floatImage.classList.contains('is-active')) {
@@ -2172,7 +2574,9 @@
       e.preventDefault();
       const raw = routeEl.dataset.route;
       let next = { view: 'home' };
-      if (raw === '/about') next = { view: 'about' };
+      if (raw === '/work') next = { view: 'works' };
+      else if (raw === '/about') next = { view: 'about' };
+      else if (raw === '/contact') next = { view: 'contact' };
       else if (raw.startsWith('/work/')) next = { view: 'work', id: raw.replace('/work/', '') };
       runCurvedTransition(next, {
         scrollTo: routeEl.dataset.scrollTarget || null,
@@ -2199,6 +2603,6 @@
   }
   setInterval(updateAllClocks, 15000);
 
-  // Initial mount
-  renderRoute();
+  // Initial mount with Dennis curved opening preloader (once per session)
+  runOpeningPreloader();
 })();
