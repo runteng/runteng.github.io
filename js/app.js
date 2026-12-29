@@ -135,14 +135,14 @@
       if (options.scrollTo) scrollSmoothToElement(options.scrollTo);
       else if (options.tourId) activateCaseTour(options.tourId, true);
       else {
-        targetScroll = 0;
-        isWheelActive = true;
+        if (prefersReducedMotion || isTouchDevice()) hardResetScroll();
+        else {
+          targetScroll = 0;
+          isWheelActive = true;
+        }
       }
       return;
     }
-
-    pendingAnchorScroll = options.scrollTo || null;
-    pendingTourId = options.tourId || null;
 
     const newHash = nextRoute.view === 'home'
       ? '#/'
@@ -154,9 +154,14 @@
       currentRoute = nextRoute;
       if (window.location.hash !== newHash) history.pushState(null, '', newHash);
       renderRoute();
+      hardResetScroll();
+      if (options.scrollTo) scrollSmoothToElement(options.scrollTo);
+      else if (options.tourId) activateCaseTour(options.tourId, true);
       return;
     }
 
+    pendingAnchorScroll = options.scrollTo || null;
+    pendingTourId = options.tourId || null;
     isTransitioning = true;
     document.documentElement.style.cursor = 'wait';
     if (transitionTitle) transitionTitle.textContent = routeLabel(nextRoute);
@@ -660,7 +665,7 @@
   }
 
   // Apple / Awwwards Sticky Full-Width Stacking Gallery (pure vertical wheel scroll, zero side-text clutter)
-  function renderStackGallery(sg) {
+  function renderStackGallery(sg, useImageBackdrop = false) {
     const total = String(sg.items.length).padStart(2, '0');
     return `
       <section class="stack-gallery-section" id="stackGallery">
@@ -673,7 +678,7 @@
             ${sg.items.map((item, i) => `
               <article class="stack-card" style="--stack-i:${i};">
                 <div class="stack-card-inner">
-                  <div class="stack-card-bar">
+                  <div class="stack-card-bar"${useImageBackdrop ? ` style="--card-photo: url('${new URL(item.img, document.baseURI).href}')"` : ''}>
                     <div class="stack-card-left">
                       <span class="stack-card-num">${String(i + 1).padStart(2, '0')} / ${total}</span>
                       <h3 class="stack-card-title">${item.title}</h3>
@@ -723,6 +728,81 @@
     });
   }
 
+  function renderCoverVisual(w) {
+    if (w.id === 'vertical') {
+      return '<div class="cover-object"><img src="assets/covers/lab-knot.webp" alt="" width="2660" height="1950" fetchpriority="high"></div>';
+    }
+    const desktop = w.id === 'linco'
+      ? '<img class="cover-bridge" src="assets/covers/linco-devices.webp" alt="" width="2320" height="1315" fetchpriority="high">'
+      : `<span class="cover-window">
+          ${w.id === 'waynex' ? '<span class="cover-browser">waynex.lincolab.com</span>' : ''}
+          <img src="${w.screenshot}" alt="" fetchpriority="high">
+        </span>`;
+    return `
+      <button type="button" class="cover-screenshot js-zoomable" data-zoom-src="${w.screenshot}" data-zoom-caption="${w.title}" aria-label="${t().zoomImage} · ${w.title}">
+        ${desktop}
+      </button>
+      ${w.id === 'waynex' ? `
+        <button type="button" class="cover-phone js-zoomable" data-zoom-src="assets/waynex/mobile-home.png" data-zoom-caption="Waynex · Mobile" aria-label="${t().zoomImage} · Waynex Mobile">
+          <img src="assets/waynex/mobile-home.png" alt="" width="1170" height="2532">
+        </button>` : ''}`;
+  }
+
+  function renderCoverActions(w) {
+    const D = t();
+    const external = w.url ? `
+      <a href="${w.url}" class="cover-action" target="_blank" rel="noopener noreferrer">
+        ${w.id === 'linco' ? D.openRepoBtn : D.liveSiteBtn}
+        <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M4.6 4H16v11.4"/></svg>
+      </a>` : '';
+    const watch = w.mediaShowcase?.fullDemoVideo ? `
+      <button type="button" class="${w.url ? 'cover-watch' : 'cover-action'}" id="playWalkthrough" aria-controls="walkthrough">
+        ${w.url ? '<span class="cover-play" aria-hidden="true"></span>' : ''}
+        ${D.watchDemo}
+        ${w.url ? '' : '<span aria-hidden="true">↓</span>'}
+      </button>` : '';
+    if (external || watch) return external + watch;
+    return `
+      <a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="cover-action">${D.downloadResume}<span aria-hidden="true">↓</span></a>`;
+  }
+
+  function renderCaseCover(w) {
+    const D = t();
+    const mark = w.id === 'vertical'
+      ? '<span aria-hidden="true" class="cover-symbol">✳</span>'
+      : `<img class="cover-mark" alt="" src="assets/covers/${w.id}-mark.webp">`;
+    return `
+      <section class="case-cover" aria-labelledby="coverTitle">
+        ${renderNavBar('light', 'work')}
+        <div class="cover-layout">
+          <div class="cover-intro">
+            <div class="cover-copy once-in">
+              <div class="cover-category">${mark}${w.category}<span class="cover-year">${w.year}</span></div>
+              <h1 id="coverTitle" class="case-hero-title">${w.title}</h1>
+              <p class="case-manifesto">${w.summary}</p>
+              <div class="cover-actions">${renderCoverActions(w)}</div>
+            </div>
+            <div class="cover-visual once-in">${renderCoverVisual(w)}</div>
+          </div>
+          ${w.complianceNote ? `<p class="case-compliance-note">${w.complianceNote}</p>` : ''}
+          <div class="cover-details once-in">
+            <dl class="case-kpi-grid">
+              ${w.kpis.map(k => `
+                <div class="case-kpi-cell">
+                  <dt class="case-kpi-label">${k.label}</dt>
+                  <dd class="case-kpi-val">${k.value.replace(/(★|亿\+|[WK]?\+|%)$/, '<small>$1</small>')}</dd>
+                </div>`).join('')}
+            </dl>
+            <dl class="cover-credits">
+              <div><dt>${D.caseMetaRole}</dt><dd>${w.role}</dd></div>
+              <div><dt>${D.caseMetaScope}</dt><dd>${w.scope}</dd></div>
+              <div><dt>${D.caseMetaLocation}</dt><dd>${w.location || 'Shenzhen'}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>`;
+  }
+
   function buildCaseHTML(workId) {
     const D = t();
     const idx = Math.max(0, D.works.findIndex((w) => w.id === workId));
@@ -730,40 +810,9 @@
     const nextW = D.works[(idx + 1) % D.works.length];
     const ms = w.mediaShowcase;
 
-    // Live site / GitHub / Resume overlapping orb
-    const orbHref = w.url ? w.url : 'assets/Li-Runteng-Resume.pdf';
-    const orbLabel = w.id === 'waynex'
-      ? `${D.liveSiteBtn} ↗`
-      : w.id === 'linco'
-        ? `${D.openRepoBtn} ↗`
-        : `${D.resumeOrbBtn} ↓`;
-    const orbAttrs = w.url ? 'target="_blank" rel="noopener noreferrer"' : 'download="栗润腾-AI产品经理简历.pdf"';
-
-    const isShot = Boolean(w.screenshot);
-    const demo = ms?.playLabel;
-    const heroMediaBlock = isShot
-      ? `
-        <div class="case-hero-media is-ui-stage">
-          <div class="ui-stage-frame js-zoomable" data-zoom-src="${w.screenshot}" data-zoom-caption="${w.title}">
-            <img src="${w.screenshot}" alt="${w.title}" />
-          </div>
-        </div>
-      `
-      : `
-        <div class="case-hero-media">
-          <div class="case-hero-media-inner js-parallax-media">
-            <div class="case-hero-poster-plate" style="background:${w.bg}; color:${w.fg};">
-              <span class="micro-label" style="opacity:0.65;">${w.previewTag}</span>
-              <div class="poster-stat-xl">${w.previewStat}</div>
-              <div class="poster-sub-xl">${w.previewSub}</div>
-            </div>
-          </div>
-        </div>
-      `;
-
     let deviceBlocksHTML = '';
     if (ms) {
-      const muteDemo = demo || (ms.playInView && !isMobileDevice() && !prefersReducedMotion);
+      const muteDemo = ms.muted || (ms.playInView && !isMobileDevice() && !prefersReducedMotion);
       const firstTour = ms.tours && ms.tours[0];
       const firstScreen = ms.screenTours && ms.screenTours.items && ms.screenTours.items[0];
       const proof = ms.engineeringProof || ms.agentWorkflow;
@@ -777,11 +826,11 @@
               <h3 class="cinema-title">${ms.fullDemoTitle}</h3>
               ${ms.fullDemoCaption ? `<p class="cinema-sub">${ms.fullDemoCaption}</p>` : ''}
             </div>
-            <div class="macbook-mockup${ms.playInView ? ' recorded-demo' : ''}"${demo ? ' id="walkthrough"' : ''}>
+            <div class="macbook-mockup${ms.playInView ? ' recorded-demo' : ''}" id="walkthrough">
               <div class="macbook-lid">
                 <div class="macbook-camera"></div>
                 <div class="macbook-screen">
-                  <video src="${ms.fullDemoVideo}" poster="${ms.fullDemoPoster}" controls aria-label="${ms.fullDemoTitle}" ${ms.playInView ? 'data-play-in-view' : ''} ${muteDemo ? 'muted' : ''} preload="${demo || ms.playInView ? 'none' : 'metadata'}" ${VIDEO_INLINE_ATTRS}></video>
+                  <video src="${ms.fullDemoVideo}" poster="${ms.fullDemoPoster}" controls aria-label="${ms.fullDemoTitle}" ${ms.playInView ? 'data-play-in-view' : ''} ${muteDemo ? 'muted' : ''} preload="none" ${VIDEO_INLINE_ATTRS}></video>
                 </div>
               </div>
               <div class="macbook-base"></div>
@@ -1001,7 +1050,7 @@
         </section>
         ` : ''}
 
-        ${ms.stackGallery ? renderStackGallery(ms.stackGallery) : ''}
+        ${ms.stackGallery ? renderStackGallery(ms.stackGallery, w.id === 'insightagent') : ''}
 
         ${ms.ossExperience ? `
         <!-- Block 5C: Open-Source Links, 6 Pillars & Scannable WeChat Mini Program QR -->
@@ -1070,7 +1119,6 @@
     const nextPeekInnerBg = nextW.fg === '#FFFFFF' ? '#141518' : '#FFFFFF';
     const nextPeekInnerFg = nextW.fg === '#FFFFFF' ? '#FFFFFF' : '#1C1D20';
 
-    const kpiItems = w.kpis || w.metrics.map((m) => ({ value: m, label: '' }));
     const closingEditorialHTML = w.decisions
       ? `
         <section class="case-decisions-section">
@@ -1112,65 +1160,8 @@
         : '');
 
     return `
-      <div class="case-page">
-        ${renderNavBar('light', 'work')}
-
-        <section class="case-top-wrap">
-          <div class="container medium">
-            <div class="case-title-row once-in">
-              <div class="case-title-main">
-                <h1 class="case-hero-title">${w.title}</h1>
-                <p class="case-manifesto">${w.summary}</p>
-              </div>
-              <div class="case-live-orb-wrap" id="caseLiveOrbParallax">
-                ${demo ? `
-                <button type="button" class="btn-round btn-blue btn-case-orb magnetic" data-strength="100" data-strength-text="50" id="playWalkthrough" aria-controls="walkthrough">
-                  <span class="btn-fill"></span>
-                  <span class="btn-text">${demo} ↓</span>
-                </button>
-                ` : `<a href="${orbHref}" ${orbAttrs} class="btn-round btn-blue btn-case-orb magnetic" data-strength="100" data-strength-text="50">
-                  <span class="btn-fill"></span>
-                  <span class="btn-text">${orbLabel}</span>
-                </a>`}
-              </div>
-            </div>
-
-            <div class="case-meta-grid once-in">
-              <div class="case-meta-col">
-                <span class="micro-label">${D.caseMetaRole}</span>
-                <div class="case-meta-stripe"></div>
-                <p class="case-meta-val">${w.role}</p>
-              </div>
-              <div class="case-meta-col">
-                <span class="micro-label">${D.caseMetaScope}</span>
-                <div class="case-meta-stripe"></div>
-                <p class="case-meta-val">${w.scope || w.metrics[0]}</p>
-              </div>
-              <div class="case-meta-col">
-                <span class="micro-label">${D.caseMetaYear}</span>
-                <div class="case-meta-stripe"></div>
-                <p class="case-meta-val">${w.location || 'Shenzhen'} · ${w.year}</p>
-              </div>
-            </div>
-
-            <div class="case-kpi-grid once-in">
-              ${kpiItems.map((k) => `
-                <div class="case-kpi-cell">
-                  <div class="case-kpi-val">${k.value}</div>
-                  ${k.label ? `<div class="case-kpi-label">${k.label}</div>` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </section>
-
-        <section class="case-intro-image-section once-in">
-          <div class="container">
-            <div class="case-intro-image-wrap">
-              ${heroMediaBlock}
-            </div>
-          </div>
-        </section>
+      <div class="case-page" data-case="${w.id}">
+        ${renderCaseCover(w)}
 
         ${deviceBlocksHTML}
 
@@ -1413,6 +1404,7 @@
     const D = t();
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    document.body.classList.toggle('viewing-case', currentRoute.view === 'work');
     document.title = currentRoute.view === 'work'
       ? `${routeLabel(currentRoute)} — ${D.pageTitle}`
       : D.pageTitle;
@@ -1692,24 +1684,8 @@
     const stackGal = document.getElementById('stackGallery');
     if (stackGal) updateStackGallery(stackGal);
 
-    // 5) Case Study header "Live site" blue orb subtle scroll float + vertical parallax media frames
-    const caseOrb = document.getElementById('caseLiveOrbParallax');
-    if (caseOrb && isDesktop) {
-      const shiftY = Math.round(Math.min(32, Math.max(-44, -sy * 0.09)));
-      caseOrb.style.transform = `translate3d(0, ${shiftY}px, 0)`;
-    }
+    // 5) Scroll-driven phone reel and dock
     if (isDesktop) {
-      document.querySelectorAll('.js-parallax-media').forEach((el) => {
-        const parent = el.parentElement;
-        if (!parent) return;
-        const rect = parent.getBoundingClientRect();
-        if (rect.top < vh && rect.bottom > 0) {
-          const prog = (vh - rect.top) / (vh + rect.height) - 0.5;
-          el.style.transform = `translate3d(0, ${(prog * -64).toFixed(1)}px, 0)`;
-        }
-      });
-
-      // 5b) Apple / Awwwards Sticky Horizontal Scroll-Driven iPhone Reel + Entry/Exit Dwell + Crisp 1:1 Focus + Liquid Dock
       const reelStage = document.getElementById('mobileScrollStage');
       const reelTrack = document.getElementById('mobileReelTrack');
       if (reelStage && reelTrack) {

@@ -35,14 +35,16 @@ window.PORTFOLIO_DATA = {
     ctaWaynexPill: '体验 Waynex 线上产品',
     ctaBridgePill: 'Linco Bridge 开源仓库',
     ctaResumePill: '下载完整简历',
-    caseMetaRole: 'ROLE',
-    caseMetaScope: 'SCOPE',
-    caseMetaYear: 'YEAR',
+    caseMetaRole: '职责',
+    caseMetaScope: '范围',
+    caseMetaLocation: '地点',
+    watchDemo: '观看演示',
+    zoomImage: '查看高清图片',
     decisionsKicker: 'PRODUCT DECISIONS · 关键产品思考',
     decisionsTitle: '从 0 到 1 背后的三个核心取舍',
     liveSiteBtn: '访问线上',
     openRepoBtn: '开源仓库',
-    resumeOrbBtn: '简历 PDF',
+    downloadResume: '下载简历',
     nextCaseLabel: 'Next case · 下一个作品',
     nextCaseCursor: '下一个',
     allWorkBtn: '返回全部作品',
@@ -64,6 +66,7 @@ window.PORTFOLIO_DATA = {
     works: [
       {
         id: 'waynex',
+        category: 'AI 求职平台',
         title: 'Waynex',
         role: 'AI Native 求职平台 · 0-1 主导 & 全栈交付',
         scope: 'Web · Mobile KMP · Agent · Admin',
@@ -256,6 +259,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'linco',
+        category: '开源跨端 Agent',
         title: 'Linco Bridge',
         role: '开源跨端 Agent 桥接平台 & 开发者生态',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
@@ -364,6 +368,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'insightagent',
+        category: '用户反馈分析',
         title: 'InsightAgent',
         role: '小米 · AI 产品经理（0-1 独立全栈交付）',
         workLabel: '小米 · 多智能体用户反馈与趋势洞察平台',
@@ -384,7 +389,7 @@ window.PORTFOLIO_DATA = {
           { value: '4', label: '协作智能体闭环' }
         ],
         mediaShowcase: {
-          playLabel: '观看演示',
+          muted: true,
           fullDemoVideo: 'assets/insightagent/tour.mp4?v=2',
           fullDemoPoster: 'assets/insightagent/analysis.webp?v=2',
           fullDemoKicker: 'PRODUCT FILM · 00:24',
@@ -425,6 +430,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'enterprise',
+        category: '大模型评测',
         title: 'Enterprise Eval',
         role: '开通金融 · 0-1 独立全栈大模型评测平台',
         scope: 'LLM Benchmark · Multimodal · Full-Stack',
@@ -448,7 +454,7 @@ window.PORTFOLIO_DATA = {
           { value: '200+', label: '月均自动化评测任务' }
         ],
         mediaShowcase: {
-          playLabel: '观看演示',
+          muted: true,
           fullDemoVideo: 'assets/enterprise/tour.mp4?v=1',
           fullDemoPoster: 'assets/enterprise/eval-text-compare.png',
           fullDemoKicker: 'PRODUCT FILM · 00:45',
@@ -483,6 +489,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'vertical',
+        category: '垂直应用与研究',
         title: 'Vertical AI & Lab',
         role: '农业大模型 · 多模态医疗 & 具身机器人',
         scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
@@ -596,14 +603,16 @@ window.PORTFOLIO_DATA = {
     ctaWaynexPill: 'Visit Waynex Live',
     ctaBridgePill: 'Linco Bridge on GitHub',
     ctaResumePill: 'Download Resume',
-    caseMetaRole: 'ROLE',
-    caseMetaScope: 'SCOPE',
-    caseMetaYear: 'YEAR',
+    caseMetaRole: 'Role',
+    caseMetaScope: 'Scope',
+    caseMetaLocation: 'Location',
+    watchDemo: 'Watch demo',
+    zoomImage: 'View full image',
     decisionsKicker: 'PRODUCT DECISIONS',
     decisionsTitle: 'Three Defining Trade-offs Behind Waynex',
     liveSiteBtn: 'Live site',
     openRepoBtn: 'GitHub',
-    resumeOrbBtn: 'Resume',
+    downloadResume: 'Download résumé',
     nextCaseLabel: 'Next case',
     nextCaseCursor: 'Next case',
     allWorkBtn: 'All work',
@@ -625,6 +634,7 @@ window.PORTFOLIO_DATA = {
     works: [
       {
         id: 'waynex',
+        category: 'AI career platform',
         title: 'Waynex',
         role: 'AI Native Career Platform · 0-1 & Full-Stack',
         scope: 'Web · Mobile KMP · Agent · Admin',
@@ -817,6 +827,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'linco',
+        category: 'Open-source agent bridge',
         title: 'Linco Bridge',
         role: 'Open-Source Cross-Device Agent Bridge & Ecosystem',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
@@ -925,6 +936,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'insightagent',
+        category: 'Feedback analytics',
         title: 'InsightAgent',
         role: 'Xiaomi · AI Product Manager (0-1 Full-Stack)',
         workLabel: 'Xiaomi · Multi-Agent Insight & Trend Platform',
@@ -945,7 +957,7 @@ window.PORTFOLIO_DATA = {
           { value: '4', label: 'Multi-Agent Pipeline' }
         ],
         mediaShowcase: {
-          playLabel: 'Watch demo',
+          muted: true,
           fullDemoVideo: 'assets/insightagent/tour.mp4?v=2',
           fullDemoPoster: 'assets/insightagent/analysis.webp?v=2',
           fullDemoKicker: 'PRODUCT FILM · 00:24',
@@ -986,6 +998,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'enterprise',
+        category: 'LLM evaluation',
         title: 'Enterprise Eval',
         role: 'Kaitong Finance · Solo 0-1 LLM Eval Platform',
         scope: 'LLM Benchmark · Multimodal · Full-Stack',
@@ -1009,7 +1022,7 @@ window.PORTFOLIO_DATA = {
           { value: '200+', label: 'Monthly Automated Runs' }
         ],
         mediaShowcase: {
-          playLabel: 'Watch demo',
+          muted: true,
           fullDemoVideo: 'assets/enterprise/tour.mp4?v=1',
           fullDemoPoster: 'assets/enterprise/eval-text-compare.png',
           fullDemoKicker: 'PRODUCT FILM · 00:45',
@@ -1044,6 +1057,7 @@ window.PORTFOLIO_DATA = {
       },
       {
         id: 'vertical',
+        category: 'Applied AI research',
         title: 'Vertical AI & Lab',
         role: 'Agri-LLM · Medical AI & Embodied Robotics',
         scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
