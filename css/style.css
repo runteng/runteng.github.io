@@ -934,39 +934,92 @@ body.on-dark-surface .btn-hamburger .btn-click {
 /* ==================== 02. WHITE EDITORIAL INTRO ==================== */
 .home-intro {
   background: var(--color-white);
-  padding: clamp(80px, 14vh, 168px) 0 clamp(68px, 11vh, 132px);
+  padding: clamp(84px, 15vh, 176px) 0 clamp(68px, 11vh, 132px);
 }
 .intro-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
-  gap: clamp(40px, 7.5vw, 116px);
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.72fr);
+  gap: clamp(40px, 6.5vw, 108px);
   align-items: start;
 }
 .intro-statement {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.52em;
-  max-width: 21em;
+  gap: 0.56em;
+  max-width: 24.5em;
   font-variant-numeric: tabular-nums;
-  text-wrap: pretty;
 }
 .intro-statement .stmt-lead {
   display: block;
-  font-size: clamp(1.75rem, 2.55vw, 2.58rem);
+  font-size: clamp(1.68rem, 2.38vw, 2.48rem);
   font-weight: 500;
-  line-height: 1.36;
-  letter-spacing: -0.022em;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
   color: var(--color-dark);
 }
 .intro-statement .stmt-sub {
   display: block;
-  font-size: clamp(1.22rem, 1.62vw, 1.66rem);
+  font-size: clamp(1.18rem, 1.56vw, 1.62rem);
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.58;
   letter-spacing: -0.012em;
   color: rgba(17, 21, 33, 0.48);
 }
+
+/* 1:1 Dennis Snellenberg Split-Line Masked Reveal & Slow Expo Fade-In */
+.span-lines-animate .span-line {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.span-lines-animate .span-line-inner {
+  position: relative;
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-i, 0) * 14ms);
+  will-change: transform;
+}
+.span-lines-animate.is-inview .span-line-inner {
+  transform: translate3d(0, 0%, 0);
+}
+.span-lines-animate.is-reset .span-line-inner {
+  transition: none !important;
+  transition-delay: 0ms !important;
+  transform: translate3d(0, 112%, 0);
+}
+
+.fade-in-animate {
+  opacity: 0;
+  transform: translate3d(0, 2em, 0);
+  transition:
+    opacity 1.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+.fade-in-animate.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.fade-in-animate.is-reset {
+  transition: none !important;
+  opacity: 0;
+  transform: translate3d(0, 2em, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .span-lines-animate .span-line-inner,
+  .fade-in-animate {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 .intro-right {
   position: relative;
   padding-top: 8px;
@@ -3328,18 +3381,25 @@ body.on-dark-surface .btn-hamburger .btn-click {
   .about-globe-orb {
     display: none;
   }
-  /* Crisp Mobile Typography — zero awkward orphan wraps */
+  /* Crisp Mobile Typography — zero awkward orphan wraps & faster mobile stagger */
+  .span-lines-animate .span-line-inner {
+    transition-duration: 0.88s;
+    transition-delay: calc(var(--stagger-i, 0) * 10ms);
+  }
+  .fade-in-animate {
+    transition-duration: 1.35s;
+  }
   .intro-statement {
-    gap: 12px;
+    gap: 14px;
     max-width: none;
   }
   .intro-statement .stmt-lead {
-    font-size: clamp(1.48rem, 5.9vw, 1.82rem);
-    line-height: 1.38;
+    font-size: clamp(1.42rem, 5.5vw, 1.76rem);
+    line-height: 1.44;
   }
   .intro-statement .stmt-sub {
-    font-size: clamp(1.04rem, 4.1vw, 1.2rem);
-    line-height: 1.62;
+    font-size: clamp(1.02rem, 3.9vw, 1.16rem);
+    line-height: 1.64;
   }
   .about-hero-title {
     font-size: clamp(1.85rem, 7.6vw, 2.5rem);

@@ -553,8 +553,31 @@
     `;
   }
 
+  function wrapSpanLines(text, startIdx = 0) {
+    // 1:1 Dennis Snellenberg word/CJK-unit split inside overflow-hidden line masks
+    // Keeps ASCII words/numbers intact and attaches CJK punctuation to preceding glyph so punctuation never orphans at line start.
+    const tokens = [];
+    const re = /([A-Za-z0-9][A-Za-z0-9.+_-]*|\s+|[\u4e00-\u9fff\u3400-\u4dbf][，。、；：！？）》】”’]*|[^\s])/g;
+    let match;
+    while ((match = re.exec(text)) !== null) {
+      tokens.push(match[0]);
+    }
+    let idx = startIdx;
+    const html = tokens.map((tok) => {
+      if (/^\s+$/.test(tok)) return tok;
+      const escaped = tok
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return `<span class="span-line"><span class="span-line-inner" style="--stagger-i:${idx++}">${escaped}</span></span>`;
+    }).join('');
+    return { html, nextIdx: idx };
+  }
+
   function buildHomeHTML() {
     const D = t();
+    const leadWrapped = wrapSpanLines(D.introStatementLead, 0);
+    const subWrapped = wrapSpanLines(D.introStatementSub, leadWrapped.nextIdx);
     return `
       <header class="home-header" id="hero">
         <div class="hero-backdrop" aria-hidden="true">
@@ -604,13 +627,13 @@
         <div class="container medium">
           <div class="intro-row">
             <div class="intro-left">
-              <h2 class="intro-statement reveal-up">
-                <span class="stmt-lead">${D.introStatementLead}</span>
-                <span class="stmt-sub">${D.introStatementSub}</span>
+              <h2 class="intro-statement span-lines-animate">
+                <span class="stmt-lead">${leadWrapped.html}</span>
+                <span class="stmt-sub">${subWrapped.html}</span>
               </h2>
             </div>
             <div class="intro-right">
-              <p class="intro-body reveal-up">${D.introBody}</p>
+              <p class="intro-body fade-in-animate">${D.introBody}</p>
               <div class="intro-btn-wrap" id="aboutOrbParallax">
                 <a href="#/about" class="btn-round magnetic" data-strength="100" data-strength-text="50" data-route="/about">
                   <span class="btn-fill"></span>
@@ -1692,6 +1715,36 @@
         aboutOrb.style.transform = `translate3d(0, ${((0.5 - prog) * 115).toFixed(1)}px, 0)`;
       }
     }
+
+    // 3b) 1:1 Dennis Snellenberg Split-Line & Slow Fade-In Scroll Triggers (play on enter, reset when scrolled back above)
+    document.querySelectorAll('.span-lines-animate').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.98 && r.bottom > 0) {
+        if (!el.classList.contains('is-inview')) {
+          el.classList.remove('is-reset');
+          el.classList.add('is-inview');
+        }
+      } else if (r.top >= vh + 24) {
+        if (el.classList.contains('is-inview')) {
+          el.classList.add('is-reset');
+          el.classList.remove('is-inview');
+        }
+      }
+    });
+    document.querySelectorAll('.fade-in-animate').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 1.08 && r.bottom > 0) {
+        if (!el.classList.contains('is-inview')) {
+          el.classList.remove('is-reset');
+          el.classList.add('is-inview');
+        }
+      } else if (r.top >= vh * 1.12 + 24) {
+        if (el.classList.contains('is-inview')) {
+          el.classList.add('is-reset');
+          el.classList.remove('is-inview');
+        }
+      }
+    });
 
     // 4) Dual-row horizontal gallery parallax
     const gallery = document.getElementById('gallery');
