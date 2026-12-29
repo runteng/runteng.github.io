@@ -48,6 +48,7 @@ window.PORTFOLIO_DATA = {
     liveSiteBtn: '访问线上',
     openRepoBtn: '开源仓库',
     downloadResume: '下载简历',
+    viewRecognitionBtn: '查看奖项与实证',
     nextCaseLabel: 'Next case · 下一个作品',
     nextCaseCursor: '下一个',
     allWorkBtn: '查看全部作品',
@@ -72,7 +73,7 @@ window.PORTFOLIO_DATA = {
       { id: 'topic', num: '04', label: '交流方向（岗位 / 合作）', placeholder: 'AI 产品经理岗位交流、Agent 项目合作或技术探讨' },
       { id: 'message', num: '05', label: '补充说明', placeholder: '你好润腾，想聊聊...', textarea: true }
     ],
-    aboutPageHeadline: '以全栈工程落地 AI 产品，用真实增长定义下一代交互。',
+    aboutPageHeadline: '以全栈工程落地 AI 产品，<br/>用真实增长定义下一代交互',
     aboutPillarsTitle: '我能为团队带来的核心能力',
     aboutPillars: [
       { num: '01', title: '0 → 1 AI Native 产品与商业闭环', desc: '从需求洞察、信息架构到会员分层、额度池与 Token 成本定价，主导 Waynex 跑通 12,673 用户与 30 万+ 投递的完整闭环。' },
@@ -95,13 +96,14 @@ window.PORTFOLIO_DATA = {
         workLabel: 'AI 求职平台 · 0-1 & 全栈',
         role: 'AI Native 求职平台 · 0-1 主导 & 全栈交付',
         scope: 'Web · Mobile KMP · Agent · Admin',
+        location: '深圳',
         year: '2026',
         bg: '#E2E5EC',
         fg: '#1C1D20',
         previewTag: 'WAYNEX · LIVE PRODUCTION',
         previewStat: '12,673',
         previewSub: '注册用户 · 30万+ 投递 · 50.7% 代码',
-        screenshot: 'assets/waynex/hero-home.png',
+        screenshot: 'assets/waynex/hero-home.webp',
         url: 'https://waynex.lincolab.com/',
         urlLabel: '访问 Waynex 线上产品',
         summary: '以 Personal Agent 重构高校求职全链路，用真实代码跑通 0 到 1 的增长与商业闭环。',
@@ -118,61 +120,50 @@ window.PORTFOLIO_DATA = {
           fullDemoCaption: '自然语言多轮对话、四维能力与岗位定策报告，联动站内查岗与简历精修。',
           fullDemoVideo: 'assets/waynex/demo-full.mp4',
           fullDemoPoster: 'assets/waynex/demo-full.webp',
-          toursKicker: 'PRODUCT TOUR',
-          toursTitle: '六大核心业务闭环',
-          tours: [
-            {
-              id: 'ai',
-              tab: '求职助手',
-              title: '多轮推理 + 长期记忆，帮求职者做决策而不只是聊天',
-              desc: '结合用户的实习、调研与到岗时间偏好，在对话中直接拉取站内岗位表、对比截止日期并给出优先投递建议。',
-              video: 'assets/waynex/ai.mp4',
-              poster: 'assets/waynex/ai.webp'
-            },
-            {
-              id: 'resume',
-              tab: '简历工作台',
-              title: '三栏结构化编辑 + 原文核对 + AI 按岗精修与 PDF 导出',
-              desc: '左侧模块管理、中间所见即所得排版预览、右侧分段编辑与一键 AI 精修，支持多版本沉淀与高保真 PDF 导出。',
-              video: 'assets/waynex/resume.mp4',
-              poster: 'assets/waynex/resume.webp'
-            },
-            {
-              id: 'mail',
-              tab: '邮箱投递',
-              title: '批量个性化求职信生成 + 投递前二次显式确认',
-              desc: '自动匹配简历附件与目标岗位要求生成定制求职信，支持逐封修改或重生成，最终由用户点击「确认投递」才执行外发。',
-              video: 'assets/waynex/mail.mp4',
-              poster: 'assets/waynex/mail.webp'
-            },
-            {
-              id: 'apply',
-              tab: '网申助手',
-              title: '浏览器侧边栏联动简历库，一次点击填好整页网申表',
-              desc: '自动识别招聘表单字段映射结构化简历内容，同时保留「撤销填写」与人工复核提示，保证零误填。',
-              video: 'assets/waynex/apply.mp4',
-              poster: 'assets/waynex/apply.webp'
-            },
-            {
-              id: 'jobs',
-              tab: '校招机会',
-              title: '多维企业/岗位库聚合与个性化筛选推荐',
-              desc: '覆盖城市、行业、届次、企业性质与学历多维筛选，联动一键邮箱投递与个人投递进度同步。',
-              video: 'assets/waynex/jobs.mp4',
-              poster: 'assets/waynex/jobs.webp'
-            },
-            {
-              id: 'progress',
-              tab: '投递管理',
-              title: '待投递 → 已投递 → 笔/面试 → 已 Offer 全周期看板',
-              desc: '支持看板、列表、日历三视图切换，自动解析企业笔面试来信写入日程与智能跟进提醒。',
-              video: 'assets/waynex/progress.mp4',
-              poster: 'assets/waynex/progress.webp'
-            }
-          ],
+          stackGallery: {
+            kicker: 'PRODUCT WORKFLOWS',
+            title: '五大核心业务闭环',
+            items: [
+              {
+                id: 'ai',
+                title: 'Personal Agent · 多轮推理与长期记忆定策',
+                tag: 'AGENT',
+                video: 'assets/waynex/ai.mp4',
+                poster: 'assets/waynex/ai.webp'
+              },
+              {
+                id: 'resume',
+                title: '智能简历工作台 · 三栏编辑与 AI 按岗精修',
+                tag: 'RESUME',
+                video: 'assets/waynex/resume.mp4',
+                poster: 'assets/waynex/resume.webp'
+              },
+              {
+                id: 'apply',
+                title: '浏览器网申助手 · 表单识别与一键填表',
+                tag: 'AUTOFILL',
+                video: 'assets/waynex/apply.mp4',
+                poster: 'assets/waynex/apply.webp'
+              },
+              {
+                id: 'mail',
+                title: '批量邮箱投递 · 个性化求职信与人工确认门控',
+                tag: 'CONSENT GATE',
+                video: 'assets/waynex/mail.mp4',
+                poster: 'assets/waynex/mail.webp'
+              },
+              {
+                id: 'progress',
+                title: '全周期投递看板 · 企业来信解析与笔面试提醒',
+                tag: 'PIPELINE',
+                video: 'assets/waynex/progress.mp4',
+                poster: 'assets/waynex/progress.webp'
+              }
+            ]
+          },
           panorama: {
             kicker: 'CAMPUS PANORAMA',
-            img: 'assets/waynex/campus-panorama-ui.png',
+            img: 'assets/waynex/campus-panorama-ui.webp',
             caption: 'Waynex 6 城校招全景入口（成都 · 北京 · 上海 · 杭州 · 深圳 · 广州）。'
           },
           mobileShowcase: {
@@ -181,37 +172,37 @@ window.PORTFOLIO_DATA = {
             desc: '基于 Kotlin Multiplatform 一码多端覆盖首屏、登机牌注册、会员转化与伴随式 AI 求职助手，与 Web 实时同步云端记忆。',
             screens: [
               {
-                img: 'assets/waynex/mobile-home.png',
+                img: 'assets/waynex/mobile-home.webp',
                 shortTab: '01 首页',
                 label: '01 · 移动端首页与 AI 入口',
                 sub: '对话式求职输入框 · 5 大核心模块快捷直达'
               },
               {
-                img: 'assets/waynex/mobile-login.png',
+                img: 'assets/waynex/mobile-login.webp',
                 shortTab: '02 登录注册',
                 label: '02 · 登机牌式登录 / 注册',
                 sub: '「启程 ✈ Offer」视觉隐喻 · 邀请码升舱与隐私门控'
               },
               {
-                img: 'assets/waynex/mobile-membership.png',
+                img: 'assets/waynex/mobile-membership.webp',
                 shortTab: '03 会员额度',
                 label: '03 · 会员分层与 AI 额度中心',
                 sub: '建档解锁 7 天 Plus · 季卡转化卡片与裂变邀请'
               },
               {
-                img: 'assets/waynex/mobile-chat.png',
+                img: 'assets/waynex/mobile-chat.webp',
                 shortTab: '04 AI 助手',
                 label: '04 · 伴随式 AI 求职助手',
                 sub: '1v1 校招顾问 · 长期记忆与策略对话'
               },
               {
-                img: 'assets/waynex/mobile-jobs.png',
+                img: 'assets/waynex/mobile-jobs.webp',
                 shortTab: '05 校招列表',
                 label: '05 · 校招岗位实时聚合',
                 sub: '多维筛选 · 实时截止日期与岗位卡片'
               },
               {
-                img: 'assets/waynex/mobile-profile.png',
+                img: 'assets/waynex/mobile-profile.webp',
                 shortTab: '06 个人中心',
                 label: '06 · 求职资料与额度同步',
                 sub: '投递计数 · 简历完整度 · Plus 额度同步'
@@ -222,7 +213,7 @@ window.PORTFOLIO_DATA = {
             kicker: 'OPERATIONS & COST',
             title: 'AI PM 增长复盘驾驶舱与 Token 成本监控',
             desc: '聚合全站 UV 与获客归因、登录绑手漏斗、14 天经营趋势、用户生命周期就绪度与按用户/模型核算的 AI 预估成本，支撑增长复盘与商业化定价。',
-            img: 'assets/waynex/admin-cockpit.png',
+            img: 'assets/waynex/admin-cockpit.webp',
             caption: 'Waynex 运营与增长中台 — AI PM 增长复盘驾驶舱',
             pillars: [
               '01 核心总览 · 经营工作台',
@@ -237,50 +228,14 @@ window.PORTFOLIO_DATA = {
             kicker: 'ENGINEERING VELOCITY',
             title: '全栈 AI Builder：三个统计周期代码贡献均排名第一',
             desc: '统计周期覆盖 Waynex 仓库 1,085 次非合并提交（已排除文档、备份、导出数据、依赖锁文件及合并提交）；即使排除测试代码，近一个月占比仍达 48.59%。',
-            img: 'assets/waynex/git-contribution-proof.png',
+            img: 'assets/waynex/git-contribution-proof.webp',
             highlights: [
               { period: '项目至今 · 09/04 – 12/21', value: '40.03%', sub: '295,504 行 · 团队第 1' },
               { period: '近两个月 · 10/21 – 12/21', value: '47.31%', sub: '246,328 行 · 团队第 1' },
               { period: '近一个月 · 11/21 – 12/21', value: '50.66%', sub: '200,293 行 · 团队第 1' }
             ]
           }
-        },
-        decisions: [
-          {
-            num: '01',
-            title: '为什么用 Personal Agent，而不是传统信息列表？',
-            body: '高校求职者真正的卡点不是岗位太少，而是决策瘫痪。通过具备长期记忆的 Agent 串联选岗、改简历与投递，把“人找功能”重构为“围绕 Offer 目标自动推进”。'
-          },
-          {
-            num: '02',
-            title: '如何界定外部写操作的安全边界？',
-            body: 'AI 负责简历精修、求职信草拟与表单自动映射，但涉及真实对外发信时强制交由人工显式确认；配合主备模型降级与操作回执，守住真实生产环境的信任底线。'
-          },
-          {
-            num: '03',
-            title: '高频 AI 调用怎样跑出健康商业模型？',
-            body: '将 Token 成本核算前置到单用户与单场景维度，以免费体验 + 建档解锁 7 天 Plus + 季卡订阅 + 邀请裂变构成闭环，在高频使用下维持健康毛利。'
-          }
-        ],
-        sections: [
-          {
-            heading: '全链路产品闭环与全栈交付',
-            bullets: [
-              '招聘聚合与推荐：企业/岗位库、多维筛选、个性化推荐、校园活动与求职进度管理。',
-              '智能简历工作台：PDF/DOCX 智能解析、原文核对、结构化编辑、AI 精修、岗位定制、多版本管理与 PDF 导出。',
-              '智能投递与来信跟进：网申助手、AI 自动填表、批量及授权邮箱投递、企业来信解析与笔面试日程提醒。',
-              '两个月完成 204 次非合并提交，按源代码变更行数占团队 50.7%，覆盖 Web、API、Admin、Mobile、Agent 及自动化测试。'
-            ]
-          },
-          {
-            heading: 'Personal Agent 架构与真实业务安全边界',
-            body: '支持通过自然语言多轮交互跨模块调用岗位查询、企业分析、简历优化、邮件投递及日程管理；设计长期记忆、上下文管理、高风险工具授权门控（Human-in-the-Loop）、主备模型降级、操作回执及异常恢复机制。'
-          },
-          {
-            heading: '数据增长、商业化与 Token 成本监控',
-            body: '独立建设覆盖经营总览、用户商业、运营分析、数据成本、招聘采审、系统治理 6 大体系 29 入口后台；搭建多端统一埋点、D1/D7 同期群留存漏斗、会员分层/额度池/加量包及按用户、模型、场景核算的 Token 成本监控平台。'
-          }
-        ]
+        }
       },
       {
         id: 'linco',
@@ -289,14 +244,14 @@ window.PORTFOLIO_DATA = {
         workLabel: '开源跨端 Agent 桥接',
         role: '开源跨端 Agent 桥接平台 & 开发者生态',
         scope: 'WeChat Mini Program · Web · OSS · Growth',
-        location: 'Shenzhen',
+        location: '深圳',
         year: '2026',
         bg: '#E8EFEA',
         fg: '#1C1D20',
         previewTag: 'OPEN SOURCE · CROSS-DEVICE',
         previewStat: '93★',
         previewSub: 'GitHub Stars · 5 × 450 人核心社群',
-        screenshot: 'assets/linco/linco-bridge-hero.png',
+        screenshot: 'assets/linco/linco-bridge-hero.webp',
         url: 'https://github.com/lincotalk/linco-bridge',
         urlLabel: '打开 GitHub 开源仓库',
         summary: '面向本地 AI Agent 的开源跨端桥接层。无需迁移开发环境，即可通过微信小程序与 Web 实时连接并操控桌面端 Codex、Claude Code 等工具。',
@@ -320,31 +275,31 @@ window.PORTFOLIO_DATA = {
             desc: '基于 UniApp 一码多端交付，在微信内直接配对本机 Codex、Claude Code、Hermes 与 OpenClaw，随时续接桌面项目上下文。',
             screens: [
               {
-                img: 'assets/linco/mini-01-bridge.png',
+                img: 'assets/linco/mini-01-bridge.webp',
                 shortTab: '01 多端桥接',
                 label: '01 · 主流本地 Agent 一键接入',
                 sub: '支持 Codex · Claude Code · Hermes · OpenClaw'
               },
               {
-                img: 'assets/linco/mini-02-connect.png',
+                img: 'assets/linco/mini-02-connect.webp',
                 shortTab: '02 零迁移配对',
                 label: '02 · 三行命令完成本机守护配对',
                 sub: 'npm install -g linco-connect · 独立 Token 鉴权与 WebSocket 长连'
               },
               {
-                img: 'assets/linco/mini-03-messages.png',
+                img: 'assets/linco/mini-03-messages.webp',
                 shortTab: '03 会话中心',
                 label: '03 · 多 Agent 统一会话收件箱',
                 sub: '集中管理多台本地 Agent 任务状态与实时消息进展'
               },
               {
-                img: 'assets/linco/mini-04-workspace.png',
+                img: 'assets/linco/mini-04-workspace.webp',
                 shortTab: '04 移动工作台',
                 label: '04 · 挂载本机项目线程与语音指令',
                 sub: '直连本地工作区 · 目录文件浏览与快捷语音输入'
               },
               {
-                img: 'assets/linco/mini-05-drawer.png',
+                img: 'assets/linco/mini-05-drawer.webp',
                 shortTab: '05 会话归档',
                 label: '05 · 历史提交线程检索与上下文续接',
                 sub: '按项目与 Git 提交归档历史对话 · 跨设备随时接续'
@@ -359,13 +314,13 @@ window.PORTFOLIO_DATA = {
                 id: 'github',
                 title: 'GitHub 开源仓库 · lincotalk/linco-bridge（93★ · MIT）',
                 tag: 'OPEN SOURCE',
-                img: 'assets/linco/github-repo.png'
+                img: 'assets/linco/github-repo.webp'
               },
               {
                 id: 'lincotalk',
                 title: 'Linco Talk · 面向人机协同的 AI 原生 IM',
                 tag: 'AGENTIC IM',
-                img: 'assets/linco/official-site.png'
+                img: 'assets/linco/official-site.webp'
               }
             ]
           },
@@ -399,7 +354,7 @@ window.PORTFOLIO_DATA = {
         role: '小米 · AI 产品经理（0-1 独立全栈交付）',
         workLabel: '小米 · Multi-Agent 洞察平台',
         scope: 'Multi-Agent · Full-Stack · LangChain · Analytics',
-        location: 'Beijing',
+        location: '北京',
         year: '2025–2026',
         bg: '#E4EBE5',
         fg: '#111521',
@@ -461,14 +416,14 @@ window.PORTFOLIO_DATA = {
         workLabel: '开通金融 · 大模型评测平台',
         role: '开通金融 · 0-1 独立全栈大模型评测平台',
         scope: 'LLM Benchmark · Multimodal · Full-Stack',
-        location: 'Beijing',
+        location: '北京',
         year: '2025',
         bg: '#E6EAF2',
         fg: '#1C1D20',
         previewTag: 'KAITONG FINANCE · LLM BENCHMARK',
         previewStat: '+83.3%',
         previewSub: '15+ 模型评估 · 承接 85% 算法日常验证',
-        screenshot: 'assets/enterprise/eval-text-overview.png',
+        screenshot: 'assets/enterprise/eval-text-overview.webp',
         url: '',
         urlLabel: '',
         summary: '0-1 独立全栈搭建 12 模块企业级大模型性能评测平台，覆盖文本、视觉多模态与实体识别，评测提效 83.3%，承接算法团队 85% 日常迭代验证。',
@@ -483,7 +438,7 @@ window.PORTFOLIO_DATA = {
         mediaShowcase: {
           muted: true,
           fullDemoVideo: 'assets/enterprise/tour.mp4?v=1',
-          fullDemoPoster: 'assets/enterprise/eval-text-compare.png',
+          fullDemoPoster: 'assets/enterprise/eval-text-compare.webp',
           fullDemoKicker: 'PRODUCT FILM · 00:45',
           fullDemoTitle: '多模型并发压测，从流式输出到横评归档',
           fullDemoCaption: '',
@@ -496,19 +451,19 @@ window.PORTFOLIO_DATA = {
                 id: 'compare',
                 title: '同轮次多模型并排横评与推理对照',
                 tag: 'COMPARE',
-                img: 'assets/enterprise/eval-text-compare.png'
+                img: 'assets/enterprise/eval-text-compare.webp'
               },
               {
                 id: 'rounds',
                 title: '单模型逐轮流式明细与稳定性核查',
                 tag: 'DRILL-DOWN',
-                img: 'assets/enterprise/eval-text-rounds.png'
+                img: 'assets/enterprise/eval-text-rounds.webp'
               },
               {
                 id: 'history',
                 title: '评测快照持久化归档与一键回放',
                 tag: 'ARCHIVE',
-                img: 'assets/enterprise/eval-text-history.png'
+                img: 'assets/enterprise/eval-text-history.webp'
               }
             ]
           }
@@ -521,6 +476,7 @@ window.PORTFOLIO_DATA = {
         workLabel: '多模态研究 · 医疗 & 机器人',
         role: '农业大模型 · 多模态医疗 & 具身机器人',
         scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
+        location: '北京',
         year: '2024–2025',
         bg: '#1C1D20',
         fg: '#FFFFFF',
@@ -610,16 +566,16 @@ window.PORTFOLIO_DATA = {
     ],
 
     galleryRow1: [
-      { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.png', caption: 'Waynex · 首页与流光入口', badge: '12,673 用户' },
+      { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.webp', caption: 'Waynex · 首页与流光入口', badge: '12,673 用户' },
       { type: 'video', id: 'waynex', tour: 'ai', bg: '#1C1D20', fg: '#FFFFFF', video: 'assets/waynex/ai.mp4', poster: 'assets/waynex/ai.webp', caption: 'Personal Agent · 多轮决策对话', badge: 'LIVE DEMO' },
       { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4?v=2', poster: 'assets/insightagent/thumb.webp?v=2', caption: 'InsightAgent · 用户反馈分析', badge: 'XIAOMI' },
-      { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.png', caption: 'Linco Bridge · 跨端本地 Agent 开源桥接', badge: '93★ OSS' }
+      { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.webp', caption: 'Linco Bridge · 跨端本地 Agent 开源桥接', badge: '93★ OSS' }
     ],
     galleryRow2: [
       { type: 'video', id: 'waynex', tour: 'apply', bg: '#D8DDE4', fg: '#1C1D20', video: 'assets/waynex/apply.mp4', poster: 'assets/waynex/apply.webp', caption: '网申助手 · AI 一键填表', badge: 'LIVE DEMO' },
       { type: 'video', id: 'waynex', tour: 'mail', bg: '#1E2025', fg: '#FFFFFF', video: 'assets/waynex/mail.mp4', poster: 'assets/waynex/mail.webp', caption: '批量邮箱投递 · 人工确认门控', badge: '30万+ 投递' },
       { type: 'video', id: 'waynex', tour: 'progress', bg: '#E4E0D8', fg: '#1C1D20', video: 'assets/waynex/progress.mp4', poster: 'assets/waynex/progress.webp', caption: '投递进度看板 · 日程智能跟进', badge: '50.7% 代码' },
-      { type: 'video', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', video: 'assets/enterprise/preview.mp4?v=1', poster: 'assets/enterprise/eval-text-overview.png', caption: 'Enterprise Eval · 多模型评测与性能对比', badge: '+83.3% 提效' }
+      { type: 'video', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', video: 'assets/enterprise/preview.mp4?v=1', poster: 'assets/enterprise/eval-text-overview.webp', caption: 'Enterprise Eval · 多模型评测与性能对比', badge: '+83.3% 提效' }
     ],
 
     aboutModal: {
@@ -630,10 +586,43 @@ window.PORTFOLIO_DATA = {
       eduTitle: '教育背景',
       honorsTitle: '核心奖项与知识产权（20+）',
       experiences: [
-        { period: '2026.04 – 至今', company: '深圳大道云科技有限公司', role: 'AI 产品经理', desc: '主导 Waynex AI 求职平台（12,673 注册 / 30万+ 投递 / 50.7% 源码变更）、开源平台 Linco Bridge（93★ / 5 大社群）、Linco AI IM 及自研 AI Skill 自动化内容增长。' },
-        { period: '2025.10 – 2026.02', company: '小米科技有限责任公司', caseLabel: '查看 InsightAgent 用户反馈分析平台', caseId: 'insightagent', role: 'AI 产品经理（实习）', desc: '独立全栈交付趋势分析平台与测试辅助平台；结合 MiMo 大模型开发 Trend Agent，相关工作效率提升 90% 以上。' },
-        { period: '2025.07 – 2025.10', company: '开通金融信息服务（北京）有限公司', role: 'AI 产品经理（实习）', desc: '0-1 独立全栈搭建 12 模块模型性能评测平台（15+ 模型 / 月均 200+ 任务 / 提效 83.3%）；重构企业智能客服路由策略。' },
-        { period: '2024.09 – 2025.07', company: '北京市农林科学院（赵春江院士团队）', role: 'AI 产品经理（实习）', desc: '深度参与“奇稷”多模态农业大模型产品化、小汤山 UE5+LLM 数字孪生试点（省一等奖）及科技创新 2030 重大项目。' },
+        {
+          period: '2026.04 – 至今',
+          company: '深圳大道云科技有限公司',
+          role: 'AI 产品经理',
+          desc: '主导 Waynex AI 求职平台（12,673 注册 / 30万+ 投递 / 50.7% 源码变更）、开源平台 Linco Bridge（93★ / 5 大社群）、Linco AI IM 及自研 AI Skill 自动化内容增长。',
+          cases: [
+            { id: 'waynex', label: '查看 Waynex 求职平台' },
+            { id: 'linco', label: '查看 Linco Bridge 开源桥接' }
+          ]
+        },
+        {
+          period: '2025.10 – 2026.02',
+          company: '小米科技有限责任公司',
+          role: 'AI 产品经理（实习）',
+          desc: '独立全栈交付趋势分析平台与测试辅助平台；结合 MiMo 大模型开发 Trend Agent，相关工作效率提升 90% 以上。',
+          cases: [
+            { id: 'insightagent', label: '查看 InsightAgent 洞察平台' }
+          ]
+        },
+        {
+          period: '2025.07 – 2025.10',
+          company: '开通金融信息服务（北京）有限公司',
+          role: 'AI 产品经理（实习）',
+          desc: '0-1 独立全栈搭建 12 模块模型性能评测平台（15+ 模型 / 月均 200+ 任务 / 提效 83.3%）；重构企业智能客服路由策略。',
+          cases: [
+            { id: 'enterprise', label: '查看 Enterprise Eval 评测平台' }
+          ]
+        },
+        {
+          period: '2024.09 – 2025.07',
+          company: '北京市农林科学院（赵春江院士团队）',
+          role: 'AI 产品经理（实习）',
+          desc: '深度参与“奇稷”多模态农业大模型产品化、小汤山 UE5+LLM 数字孪生试点（省一等奖）及科技创新 2030 重大项目。',
+          cases: [
+            { id: 'vertical', label: '查看 Vertical AI 与科研实证' }
+          ]
+        },
         { period: '2024.03 – 2024.06', company: '随机种子（北京）科技有限公司', role: 'AI 营销产品经理（实习）', desc: '基于 AutoGen 设计服装行业 Multi-Agent 自动化营销工作流，推动 MVP 落地，内容生产效率提升 25–30 倍。' },
         { period: '2023.12 – 2024.03', company: '苏州市融乘数科智能科技有限责任公司', role: 'AI 算法工程师（实习）', desc: '负责多领域数据集构建、Prompt 与 LoRA 微调、RAG 优化及开源模型国产化部署验证。' }
       ],
@@ -757,6 +746,7 @@ window.PORTFOLIO_DATA = {
     liveSiteBtn: 'Live site',
     openRepoBtn: 'GitHub',
     downloadResume: 'Download résumé',
+    viewRecognitionBtn: 'Awards & proof',
     nextCaseLabel: 'Next case',
     nextCaseCursor: 'Next case',
     allWorkBtn: 'All work',
@@ -781,7 +771,7 @@ window.PORTFOLIO_DATA = {
       { id: 'topic', num: '04', label: 'What role or collaboration are you exploring?', placeholder: 'AI PM role, Agent product, advisory...' },
       { id: 'message', num: '05', label: 'Your message', placeholder: 'Hello Runteng, can we chat about...', textarea: true }
     ],
-    aboutPageHeadline: 'Shipping AI-native products from zero to production growth.',
+    aboutPageHeadline: 'Shipping AI-native products,<br/>from zero to live growth.',
     aboutPillarsTitle: 'How I help teams ship',
     aboutPillars: [
       { num: '01', title: '0 → 1 AI-Native Product & Monetization', desc: 'From problem framing and UX craft to tiered pricing and Token unit-cost modeling—leading Waynex to 12,673 users and 300K+ applications.' },
@@ -804,13 +794,14 @@ window.PORTFOLIO_DATA = {
         workLabel: '0–1 Product & Full-Stack',
         role: 'AI Native Career Platform · 0-1 & Full-Stack',
         scope: 'Web · Mobile KMP · Agent · Admin',
+        location: 'Shenzhen',
         year: '2026',
         bg: '#E2E5EC',
         fg: '#1C1D20',
         previewTag: 'WAYNEX · LIVE PRODUCTION',
         previewStat: '12,673',
         previewSub: 'Users · 300K+ Applications · 50.7% LOC',
-        screenshot: 'assets/waynex/hero-home.png',
+        screenshot: 'assets/waynex/hero-home.webp',
         url: 'https://waynex.lincolab.com/',
         urlLabel: 'Visit Waynex Live',
         summary: 'Reimagining campus job hunting with a Personal Agent—shipped from zero to real growth and sustainable unit economics.',
@@ -827,61 +818,50 @@ window.PORTFOLIO_DATA = {
           fullDemoCaption: 'Multi-turn career reasoning, structured 4D diagnosis report, and seamless handoff to job search & resume tailoring.',
           fullDemoVideo: 'assets/waynex/demo-full.mp4',
           fullDemoPoster: 'assets/waynex/demo-full.webp',
-          toursKicker: 'PRODUCT TOUR',
-          toursTitle: 'Six Core Career Workflows',
-          tours: [
-            {
-              id: 'ai',
-              tab: 'AI Agent',
-              title: 'Multi-turn reasoning & memory built for career decisions',
-              desc: 'Synthesizes user experience, availability, and deadlines to surface ranked job tables and actionable next-step guidance.',
-              video: 'assets/waynex/ai.mp4',
-              poster: 'assets/waynex/ai.webp'
-            },
-            {
-              id: 'resume',
-              tab: 'Resume Studio',
-              title: '3-pane structured editor, live layout preview & AI polish',
-              desc: 'Modular resume blocks, instant WYSIWYG layout rendering, per-JD AI rewriting, version control, and pixel-clean PDF export.',
-              video: 'assets/waynex/resume.mp4',
-              poster: 'assets/waynex/resume.webp'
-            },
-            {
-              id: 'mail',
-              tab: 'Batch Mail',
-              title: 'Tailored cover letters with explicit human sign-off',
-              desc: 'Auto-drafts tailored emails paired with matching resumes; users inspect, edit, and explicitly approve before dispatch.',
-              video: 'assets/waynex/mail.mp4',
-              poster: 'assets/waynex/mail.webp'
-            },
-            {
-              id: 'apply',
-              tab: 'Autofill',
-              title: 'One-click browser companion synced to structured resumes',
-              desc: 'Maps structured resume data into employer portals automatically while preserving instant undo and manual review cues.',
-              video: 'assets/waynex/apply.mp4',
-              poster: 'assets/waynex/apply.webp'
-            },
-            {
-              id: 'jobs',
-              tab: 'Job Hub',
-              title: 'Multi-facet campus & graduate opportunity aggregation',
-              desc: 'Filter by city, industry, cohort, and company type with one-click email dispatch and live status sync.',
-              video: 'assets/waynex/jobs.mp4',
-              poster: 'assets/waynex/jobs.webp'
-            },
-            {
-              id: 'progress',
-              tab: 'Pipeline',
-              title: 'End-to-end Kanban, list & calendar interview tracker',
-              desc: 'Tracks roles from shortlist to offer while parsing inbound assessment/interview emails into reminders.',
-              video: 'assets/waynex/progress.mp4',
-              poster: 'assets/waynex/progress.webp'
-            }
-          ],
+          stackGallery: {
+            kicker: 'PRODUCT WORKFLOWS',
+            title: 'Five Core Career Workflows',
+            items: [
+              {
+                id: 'ai',
+                title: 'Personal Agent · Multi-Turn Reasoning & Memory',
+                tag: 'AGENT',
+                video: 'assets/waynex/ai.mp4',
+                poster: 'assets/waynex/ai.webp'
+              },
+              {
+                id: 'resume',
+                title: 'Resume Studio · 3-Pane Editor & AI JD Tailoring',
+                tag: 'RESUME',
+                video: 'assets/waynex/resume.mp4',
+                poster: 'assets/waynex/resume.webp'
+              },
+              {
+                id: 'apply',
+                title: 'Browser Autofill · One-Click Portal Form Sync',
+                tag: 'AUTOFILL',
+                video: 'assets/waynex/apply.mp4',
+                poster: 'assets/waynex/apply.webp'
+              },
+              {
+                id: 'mail',
+                title: 'Batch Mail · Tailored Cover Letters & Consent Gate',
+                tag: 'CONSENT GATE',
+                video: 'assets/waynex/mail.mp4',
+                poster: 'assets/waynex/mail.webp'
+              },
+              {
+                id: 'progress',
+                title: 'Pipeline Kanban · Inbound Mail Parsing & Reminders',
+                tag: 'PIPELINE',
+                video: 'assets/waynex/progress.mp4',
+                poster: 'assets/waynex/progress.webp'
+              }
+            ]
+          },
           panorama: {
             kicker: 'CAMPUS PANORAMA',
-            img: 'assets/waynex/campus-panorama-ui.png',
+            img: 'assets/waynex/campus-panorama-ui.webp',
             caption: 'Six-city campus hiring explorer across Chengdu, Beijing, Shanghai, Hangzhou, Shenzhen, and Guangzhou.'
           },
           mobileShowcase: {
@@ -890,37 +870,37 @@ window.PORTFOLIO_DATA = {
             desc: 'Built with Kotlin Multiplatform across landing, boarding-pass registration, tiered monetization, and the pocket Personal Agent—synced live with Web.',
             screens: [
               {
-                img: 'assets/waynex/mobile-home.png',
+                img: 'assets/waynex/mobile-home.webp',
                 shortTab: '01 Home',
                 label: '01 · Mobile Home & AI Composer',
                 sub: 'Natural-Language Prompt · 5 Quick-Launch Modules'
               },
               {
-                img: 'assets/waynex/mobile-login.png',
+                img: 'assets/waynex/mobile-login.webp',
                 shortTab: '02 Sign Up',
                 label: '02 · Boarding-Pass Login / Sign Up',
                 sub: 'Departure ✈ Offer Motif · Referral Upgrade & Privacy Gate'
               },
               {
-                img: 'assets/waynex/mobile-membership.png',
+                img: 'assets/waynex/mobile-membership.webp',
                 shortTab: '03 Plus Tier',
                 label: '03 · Membership Tiers & AI Quota',
                 sub: '7-Day Plus Onboarding Unlock · Pricing Carousel & Referrals'
               },
               {
-                img: 'assets/waynex/mobile-chat.png',
+                img: 'assets/waynex/mobile-chat.webp',
                 shortTab: '04 AI Agent',
                 label: '04 · Companion AI Agent',
                 sub: '1v1 Career Advisor · Cloud Memory & Strategy'
               },
               {
-                img: 'assets/waynex/mobile-jobs.png',
+                img: 'assets/waynex/mobile-jobs.webp',
                 shortTab: '05 Job Hub',
                 label: '05 · Live Campus Directory',
                 sub: 'Multi-Facet Filters · Real-Time Deadlines'
               },
               {
-                img: 'assets/waynex/mobile-profile.png',
+                img: 'assets/waynex/mobile-profile.webp',
                 shortTab: '06 Profile',
                 label: '06 · Profile & Quota Sync',
                 sub: 'Pipeline Stats · Resume Progress · Quota Sync'
@@ -931,7 +911,7 @@ window.PORTFOLIO_DATA = {
             kicker: 'OPERATIONS & COST',
             title: 'AI PM Growth Cockpit & Token Unit-Cost Console',
             desc: 'Unifies site UV attribution, auth conversion funnels, 14-day growth trends, lifecycle readiness, and per-user/model AI Token cost accounting to guide iteration and pricing.',
-            img: 'assets/waynex/admin-cockpit.png',
+            img: 'assets/waynex/admin-cockpit.webp',
             caption: 'Waynex Operations & Growth Console — AI PM Growth Cockpit',
             pillars: [
               '01 Executive · Growth Cockpit',
@@ -946,50 +926,14 @@ window.PORTFOLIO_DATA = {
             kicker: 'ENGINEERING VELOCITY',
             title: 'Full-Stack AI Builder: #1 Contributor Across All 3 Windows',
             desc: 'Measured across 1,085 non-merge commits in the Waynex monorepo, excluding docs, backups, exports, lockfiles, and merges. Even excluding tests, last-30-day share reaches 48.59%.',
-            img: 'assets/waynex/git-contribution-proof.png',
+            img: 'assets/waynex/git-contribution-proof.webp',
             highlights: [
               { period: 'All-Time · 09/04 – 12/21', value: '40.03%', sub: '295,504 LOC · Rank #1' },
               { period: 'Last 60 Days · 10/21 – 12/21', value: '47.31%', sub: '246,328 LOC · Rank #1' },
               { period: 'Last 30 Days · 11/21 – 12/21', value: '50.66%', sub: '200,293 LOC · Rank #1' }
             ]
           }
-        },
-        decisions: [
-          {
-            num: '01',
-            title: 'Why a Personal Agent instead of another job board?',
-            body: 'Graduates do not suffer from a shortage of listings—they suffer from decision paralysis. A memory-backed Agent unifies matching, resume tailoring, and applying around concrete offer outcomes.'
-          },
-          {
-            num: '02',
-            title: 'Where to draw the safety boundary for external writes?',
-            body: 'AI handles rewriting, cover letters, and portal field mapping, while irreversible external emails remain locked behind explicit human approval, failover routing, and auditable receipts.'
-          },
-          {
-            num: '03',
-            title: 'How to sustain healthy unit economics under heavy AI usage?',
-            body: 'Per-user and per-scenario Token metering feeds directly into tiered quotas, onboarding 7-day Plus unlocks, quarterly subscriptions, and referral loops—maintaining strong gross margin.'
-          }
-        ],
-        sections: [
-          {
-            heading: 'End-to-End Product Loops & Full-Stack Delivery',
-            bullets: [
-              'Job Discovery: Company/role directory, multi-facet filters, recommendations, and pipeline tracking.',
-              'Resume Studio: PDF/DOCX parsing, source verification, JD tailoring, multi-version control, and PDF export.',
-              'Auto-Apply & Follow-Up: Form autofill, batch authorized email dispatch, inbound mail parsing, and interview reminders.',
-              '204 non-merge commits in 60 days (50.7% of team codebase) across Web, API, Admin, Mobile, Agent, and tests.'
-            ]
-          },
-          {
-            heading: 'Personal Agent Architecture & Safety Boundaries',
-            body: 'Multi-turn tool orchestration across search, company analysis, resume edits, email apply, and calendar sync—engineered with long-term memory, human-in-the-loop permission gates, model failover, and audit receipts.'
-          },
-          {
-            heading: 'Growth Telemetry & Token Unit Economics',
-            body: 'Built a 6-pillar, 29-entry operations console, unified cross-platform event tracking, D1/D7 cohort retention funnels, tiered subscriptions, and per-user/model Token cost attribution.'
-          }
-        ]
+        }
       },
       {
         id: 'linco',
@@ -1005,7 +949,7 @@ window.PORTFOLIO_DATA = {
         previewTag: 'OPEN SOURCE · CROSS-DEVICE',
         previewStat: '93★',
         previewSub: 'GitHub Stars · 5 Core Dev Communities',
-        screenshot: 'assets/linco/linco-bridge-hero.png',
+        screenshot: 'assets/linco/linco-bridge-hero.webp',
         url: 'https://github.com/lincotalk/linco-bridge',
         urlLabel: 'Open GitHub Repository',
         summary: 'An open-source cross-device bridge for local AI Agents—connect to desktop Codex and Claude Code sessions directly from WeChat and Web without migrating your environment.',
@@ -1029,31 +973,31 @@ window.PORTFOLIO_DATA = {
             desc: 'Built once in UniApp for WeChat Mini Program and H5—pair local Codex, Claude Code, Hermes, and OpenClaw instances and continue active workflows from anywhere.',
             screens: [
               {
-                img: 'assets/linco/mini-01-bridge.png',
+                img: 'assets/linco/mini-01-bridge.webp',
                 shortTab: '01 Bridge Hub',
                 label: '01 · Multi-Agent Bridge Hub',
                 sub: 'One-Tap Pairing · Codex · Claude Code · Hermes · OpenClaw'
               },
               {
-                img: 'assets/linco/mini-02-connect.png',
+                img: 'assets/linco/mini-02-connect.webp',
                 shortTab: '02 CLI Pairing',
                 label: '02 · Zero-Migration 3-Command Pairing',
                 sub: 'npm install -g linco-connect · Scoped Token & WebSocket Daemon'
               },
               {
-                img: 'assets/linco/mini-03-messages.png',
+                img: 'assets/linco/mini-03-messages.webp',
                 shortTab: '03 Inbox',
                 label: '03 · Unified Multi-Agent Session Inbox',
                 sub: 'Monitor Parallel Local Agent Tasks & Real-Time Updates'
               },
               {
-                img: 'assets/linco/mini-04-workspace.png',
+                img: 'assets/linco/mini-04-workspace.webp',
                 shortTab: '04 Workspace',
                 label: '04 · Mobile Workspace & Voice Input',
                 sub: 'Direct Local Repo Threads · File Access & Voice Composer'
               },
               {
-                img: 'assets/linco/mini-05-drawer.png',
+                img: 'assets/linco/mini-05-drawer.webp',
                 shortTab: '05 Sessions',
                 label: '05 · Git-Indexed Session Archive',
                 sub: 'Search Commit Threads · Seamless Cross-Device Continuity'
@@ -1068,13 +1012,13 @@ window.PORTFOLIO_DATA = {
                 id: 'github',
                 title: 'GitHub Repository · lincotalk/linco-bridge (93★ · MIT)',
                 tag: 'OPEN SOURCE',
-                img: 'assets/linco/github-repo.png'
+                img: 'assets/linco/github-repo.webp'
               },
               {
                 id: 'lincotalk',
                 title: 'Linco Talk · AI-Native Agentic IM',
                 tag: 'AGENTIC IM',
-                img: 'assets/linco/official-site.png'
+                img: 'assets/linco/official-site.webp'
               }
             ]
           },
@@ -1177,7 +1121,7 @@ window.PORTFOLIO_DATA = {
         previewTag: 'KAITONG FINANCE · LLM BENCHMARK',
         previewStat: '+83.3%',
         previewSub: '15+ Models · 85% Daily Algo Validation',
-        screenshot: 'assets/enterprise/eval-text-overview.png',
+        screenshot: 'assets/enterprise/eval-text-overview.webp',
         url: '',
         urlLabel: '',
         summary: 'Solo-shipped a 12-module enterprise LLM benchmark studio across text, vision, and NER—accelerating model evaluation by 83.3% and powering 85% of daily algorithm iterations.',
@@ -1192,7 +1136,7 @@ window.PORTFOLIO_DATA = {
         mediaShowcase: {
           muted: true,
           fullDemoVideo: 'assets/enterprise/tour.mp4?v=1',
-          fullDemoPoster: 'assets/enterprise/eval-text-compare.png',
+          fullDemoPoster: 'assets/enterprise/eval-text-compare.webp',
           fullDemoKicker: 'PRODUCT FILM · 00:45',
           fullDemoTitle: 'From Concurrent Benchmarks to Side-by-Side Replay',
           fullDemoCaption: '',
@@ -1205,19 +1149,19 @@ window.PORTFOLIO_DATA = {
                 id: 'compare',
                 title: 'Side-by-Side Multi-Model Output Comparison',
                 tag: 'COMPARE',
-                img: 'assets/enterprise/eval-text-compare.png'
+                img: 'assets/enterprise/eval-text-compare.webp'
               },
               {
                 id: 'rounds',
                 title: 'Per-Round Streaming Drill-Down & Stability Audit',
                 tag: 'DRILL-DOWN',
-                img: 'assets/enterprise/eval-text-rounds.png'
+                img: 'assets/enterprise/eval-text-rounds.webp'
               },
               {
                 id: 'history',
                 title: 'Persistent Benchmark Snapshots & Instant Replay',
                 tag: 'ARCHIVE',
-                img: 'assets/enterprise/eval-text-history.png'
+                img: 'assets/enterprise/eval-text-history.webp'
               }
             ]
           }
@@ -1230,6 +1174,7 @@ window.PORTFOLIO_DATA = {
         workLabel: 'Research & Embodied AI',
         role: 'Agri-LLM · Medical AI & Embodied Robotics',
         scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
+        location: 'Beijing',
         year: '2024–2025',
         bg: '#1C1D20',
         fg: '#FFFFFF',
@@ -1319,16 +1264,16 @@ window.PORTFOLIO_DATA = {
     ],
 
     galleryRow1: [
-      { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.png', caption: 'Waynex · AI Native Hero', badge: '12,673 Users' },
+      { type: 'image', id: 'waynex', bg: '#E3E6EC', fg: '#1C1D20', src: 'assets/waynex/hero-home.webp', caption: 'Waynex · AI Native Hero', badge: '12,673 Users' },
       { type: 'video', id: 'waynex', tour: 'ai', bg: '#1C1D20', fg: '#FFFFFF', video: 'assets/waynex/ai.mp4', poster: 'assets/waynex/ai.webp', caption: 'Personal Agent · Decision Chat', badge: 'LIVE DEMO' },
       { type: 'video', id: 'insightagent', bg: '#DFEAE2', fg: '#111521', video: 'assets/insightagent/preview.mp4?v=2', poster: 'assets/insightagent/thumb.webp?v=2', caption: 'InsightAgent · Feedback to PRD', badge: 'XIAOMI' },
-      { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.png', caption: 'Linco Bridge · Cross-Device Local Agent', badge: '93★ OSS' }
+      { type: 'image', id: 'linco', bg: '#E8EFEA', fg: '#1C1D20', src: 'assets/linco/linco-bridge-hero.webp', caption: 'Linco Bridge · Cross-Device Local Agent', badge: '93★ OSS' }
     ],
     galleryRow2: [
       { type: 'video', id: 'waynex', tour: 'apply', bg: '#D8DDE4', fg: '#1C1D20', video: 'assets/waynex/apply.mp4', poster: 'assets/waynex/apply.webp', caption: 'Autofill · One-Click Portal Sync', badge: 'LIVE DEMO' },
       { type: 'video', id: 'waynex', tour: 'mail', bg: '#1E2025', fg: '#FFFFFF', video: 'assets/waynex/mail.mp4', poster: 'assets/waynex/mail.webp', caption: 'Batch Apply · Consent Gate', badge: '300K+ Sent' },
       { type: 'video', id: 'waynex', tour: 'progress', bg: '#E4E0D8', fg: '#1C1D20', video: 'assets/waynex/progress.mp4', poster: 'assets/waynex/progress.webp', caption: 'Pipeline · Kanban & Calendar', badge: '50.7% LOC' },
-      { type: 'video', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', video: 'assets/enterprise/preview.mp4?v=1', poster: 'assets/enterprise/eval-text-overview.png', caption: 'Enterprise Eval · LLM Benchmark Studio', badge: '+83.3% Eval' }
+      { type: 'video', id: 'enterprise', bg: '#E6EAF2', fg: '#1C1D20', video: 'assets/enterprise/preview.mp4?v=1', poster: 'assets/enterprise/eval-text-overview.webp', caption: 'Enterprise Eval · LLM Benchmark Studio', badge: '+83.3% Eval' }
     ],
 
     aboutModal: {
@@ -1339,10 +1284,43 @@ window.PORTFOLIO_DATA = {
       eduTitle: 'Education',
       honorsTitle: 'Honors & Intellectual Property (20+)',
       experiences: [
-        { period: '2026.04 – Present', company: 'Shenzhen Dadaoyun Technology', role: 'AI Product Manager', desc: 'Leading Waynex (12,673 users / 300K+ applications / 50.7% LOC), open-source Linco Bridge (93★ / 5 communities), Linco AI IM, and AI Skill growth workflows.' },
-        { period: '2025.10 – 2026.02', company: 'Xiaomi Corporation', caseLabel: 'Explore InsightAgent', caseId: 'insightagent', role: 'AI Product Manager (Intern)', desc: 'Independently built full-stack QA trend & test platforms; developed MiMo-powered Trend Agent lifting workflow efficiency by 90%+.' },
-        { period: '2025.07 – 2025.10', company: 'Kaitong Financial Information Service', role: 'AI Product Manager (Intern)', desc: 'Solo-shipped a 12-module LLM eval platform (15+ models / 200+ monthly tasks / +83.3% speed) and refactored hybrid customer support routing.' },
-        { period: '2024.09 – 2025.07', company: 'Beijing Academy of Agriculture & Forestry Sciences', role: 'AI Product Manager (Intern)', desc: 'Academician Zhao Chunjiang’s team: QeeG multimodal Agri-LLM, UE5+LLM digital twin (Provincial 1st Prize), and STI 2030 AI Megaproject.' },
+        {
+          period: '2026.04 – Present',
+          company: 'Shenzhen Dadaoyun Technology',
+          role: 'AI Product Manager',
+          desc: 'Leading Waynex (12,673 users / 300K+ applications / 50.7% LOC), open-source Linco Bridge (93★ / 5 communities), Linco AI IM, and AI Skill growth workflows.',
+          cases: [
+            { id: 'waynex', label: 'Explore Waynex' },
+            { id: 'linco', label: 'Explore Linco Bridge' }
+          ]
+        },
+        {
+          period: '2025.10 – 2026.02',
+          company: 'Xiaomi Corporation',
+          role: 'AI Product Manager (Intern)',
+          desc: 'Independently built full-stack QA trend & test platforms; developed MiMo-powered Trend Agent lifting workflow efficiency by 90%+.',
+          cases: [
+            { id: 'insightagent', label: 'Explore InsightAgent' }
+          ]
+        },
+        {
+          period: '2025.07 – 2025.10',
+          company: 'Kaitong Financial Information Service',
+          role: 'AI Product Manager (Intern)',
+          desc: 'Solo-shipped a 12-module LLM eval platform (15+ models / 200+ monthly tasks / +83.3% speed) and refactored hybrid customer support routing.',
+          cases: [
+            { id: 'enterprise', label: 'Explore Enterprise Eval' }
+          ]
+        },
+        {
+          period: '2024.09 – 2025.07',
+          company: 'Beijing Academy of Agriculture & Forestry Sciences',
+          role: 'AI Product Manager (Intern)',
+          desc: 'Academician Zhao Chunjiang’s team: QeeG multimodal Agri-LLM, UE5+LLM digital twin (Provincial 1st Prize), and STI 2030 AI Megaproject.',
+          cases: [
+            { id: 'vertical', label: 'Explore Vertical AI & Awards' }
+          ]
+        },
         { period: '2024.03 – 2024.06', company: 'Random Seed (Beijing) Technology', role: 'AI Marketing PM (Intern)', desc: 'Designed an AutoGen Multi-Agent apparel marketing workflow lifting content throughput 25–30×.' },
         { period: '2023.12 – 2024.03', company: 'Suzhou Rongcheng Digital Tech', role: 'AI Algorithm Engineer (Intern)', desc: 'Dataset curation, Prompt & LoRA fine-tuning, local RAG optimization, and open-source model deployment.' }
       ],

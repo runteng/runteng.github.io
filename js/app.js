@@ -16,10 +16,16 @@
   let lang = (() => {
     const requested = new URLSearchParams(location.search).get('lang');
     if (requested === 'zh' || requested === 'en') return requested;
-    try { return localStorage.getItem('lrt-lang-v2') === 'zh' ? 'zh' : 'en'; } catch { return 'en'; }
+    try {
+      const saved = localStorage.getItem('lrt-lang-v2');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || '').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
   })();
   let currentRoute = parseHash();
   let isTransitioning = false;
+  let queuedNavigation = null;
   let pendingAnchorScroll = null;
   let pendingTourId = null;
 
@@ -31,7 +37,7 @@
   const VIDEO_INLINE_ATTRS = 'playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5-page" x5-video-player-fullscreen="false" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"';
 
   function parseHash() {
-    const raw = (window.location.hash || '#/').replace(/^#/, '').replace(/\/+$/, '') || '/';
+    const raw = (window.location.hash || '#/').replace(/^#/, '').replace(/[?#].*$/, '').replace(/\/+$/, '') || '/';
     if (raw === '/') return { view: 'home' };
     if (raw === '/work') return { view: 'works' };
     if (raw === '/about') return { view: 'about' };
@@ -127,7 +133,10 @@
   const transitionTitle = document.getElementById('transitionTitle');
 
   function runCurvedTransition(nextRoute, options = {}) {
-    if (isTransitioning) return;
+    if (isTransitioning) {
+      queuedNavigation = { route: nextRoute, options };
+      return;
+    }
     const sameRoute =
       nextRoute.view === currentRoute.view &&
       (nextRoute.id || '') === (currentRoute.id || '');
@@ -233,6 +242,16 @@
           document.documentElement.style.cursor = '';
           isTransitioning = false;
 
+          if (queuedNavigation) {
+            const q = queuedNavigation;
+            queuedNavigation = null;
+            const differs = q.route.view !== currentRoute.view || (q.route.id || '') !== (currentRoute.id || '');
+            if (differs || q.options?.scrollTo || q.options?.tourId) {
+              runCurvedTransition(q.route, q.options);
+              return;
+            }
+          }
+
           if (pendingAnchorScroll) {
             const sel = pendingAnchorScroll;
             pendingAnchorScroll = null;
@@ -248,16 +267,25 @@
   }
 
   function runOpeningPreloader() {
-    if (!transitionScreen) {
+    let alreadyPlayed = false;
+    try { alreadyPlayed = sessionStorage.getItem('lrt_intro_played') === '1'; } catch {}
+
+    if (!transitionScreen || alreadyPlayed) {
       renderRoute();
+      hardResetScroll(0);
+      requestAnimationFrame(() => triggerOnceIn());
       return;
     }
+
+    try { sessionStorage.setItem('lrt_intro_played', '1'); } catch {}
 
     isTransitioning = true;
     const arcHeight = window.innerWidth > 540 ? '18vh' : '9vh';
     const isHome = currentRoute.view === 'home';
     const greetings = isHome
-      ? (lang === 'zh' ? ['Hello', '你好', '栗润腾'] : ['Hello', '你好', 'Runteng Li'])
+      ? (lang === 'zh'
+          ? ['Hello', 'Bonjour', 'こんにちは', 'Hola', '你好', '栗润腾']
+          : ['Hello', 'Bonjour', 'こんにちは', 'Hola', '你好', 'Runteng Li'])
       : [routeLabel(currentRoute)];
 
     // Cover screen immediately before mounting route behind it
@@ -277,16 +305,24 @@
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        transitionWords.style.transition = 'opacity 0.3s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1)';
+        transitionWords.style.transition = 'opacity 0.28s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
         transitionWords.style.opacity = '1';
         transitionWords.style.transform = 'translate(-50%, -50%)';
 
+        // Dennis Snellenberg rhythmic accelerating multilingual greeting sequence
+        let exitAt = 480;
         if (isHome) {
-          setTimeout(() => { if (transitionTitle) transitionTitle.textContent = greetings[1]; }, 280);
-          setTimeout(() => { if (transitionTitle) transitionTitle.textContent = greetings[2]; }, 560);
+          const delays = [240, 410, 580, 750, 960];
+          delays.forEach((ms, i) => {
+            setTimeout(() => {
+              if (transitionTitle && greetings[i + 1]) {
+                transitionTitle.textContent = greetings[i + 1];
+              }
+            }, ms);
+          });
+          exitAt = 1320;
         }
 
-        const exitAt = isHome ? 940 : 480;
         setTimeout(() => {
           transitionWords.style.transition = 'opacity 0.34s ease, transform 0.52s cubic-bezier(0.76, 0, 0.24, 1)';
           transitionWords.style.opacity = '0';
@@ -304,6 +340,14 @@
           transitionScreen.style.transition = 'none';
           transitionScreen.style.transform = 'translate3d(0, 120%, 0)';
           isTransitioning = false;
+          if (queuedNavigation) {
+            const q = queuedNavigation;
+            queuedNavigation = null;
+            const differs = q.route.view !== currentRoute.view || (q.route.id || '') !== (currentRoute.id || '');
+            if (differs || q.options?.scrollTo || q.options?.tourId) {
+              runCurvedTransition(q.route, q.options);
+            }
+          }
         }, exitAt + 960);
       });
     });
@@ -316,10 +360,15 @@
     });
   }
 
-  window.addEventListener('popstate', () => {
+  function syncFromBrowserUrl() {
     const target = parseHash();
-    runCurvedTransition(target);
-  });
+    const differs = target.view !== currentRoute.view || (target.id || '') !== (currentRoute.id || '');
+    if (differs || isTransitioning) {
+      runCurvedTransition(target);
+    }
+  }
+  window.addEventListener('popstate', syncFromBrowserUrl);
+  window.addEventListener('hashchange', syncFromBrowserUrl);
 
   /* ==================== 3. Real Harmonic Spring Magnetic Physics ==================== */
   let magneticInstances = [];
@@ -500,6 +549,7 @@
           <li><a href="#/contact" class="nav-item magnetic ${activeNav === 'contact' ? 'is-active' : ''}" data-strength="16" data-route="/contact"><span class="btn-text">${D.navContact}</span></a></li>
           <li><a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="nav-item magnetic" data-strength="16"><span class="btn-text">${D.navResumeShort}</span></a></li>
           <li><button type="button" class="nav-item lang-switch magnetic" data-strength="16" data-lang-toggle><span class="btn-text">${lang === 'zh' ? 'EN' : '中文'}</span></button></li>
+          <li class="nav-mobile-only"><button type="button" class="nav-item lang-switch nav-mobile-lang magnetic" data-strength="16" data-lang-toggle aria-label="切换中英文 / Switch language"><span class="btn-text">${lang === 'zh' ? 'EN' : '中文'}</span></button></li>
           <li class="nav-mobile-only"><button type="button" class="nav-item nav-menu-trigger magnetic" data-strength="16" data-open-menu><span class="btn-text">${D.navMenu}</span></button></li>
         </ul>
       </nav>
@@ -662,8 +712,8 @@
             <img src="assets/hero-original.jpg" alt="栗润腾" class="editorial-portrait-img" />
             <div class="frame-film-overlay"></div>
             <figcaption class="frame-caption">
-              <span>SHENZHEN / GBA</span>
-              <span>22.54° N · 114.05° E</span>
+              <span>GREATER BAY AREA</span>
+              <span>SHENZHEN · HONG KONG</span>
             </figcaption>
           </figure>
           <div class="hero-vignette"></div>
@@ -759,9 +809,10 @@
     `;
   }
 
-  // Apple / Awwwards Sticky Full-Width Stacking Gallery (pure vertical wheel scroll, zero side-text clutter)
+  // Apple / Awwwards Sticky Full-Width Stacking Gallery (pure vertical wheel scroll, supports crisp images & auto-playing micro-videos)
   function renderStackGallery(sg, useImageBackdrop = false) {
     const total = String(sg.items.length).padStart(2, '0');
+    const mobile = isMobileDevice();
     return `
       <section class="stack-gallery-section" id="stackGallery">
         <div class="container">
@@ -770,22 +821,34 @@
             <h2 class="stack-gallery-title">${sg.title}</h2>
           </div>
           <div class="stack-gallery-list">
-            ${sg.items.map((item, i) => `
-              <article class="stack-card" style="--stack-i:${i};">
+            ${sg.items.map((item, i) => {
+              const mediaHTML = item.video
+                ? `
+                  <div class="stack-card-media is-video">
+                    ${mobile
+                      ? `<video src="${item.video}" poster="${item.poster || ''}" controls muted loop preload="metadata" ${VIDEO_INLINE_ATTRS}></video>`
+                      : `<video class="auto-play-video" src="${item.video}" poster="${item.poster || ''}" muted loop preload="metadata" ${VIDEO_INLINE_ATTRS}></video>`}
+                  </div>`
+                : `
+                  <div class="stack-card-media js-zoomable" data-zoom-src="${item.img}" data-zoom-caption="${item.title}">
+                    <img src="${item.img}" alt="${item.title}" loading="eager" decoding="async" />
+                  </div>`;
+              const backdropSrc = item.img || item.poster || '';
+              return `
+              <article class="stack-card" id="stack-card-${item.id || i}" style="--stack-i:${i};">
                 <div class="stack-card-inner">
-                  <div class="stack-card-bar"${useImageBackdrop ? ` style="--card-photo: url('${new URL(item.img, document.baseURI).href}')"` : ''}>
+                  <div class="stack-card-bar"${useImageBackdrop && backdropSrc ? ` style="--card-photo: url('${new URL(backdropSrc, document.baseURI).href}')"` : ''}>
                     <div class="stack-card-left">
                       <span class="stack-card-num">${String(i + 1).padStart(2, '0')} / ${total}</span>
                       <h3 class="stack-card-title">${item.title}</h3>
                     </div>
                     <span class="stack-card-tag">${item.tag}</span>
                   </div>
-                  <div class="stack-card-media js-zoomable" data-zoom-src="${item.img}" data-zoom-caption="${item.title}">
-                    <img src="${item.img}" alt="${item.title}" loading="eager" decoding="async" />
-                  </div>
+                  ${mediaHTML}
                 </div>
               </article>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
       </section>
@@ -815,9 +878,11 @@
       const curTop = card.getBoundingClientRect().top;
       const nextTop = next.getBoundingClientRect().top;
       const gap = nextTop - curTop;
-      const overlap = Math.max(0, Math.min(1, 1 - gap / (vh * 0.72)));
-      const scale = 1 - overlap * 0.055;
-      const bright = 1 - overlap * 0.12;
+      const overlap = Math.max(0, Math.min(1, 1 - gap / (vh * 0.78)));
+      // Smooth cubic ease-out curve for silkier depth recession
+      const eased = 1 - Math.pow(1 - overlap, 2);
+      const scale = 1 - eased * 0.048;
+      const bright = 1 - eased * 0.10;
       inner.style.transform = `scale(${scale.toFixed(4)})`;
       inner.style.filter = `brightness(${bright.toFixed(3)})`;
     });
@@ -838,8 +903,8 @@
         ${desktop}
       </button>
       ${w.id === 'waynex' ? `
-        <button type="button" class="cover-phone js-zoomable" data-zoom-src="assets/waynex/mobile-home.png" data-zoom-caption="Waynex · Mobile" aria-label="${t().zoomImage} · Waynex Mobile">
-          <img src="assets/waynex/mobile-home.png" alt="" width="1170" height="2532">
+        <button type="button" class="cover-phone js-zoomable" data-zoom-src="assets/waynex/mobile-home.webp" data-zoom-caption="Waynex · Mobile" aria-label="${t().zoomImage} · Waynex Mobile">
+          <img src="assets/waynex/mobile-home.webp" alt="" width="1170" height="2532">
         </button>` : ''}`;
   }
 
@@ -857,8 +922,12 @@
         ${w.url ? '' : '<span aria-hidden="true">↓</span>'}
       </button>` : '';
     if (external || watch) return external + watch;
+    if (w.recognition) {
+      return `
+        <button type="button" class="cover-action" data-local-scroll="#recognition">${D.viewRecognitionBtn || D.downloadResume}<span aria-hidden="true">↓</span></button>`;
+    }
     return `
-      <a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="cover-action">${D.downloadResume}<span aria-hidden="true">↓</span></a>`;
+      <a href="assets/Li-Runteng-Resume.pdf" download="${lang === 'zh' ? '栗润腾-AI产品经理简历.pdf' : 'Runteng-Li-AI-PM-Resume.pdf'}" class="cover-action">${D.downloadResume}<span aria-hidden="true">↓</span></a>`;
   }
 
   function renderAwardLedger(items, proofLabel, isCompact = false) {
@@ -908,7 +977,6 @@
             </div>
             <div class="cover-visual once-in">${renderCoverVisual(w)}</div>
           </div>
-          ${w.complianceNote ? `<p class="case-compliance-note">${w.complianceNote}</p>` : ''}
           <div class="cover-details once-in">
             <dl class="case-kpi-grid">
               ${w.kpis.map(k => `
@@ -920,7 +988,7 @@
             <dl class="cover-credits">
               <div><dt>${D.caseMetaRole}</dt><dd>${w.role}</dd></div>
               <div><dt>${D.caseMetaScope}</dt><dd>${w.scope}</dd></div>
-              <div><dt>${D.caseMetaLocation}</dt><dd>${w.location || 'Shenzhen'}</dd></div>
+              <div><dt>${D.caseMetaLocation}</dt><dd>${w.location || (lang === 'zh' ? '深圳' : 'Shenzhen')}</dd></div>
             </dl>
           </div>
         </div>
@@ -1123,6 +1191,8 @@
         </section>
         ` : ''}
 
+        ${ms.stackGallery ? renderStackGallery(ms.stackGallery, w.id === 'insightagent') : ''}
+
         ${ms.adminShowcase ? `
         <!-- Block 5: Pure White Canvas — Unified Context + 6 Pillars ABOVE 2x Retina Stage -->
         <section class="block-admin-cockpit">
@@ -1173,8 +1243,6 @@
           </div>
         </section>
         ` : ''}
-
-        ${ms.stackGallery ? renderStackGallery(ms.stackGallery, w.id === 'insightagent') : ''}
 
         ${ms.ossExperience ? `
         <!-- Block 5C: Open-Source Links, 6 Pillars & Scannable WeChat Mini Program QR -->
@@ -1292,7 +1360,7 @@
         ${closingEditorialHTML}
 
         ${w.recognition ? `
-        <section class="case-recognition-section">
+        <section class="case-recognition-section" id="recognition">
           <div class="container medium">
             <div class="recognition-header">
               <span class="micro-label">${w.recognition.kicker}</span>
@@ -1456,7 +1524,7 @@
             <li class="work-item" data-work-idx="${idx}">
               <a href="#/work/${w.id}" class="work-row works-archive-row" data-route="/work/${w.id}">
                 <h3 class="work-title">${w.title}</h3>
-                <span class="work-meta-cell">${w.location || 'Shenzhen'}</span>
+                <span class="work-meta-cell">${w.location || (lang === 'zh' ? '深圳' : 'Shenzhen')}</span>
                 <span class="work-meta-cell">${w.workLabel || w.role}</span>
                 <span class="work-meta-year">${w.year}</span>
               </a>
@@ -1620,7 +1688,7 @@
               <div>
                 <p class="about-bio">${ab.intro}</p>
                 <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                  <a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="btn-pill magnetic" data-strength="24">
+                  <a href="assets/Li-Runteng-Resume.pdf" download="${lang === 'zh' ? '栗润腾-AI产品经理简历.pdf' : 'Runteng-Li-AI-PM-Resume.pdf'}" class="btn-pill btn-pill-solid magnetic" data-strength="24">
                     <span class="btn-fill"></span>
                     <span class="btn-text"><span>${D.ctaResumePill}</span><sup class="pill-count">PDF</sup></span>
                   </a>
@@ -1659,16 +1727,22 @@
           <div class="container medium">
             <h2 class="about-section-h2">${ab.expTitle}</h2>
             <div style="border-top:1px solid var(--color-border);">
-              ${ab.experiences.map((e) => `
+              ${ab.experiences.map((e) => {
+                const links = e.cases || (e.caseId ? [{ id: e.caseId, label: e.caseLabel }] : []);
+                return `
                 <div class="about-exp-row">
                   <span class="about-exp-period">${e.period}</span>
                   <div>
                     <span class="about-exp-company">${e.company}</span>
                     <span class="about-exp-role">${e.role}</span>
                   </div>
-                  <p class="about-exp-desc">${e.desc}${e.caseId ? `<br><a class="experience-case" href="#/work/${e.caseId}" data-route="/work/${e.caseId}">${e.caseLabel} ↗</a>` : ''}</p>
+                  <div class="about-exp-desc">
+                    <p>${e.desc}</p>
+                    ${links.length ? `<div class="experience-cases-row">${links.map((lk) => `<a class="experience-case" href="#/work/${lk.id}" data-route="/work/${lk.id}">${lk.label} ↗</a>`).join('')}</div>` : ''}
+                  </div>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
         </section>
@@ -1752,10 +1826,19 @@
   }
 
   function activateCaseTour(tourId, scrollIntoView = false) {
+    // Direct smooth scroll to matching Sticky Stack Gallery card (Waynex vertical video gallery)
+    const stackCard = document.getElementById(`stack-card-${tourId}`);
+    if (stackCard) {
+      if (scrollIntoView) scrollSmoothToElement(`#stack-card-${tourId}`, 56);
+      const vid = stackCard.querySelector('video');
+      if (vid && !isMobileDevice()) vid.play().catch(() => {});
+      return;
+    }
+
     const D = t();
     const w = D.works.find((x) => x.id === currentRoute.id);
     const ms = w && w.mediaShowcase;
-    if (!ms) return;
+    if (!ms || !ms.tours) return;
     const tr = ms.tours.find((x) => x.id === tourId);
     if (!tr) return;
 
@@ -2360,6 +2443,13 @@
     mediaLightbox.classList.remove('is-open');
     mediaLightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lightboxImg) {
+      setTimeout(() => {
+        if (!mediaLightbox.classList.contains('is-open')) {
+          lightboxImg.removeAttribute('src');
+        }
+      }, 260);
+    }
   }
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (mediaLightbox) {
