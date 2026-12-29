@@ -1435,8 +1435,6 @@
       const key = el.dataset.i18n;
       if (D[key] !== undefined) el.textContent = D[key];
     });
-    const floatingLangText = document.getElementById('floatingLangText');
-    if (floatingLangText) floatingLangText.textContent = lang === 'zh' ? 'EN' : '中文';
     document.querySelectorAll('[data-lang-opt]').forEach((el) => {
       el.classList.toggle('is-active', el.dataset.langOpt === lang);
     });
@@ -1876,8 +1874,6 @@
       fixedNavBack.classList.toggle('is-open', open);
       hamburgerWrap.classList.toggle('is-open', open);
       document.body.classList.toggle('nav-active', open);
-      const flw = document.getElementById('floatingLangWrap');
-      if (flw) flw.classList.toggle('is-open', open);
       fixedNav.setAttribute('aria-hidden', String(!open));
     }
   }
