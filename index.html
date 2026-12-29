@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.loli.net" />
   <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
   <link href="https://fonts.loli.net/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="css/style.css?v=20261229n" />
+  <link rel="stylesheet" href="css/style.css?v=20261229r" />
 </head>
 <body>
   <!-- 1:1 Dennis Snellenberg Curved Black Curtain Page Transition -->
@@ -47,38 +47,58 @@
     </button>
   </div>
 
-  <!-- Full-Height Curved Side Navigation -->
+  <!-- Full-Height Curved Side Navigation (1:1 Dennis Snellenberg) -->
   <div class="fixed-nav-back" id="fixedNavBack" aria-hidden="true"></div>
   <aside class="fixed-nav" id="fixedNav" aria-label="全屏导航" aria-hidden="true">
-    <div class="fixed-nav-curve" aria-hidden="true">
-      <svg viewBox="0 0 100 1000" preserveAspectRatio="none">
-        <path id="navCurvePath" d="M100,0 L100,1000 Q100,500 100,0 Z"></path>
-      </svg>
+    <div class="fixed-nav-rounded-div" aria-hidden="true">
+      <div class="rounded-div-wrap">
+        <div class="rounded-div"></div>
+      </div>
     </div>
     <div class="fixed-nav-inner">
-      <div class="fixed-nav-head">
-        <div class="nav-label" data-i18n="menuLabel">NAVIGATION</div>
-        <button type="button" class="drawer-lang-seg" data-lang-toggle aria-label="切换中英文 / Switch language">
-          <span class="seg-opt" data-lang-opt="en">EN</span>
-          <span class="seg-opt" data-lang-opt="zh">中文</span>
-        </button>
+      <div class="fixed-nav-row nav-row">
+        <div class="fixed-nav-head">
+          <h5 class="nav-label" data-i18n="menuLabel">NAVIGATION</h5>
+          <button type="button" class="drawer-lang-text" data-lang-toggle aria-label="切换中英文 / Switch language">
+            <span class="seg-opt" data-lang-opt="en">EN</span>
+            <span class="seg-sep" aria-hidden="true">/</span>
+            <span class="seg-opt" data-lang-opt="zh">中文</span>
+          </button>
+        </div>
+        <div class="fixed-nav-stripe"></div>
+        <ul class="fixed-nav-links" id="fixedNavLinks">
+          <li class="fixed-nav-item" data-nav-key="home">
+            <a href="#/" class="fixed-nav-link magnetic" data-strength="20" data-strength-text="10" data-route="/">
+              <span class="btn-text"><span data-i18n="navHome">Home</span></span>
+            </a>
+          </li>
+          <li class="fixed-nav-item" data-nav-key="work">
+            <a href="#/" class="fixed-nav-link magnetic" data-strength="20" data-strength-text="10" data-route="/" data-scroll-target="#work">
+              <span class="btn-text"><span data-i18n="navWork">Work</span></span>
+            </a>
+          </li>
+          <li class="fixed-nav-item" data-nav-key="about">
+            <a href="#/about" class="fixed-nav-link magnetic" data-strength="20" data-strength-text="10" data-route="/about">
+              <span class="btn-text"><span data-i18n="navAbout">About</span></span>
+            </a>
+          </li>
+          <li class="fixed-nav-item" data-nav-key="contact">
+            <a href="#contact" class="fixed-nav-link magnetic" data-strength="20" data-strength-text="10" data-local-scroll="#contact">
+              <span class="btn-text"><span data-i18n="navContact">Contact</span></span>
+            </a>
+          </li>
+        </ul>
       </div>
-      <ul class="fixed-nav-links">
-        <li><a href="#/" class="magnetic" data-strength="16" data-route="/"><span class="btn-text" data-i18n="navHome">Home</span></a></li>
-        <li><a href="#/work/waynex" class="magnetic" data-strength="16" data-route="/work/waynex"><span class="btn-text">Waynex</span></a></li>
-        <li><a href="#/work/linco" class="magnetic" data-strength="16" data-route="/work/linco"><span class="btn-text">Linco Bridge</span></a></li>
-        <li><a href="#/work/insightagent" class="magnetic" data-strength="16" data-route="/work/insightagent"><span class="btn-text">InsightAgent</span></a></li>
-        <li><a href="#/work/enterprise" class="magnetic" data-strength="16" data-route="/work/enterprise"><span class="btn-text">Enterprise Eval</span></a></li>
-        <li><a href="#/about" class="magnetic" data-strength="16" data-route="/about"><span class="btn-text" data-i18n="navAbout">About</span></a></li>
-        <li><a href="assets/Li-Runteng-Resume.pdf" download="Runteng-Li-AI-PM-Resume.pdf" class="magnetic" data-strength="16"><span class="btn-text" data-i18n="navResume">Download Resume ↓</span></a></li>
-      </ul>
 
-      <div class="fixed-nav-foot">
-        <div class="nav-label" data-i18n="socialsLabel">LINKS</div>
-        <div class="fixed-socials">
-          <a href="https://waynex.lincolab.com/" target="_blank" rel="noopener noreferrer">Waynex</a>
-          <a href="https://github.com/lincotalk/linco-bridge" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button type="button" id="drawerLangToggle">中文 / EN</button>
+      <div class="fixed-nav-row social-row">
+        <div class="fixed-nav-stripe social-stripe"></div>
+        <div class="fixed-nav-socials">
+          <h5 class="nav-label" data-i18n="socialsLabel">LINKS</h5>
+          <ul class="fixed-socials">
+            <li><a href="https://waynex.lincolab.com/" target="_blank" rel="noopener noreferrer" class="social-link magnetic" data-strength="16"><span class="btn-text">Waynex</span></a></li>
+            <li><a href="https://github.com/lincotalk/linco-bridge" target="_blank" rel="noopener noreferrer" class="social-link magnetic" data-strength="16"><span class="btn-text">GitHub</span></a></li>
+            <li><a href="assets/Li-Runteng-Resume.pdf" download="Runteng-Li-AI-PM-Resume.pdf" class="social-link magnetic" data-strength="16"><span class="btn-text" data-i18n="navResumeShort">Resume PDF</span></a></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -110,7 +130,7 @@
   <!-- Copy Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20261229n"></script>
-  <script src="js/app.js?v=20261229n"></script>
+  <script src="js/data.js?v=20261229r"></script>
+  <script src="js/app.js?v=20261229r"></script>
 </body>
 </html>

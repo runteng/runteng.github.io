@@ -424,6 +424,7 @@
           <li><a href="#contact" class="nav-item magnetic" data-strength="16" data-local-scroll="#contact"><span class="btn-text">${D.navContact}</span></a></li>
           <li><a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="nav-item magnetic" data-strength="16"><span class="btn-text">${D.navResumeShort}</span></a></li>
           <li><button type="button" class="nav-item lang-switch magnetic" data-strength="16" data-lang-toggle><span class="btn-text">${lang === 'zh' ? 'EN' : '中文'}</span></button></li>
+          <li class="nav-mobile-only"><button type="button" class="nav-item nav-menu-trigger magnetic" data-strength="16" data-open-menu><span class="btn-text">${D.navMenu}</span></button></li>
         </ul>
       </nav>
     `;
@@ -1439,6 +1440,13 @@
     document.querySelectorAll('[data-lang-opt]').forEach((el) => {
       el.classList.toggle('is-active', el.dataset.langOpt === lang);
     });
+    document.querySelectorAll('#fixedNavLinks .fixed-nav-item').forEach((item) => {
+      const key = item.dataset.navKey;
+      const active = (currentRoute.view === 'home' && key === 'home')
+        || (currentRoute.view === 'work' && key === 'work')
+        || (currentRoute.view === 'about' && key === 'about');
+      item.classList.toggle('is-active', active);
+    });
 
     renderFloatingWorkSlides();
 
@@ -1860,7 +1868,6 @@
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const fixedNav = document.getElementById('fixedNav');
   const fixedNavBack = document.getElementById('fixedNavBack');
-  const navCurvePath = document.getElementById('navCurvePath');
 
   function setMenuOpen(open) {
     if (fixedNav && fixedNavBack && hamburgerWrap) {
@@ -1868,12 +1875,10 @@
       fixedNav.classList.toggle('is-open', open);
       fixedNavBack.classList.toggle('is-open', open);
       hamburgerWrap.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-active', open);
       const flw = document.getElementById('floatingLangWrap');
       if (flw) flw.classList.toggle('is-open', open);
       fixedNav.setAttribute('aria-hidden', String(!open));
-      if (navCurvePath) {
-        navCurvePath.setAttribute('d', open ? 'M100,0 L100,1000 Q100,500 100,0 Z' : 'M100,0 L100,1000 Q-40,500 100,0 Z');
-      }
     }
   }
 
@@ -2085,7 +2090,13 @@
       openLightbox(zoomEl.dataset.zoomSrc, zoomEl.dataset.zoomCaption || '');
       return;
     }
-    // 1) Language toggle
+    // 1) Open menu trigger (mobile top-right "• Menu")
+    if (e.target.closest('[data-open-menu]')) {
+      e.preventDefault();
+      setMenuOpen(true);
+      return;
+    }
+    // 1b) Language toggle
     if (e.target.closest('[data-lang-toggle]')) {
       e.preventDefault();
       toggleLang();
