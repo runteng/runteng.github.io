@@ -1438,8 +1438,8 @@
 
   function workMatchesFilter(w, f) {
     if (f === 'all') return true;
-    const isOss = w.id === 'linco' || w.id === 'vertical';
-    return f === 'oss' ? isOss : !isOss;
+    const isEnterprise = w.id === 'insightagent' || w.id === 'enterprise';
+    return f === 'oss' ? isEnterprise : !isEnterprise;
   }
 
   function buildWorksHTML() {
@@ -1538,9 +1538,7 @@
         ${indexed.map(({ w }) => `
           <a href="#/work/${w.id}" class="work-grid-card" data-route="/work/${w.id}">
             <div class="work-grid-thumb" style="background:${w.bg};">
-              ${w.screenshot
-                ? `<img src="${w.thumb || w.screenshot}" alt="${w.title}" loading="eager" />`
-                : `<div class="work-grid-art"><img src="assets/covers/lab-knot.webp" alt="${w.title}" /></div>`}
+              <img src="${w.thumb || w.screenshot}" alt="${w.title}" loading="eager" />
             </div>
             <div class="work-grid-info">
               <h3 class="work-grid-title">${w.title}</h3>
@@ -1588,73 +1586,67 @@
 
   function buildContactHTML() {
     const D = t();
+    const ICONS = {
+      copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      eye: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+      download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+    };
+    const renderAction = (a) => {
+      const svg = ICONS[a.icon] || '';
+      const cls = 'contact-icon-btn';
+      if (a.type === 'copy') {
+        return `<button type="button" class="${cls}" data-copy="${a.value}" title="${a.label}" aria-label="${a.label}">${svg}</button>`;
+      }
+      if (a.type === 'download') {
+        return `<a href="${a.href}" download="${a.filename}" class="${cls}" title="${a.label}" aria-label="${a.label}">${svg}</a>`;
+      }
+      if (a.type === 'external') {
+        return `<a href="${a.href}" target="_blank" rel="noopener noreferrer" class="${cls}" title="${a.label}" aria-label="${a.label}">${svg}</a>`;
+      }
+      return `<a href="${a.href}" class="${cls}" title="${a.label}" aria-label="${a.label}">${svg}</a>`;
+    };
+
     return `
       <div class="contact-page">
         ${renderNavBar('dark', 'contact')}
 
         <section class="contact-hero-wrap">
-          <div class="container medium">
+          <div class="container contact-shell">
             <div class="contact-hero-row once-in">
-              <h1 class="contact-hero-title">
-                <span class="contact-title-avatar"><img src="assets/hero-original.jpg" alt="栗润腾" /></span>
-                <span>${D.contactPageHeadline}</span>
-              </h1>
-              <span class="contact-hero-arrow" aria-hidden="true">↙</span>
+              <h1 class="contact-hero-title">${D.contactPageHeadline}</h1>
+              <div class="contact-status-chip">
+                <span class="footer-status-dot" aria-hidden="true"></span>
+                <span>${D.footerStatusText}</span>
+              </div>
             </div>
 
-            <div class="contact-grid once-in">
-              <form class="contact-form" id="contactForm" novalidate>
-                ${D.contactFields.map((f) => `
-                  <div class="contact-field">
-                    <span class="contact-field-num">${f.num}</span>
-                    <div class="contact-field-body">
-                      <label for="cf_${f.id}">${f.label}</label>
-                      ${f.textarea
-                        ? `<textarea id="cf_${f.id}" name="${f.id}" rows="3" placeholder="${f.placeholder}"></textarea>`
-                        : `<input id="cf_${f.id}" name="${f.id}" type="${f.type || 'text'}" placeholder="${f.placeholder}" ${f.required ? 'required' : ''} />`}
+            <div class="contact-full-divider once-in" aria-hidden="true"></div>
+
+            <div class="contact-ledger once-in">
+              ${D.contactChannels.map((ch) => `
+                <article class="contact-channel">
+                  <span class="contact-channel-num">${ch.num}</span>
+                  <div class="contact-channel-body">
+                    <h2 class="contact-channel-label">${ch.label}</h2>
+                    <div class="contact-channel-val-wrap">
+                      ${ch.copyVal
+                        ? `<button type="button" class="contact-channel-value is-interactive" data-copy="${ch.copyVal}">${ch.value}</button>`
+                        : (ch.href
+                            ? `<a href="${ch.href}" target="_blank" rel="noopener noreferrer" class="contact-channel-value is-interactive">${ch.value}</a>`
+                            : `<span class="contact-channel-value">${ch.value}</span>`)}
+                      ${ch.note ? `<span class="contact-channel-note">${ch.note}</span>` : ''}
                     </div>
                   </div>
-                `).join('')}
-                <div class="contact-submit-row">
-                  <div class="contact-submit-stripe"></div>
-                  <div class="contact-submit-orb">
-                    <button type="submit" class="btn-round btn-blue magnetic" data-strength="90" data-strength-text="45">
-                      <span class="btn-fill"></span>
-                      <span class="btn-text">${D.contactSendBtn}</span>
-                    </button>
+                  <div class="contact-channel-actions">
+                    ${(ch.actions || []).map(renderAction).join('')}
                   </div>
-                </div>
-              </form>
-
-              <aside class="contact-aside">
-                <div class="contact-aside-block">
-                  <h5 class="micro-label">${D.contactDetailsLabel}</h5>
-                  <ul class="contact-aside-list">
-                    <li><button type="button" class="underline-link" data-copy="369805210@qq.com">369805210@qq.com</button></li>
-                    <li><button type="button" class="underline-link" data-copy="+86 150 3720 8116">+86 150 3720 8116</button></li>
-                  </ul>
-                </div>
-
-                <div class="contact-aside-block">
-                  <h5 class="micro-label">${D.contactLocationLabel}</h5>
-                  <p class="contact-aside-val">${D.contactLocationVal}</p>
-                  <p class="contact-aside-time local-time-clock">--:-- GMT+8</p>
-                </div>
-
-                <div class="contact-aside-block">
-                  <h5 class="micro-label">${D.socialsLabel}</h5>
-                  <ul class="contact-aside-list">
-                    <li><a href="https://waynex.lincolab.com/" target="_blank" rel="noopener noreferrer" class="underline-link">Waynex ↗</a></li>
-                    <li><a href="https://github.com/lincotalk/linco-bridge" target="_blank" rel="noopener noreferrer" class="underline-link">GitHub · Linco Bridge ↗</a></li>
-                    <li><a href="assets/Li-Runteng-Resume.pdf" download="栗润腾-AI产品经理简历.pdf" class="underline-link">${D.navResumeShort} ↓</a></li>
-                  </ul>
-                </div>
-              </aside>
+                </article>
+              `).join('')}
             </div>
           </div>
         </section>
 
-        <div class="container medium contact-bottom-wrap">
+        <div class="container contact-bottom-wrap">
           ${renderBottomBar()}
         </div>
       </div>

@@ -54,24 +54,49 @@ window.PORTFOLIO_DATA = {
     allWorkBtn: '查看全部作品',
     workPageHeadline: '以真实上线代码与增长，<br/>定义下一代 AI 产品',
     workFilterAll: '全部作品',
-    workFilterProduct: 'AI 产品与平台',
-    workFilterOss: '开源与科研',
+    workFilterProduct: '独立产品与开源',
+    workFilterOss: '企业 AI 平台',
     workColProject: '项目',
     workColLocation: '城市',
     workColScope: '职责范围',
     workColYear: '年份',
-    contactPageHeadline: '<span class="cta-line">一起开启</span><span class="cta-line">下一次 AI 合作</span>',
-    contactDetailsLabel: '联系方式',
-    contactLocationLabel: '所在城市与时区',
-    contactLocationVal: '中国 · 深圳（开放全国 AI PM 机会）',
-    contactSendBtn: '发送消息',
-    contactSentToast: '已为您唤起邮件客户端并复制留言内容',
-    contactFields: [
-      { id: 'name', num: '01', label: '你的称呼', placeholder: '例如：张明 · 产品总监', required: true },
-      { id: 'email', num: '02', label: '你的邮箱', placeholder: 'name@company.com', type: 'email', required: true },
-      { id: 'org', num: '03', label: '公司或团队名称', placeholder: '例如：某某科技 / AI 产品部' },
-      { id: 'topic', num: '04', label: '交流方向（岗位 / 合作）', placeholder: 'AI 产品经理岗位交流、Agent 项目合作或技术探讨' },
-      { id: 'message', num: '05', label: '补充说明', placeholder: '你好润腾，想聊聊...', textarea: true }
+    contactPageHeadline: '<span class="cta-line">欢迎联系</span><span class="cta-line">聊聊岗位与产品</span>',
+    contactChannels: [
+      {
+        num: '01',
+        label: '电子邮箱',
+        value: '369805210@qq.com',
+        copyVal: '369805210@qq.com',
+        actions: [
+          { type: 'copy', icon: 'copy', label: '复制邮箱', value: '369805210@qq.com' }
+        ]
+      },
+      {
+        num: '02',
+        label: '电话与微信',
+        value: '+86 150 3720 8116',
+        note: '微信同号',
+        copyVal: '15037208116',
+        actions: [
+          { type: 'copy', icon: 'copy', label: '复制号码', value: '15037208116' }
+        ]
+      },
+      {
+        num: '03',
+        label: '完整简历',
+        value: '2026 AI 产品经理 · PDF',
+        href: 'assets/Li-Runteng-Resume.pdf',
+        actions: [
+          { type: 'external', icon: 'eye', label: '在线预览简历', href: 'assets/Li-Runteng-Resume.pdf' },
+          { type: 'download', icon: 'download', label: '下载简历 PDF', href: 'assets/Li-Runteng-Resume.pdf', filename: '栗润腾-AI产品经理简历.pdf' }
+        ]
+      },
+      {
+        num: '04',
+        label: '交流方向',
+        value: 'AI 产品经理 · Agent 应用 · 0-1 全栈产品',
+        actions: []
+      }
     ],
     aboutPageHeadline: '以全栈工程落地 AI 产品，<br/>用真实增长定义下一代交互',
     aboutPillarsTitle: '我能为团队带来的核心能力',
@@ -468,100 +493,6 @@ window.PORTFOLIO_DATA = {
             ]
           }
         }
-      },
-      {
-        id: 'vertical',
-        category: '垂直应用与研究',
-        title: 'Vertical AI & Lab',
-        workLabel: '多模态研究 · 医疗 & 机器人',
-        role: '农业大模型 · 多模态医疗 & 具身机器人',
-        scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
-        location: '北京',
-        year: '2024–2025',
-        bg: '#1C1D20',
-        fg: '#FFFFFF',
-        previewTag: 'RESEARCH · 20+ AWARDS',
-        previewStat: '1st',
-        previewSub: '医疗 AI 全国一等奖 · 2 项发明专利',
-        screenshot: '',
-        url: '',
-        urlLabel: '',
-        summary: '横跨农业大模型“奇稷”、UE5 数字孪生、女装 Multi-Agent 营销，以及医疗 AI 全国一等奖与具身机器人全国二等奖。',
-        metrics: ['服装营销提效 25–30 倍', '京东健康全国一等奖', '申昊杯全国二等奖', '2 项发明专利 & 1 篇论文'],
-        kpis: [
-          { value: '30×', label: '女装 Multi-Agent 内容提效' },
-          { value: '1st', label: '京东健康医疗 AI 全国一等奖' },
-          { value: '2 项', label: '已申请核心发明专利' },
-          { value: '20+', label: '国家级与省部级竞赛奖项' }
-        ],
-        sections: [
-          {
-            heading: '北京市农林科学院（赵春江院士团队）',
-            bullets: [
-              '参与农业全产业链多模态大模型“奇稷（QeeG）”产品落地，基于 AutoGen 构建多专家协作与引用溯源工作流。',
-              '融合 UE5、改进 LLM 微调、分层智能体与强化学习打造小汤山蔬菜数字孪生系统（省一等奖）；参与科技创新 2030 重大项目。'
-            ]
-          },
-          {
-            heading: 'Multi-Agent 营销、医疗诊断与具身机器人',
-            bullets: [
-              '随机种子：为知名女装品牌打造 AutoGen Multi-Agent 自动化营销流，内容生产效率提升 25–30 倍。',
-              '医院病历智能辅助诊断系统（京东健康全国总决赛一等奖，发明专利 1 项）；无人实验室仪器柔顺连接系统（申昊杯全国总决赛二等奖，发明专利 1 项）。',
-              '融乘数科 AI 算法工程师经历：垂直数据构建、LoRA 微调、RAG 优化与开源模型国产化部署验证。'
-            ]
-          }
-        ],
-        recognition: {
-          kicker: 'SELECTED RECOGNITION · 5 NATIONAL & REGIONAL HONORS',
-          title: '精选国家级竞赛与科研实证',
-          proofLabel: '凭证',
-          stageImg: 'assets/awards/jd-health-stage.webp',
-          stageTag: 'CAAI · JD HEALTH · 2024',
-          stageTitle: '京东健康 · 全球医疗 AI 创新大赛全国总决赛一等奖',
-          stageSub: '中国人工智能学会主办 · 医疗健康大模型赛道 · 50,000 元',
-          items: [
-            {
-              year: '2024',
-              title: '京东健康 · 全球医疗 AI 创新大赛（CAAI）',
-              detail: '医疗健康大模型应用 · 50,000 元奖金',
-              award: '全国一等奖',
-              cert: 'assets/awards/jd-health-cert.webp',
-              certCaption: '京东健康 · 全球医疗 AI 创新大赛（中国人工智能学会）全国总决赛一等奖'
-            },
-            {
-              year: '2024',
-              title: '“申昊杯”第六届中国研究生机器人创新设计大赛',
-              detail: '第一完成人 · 无人实验室多模态认知机器人',
-              award: '全国二等奖',
-              cert: 'assets/awards/shenhao-cup.webp',
-              certCaption: '“申昊杯”第六届中国研究生机器人创新设计大赛全国总决赛二等奖'
-            },
-            {
-              year: '2024',
-              title: 'CCF 大模型安全挑战赛 · 阿里云天池',
-              detail: '第一完成人 · 全球 310 队红队安全攻防',
-              award: '复赛第 4 / 初赛第 2',
-              cert: 'assets/awards/ccf-llm-sec.webp',
-              certCaption: '2024 CCF 大模型安全挑战赛（阿里云天池）复赛第 4 名'
-            },
-            {
-              year: '2024',
-              title: '数字中国创新大赛 · 数据要素赛道',
-              detail: '肝柔相济医疗大模型 · 4 / 2,200',
-              award: '全国三等奖',
-              cert: 'assets/awards/digital-china.webp',
-              certCaption: '2024 数字中国创新大赛全国总决赛三等奖'
-            },
-            {
-              year: '2025',
-              title: '第二十届中国研究生电子设计竞赛',
-              detail: '第一完成人 · 大模型蔬菜数字孪生系统',
-              award: '华北一等奖',
-              cert: 'assets/awards/gdec-2025.webp',
-              certCaption: '第二十届中国研究生电子设计竞赛华北分赛区团队一等奖'
-            }
-          ]
-        }
       }
     ],
 
@@ -618,10 +549,7 @@ window.PORTFOLIO_DATA = {
           period: '2024.09 – 2025.07',
           company: '北京市农林科学院（赵春江院士团队）',
           role: 'AI 产品经理（实习）',
-          desc: '深度参与“奇稷”多模态农业大模型产品化、小汤山 UE5+LLM 数字孪生试点（省一等奖）及科技创新 2030 重大项目。',
-          cases: [
-            { id: 'vertical', label: '查看 Vertical AI 与科研实证' }
-          ]
+          desc: '深度参与“奇稷”多模态农业大模型产品化、小汤山 UE5+LLM 数字孪生试点（省一等奖）及科技创新 2030 重大项目。'
         },
         { period: '2024.03 – 2024.06', company: '随机种子（北京）科技有限公司', role: 'AI 营销产品经理（实习）', desc: '基于 AutoGen 设计服装行业 Multi-Agent 自动化营销工作流，推动 MVP 落地，内容生产效率提升 25–30 倍。' },
         { period: '2023.12 – 2024.03', company: '苏州市融乘数科智能科技有限责任公司', role: 'AI 算法工程师（实习）', desc: '负责多领域数据集构建、Prompt 与 LoRA 微调、RAG 优化及开源模型国产化部署验证。' }
@@ -752,24 +680,49 @@ window.PORTFOLIO_DATA = {
     allWorkBtn: 'All work',
     workPageHeadline: 'Creating next level<br/>AI products',
     workFilterAll: 'All',
-    workFilterProduct: 'AI Products',
-    workFilterOss: 'OSS & Research',
+    workFilterProduct: 'Products & OSS',
+    workFilterOss: 'Enterprise AI',
     workColProject: 'PROJECT',
     workColLocation: 'LOCATION',
     workColScope: 'SERVICES',
     workColYear: 'YEAR',
-    contactPageHeadline: '<span class="cta-line">Let\'s start a</span><span class="cta-line">project together</span>',
-    contactDetailsLabel: 'CONTACT DETAILS',
-    contactLocationLabel: 'LOCATION & TIME',
-    contactLocationVal: 'Shenzhen, China (Open to AI PM Roles)',
-    contactSendBtn: 'Send it!',
-    contactSentToast: 'Mail client opened & inquiry copied to clipboard',
-    contactFields: [
-      { id: 'name', num: '01', label: "What's your name?", placeholder: 'Alex Chen *', required: true },
-      { id: 'email', num: '02', label: "What's your email?", placeholder: 'alex@company.com *', type: 'email', required: true },
-      { id: 'org', num: '03', label: "What's the name of your organization?", placeholder: 'Company / AI Team' },
-      { id: 'topic', num: '04', label: 'What role or collaboration are you exploring?', placeholder: 'AI PM role, Agent product, advisory...' },
-      { id: 'message', num: '05', label: 'Your message', placeholder: 'Hello Runteng, can we chat about...', textarea: true }
+    contactPageHeadline: '<span class="cta-line">Get in touch</span><span class="cta-line">Let’s build together</span>',
+    contactChannels: [
+      {
+        num: '01',
+        label: 'Email',
+        value: '369805210@qq.com',
+        copyVal: '369805210@qq.com',
+        actions: [
+          { type: 'copy', icon: 'copy', label: 'Copy email', value: '369805210@qq.com' }
+        ]
+      },
+      {
+        num: '02',
+        label: 'Phone & WeChat',
+        value: '+86 150 3720 8116',
+        note: 'WeChat',
+        copyVal: '15037208116',
+        actions: [
+          { type: 'copy', icon: 'copy', label: 'Copy number', value: '15037208116' }
+        ]
+      },
+      {
+        num: '03',
+        label: 'Resume',
+        value: '2026 AI PM · PDF',
+        href: 'assets/Li-Runteng-Resume.pdf',
+        actions: [
+          { type: 'external', icon: 'eye', label: 'Preview PDF', href: 'assets/Li-Runteng-Resume.pdf' },
+          { type: 'download', icon: 'download', label: 'Download PDF', href: 'assets/Li-Runteng-Resume.pdf', filename: 'Runteng-Li-AI-PM-Resume.pdf' }
+        ]
+      },
+      {
+        num: '04',
+        label: 'Focus',
+        value: 'AI Product Manager · Agent Systems · 0-1 Products',
+        actions: []
+      }
     ],
     aboutPageHeadline: 'Shipping AI-native products,<br/>from zero to live growth.',
     aboutPillarsTitle: 'How I help teams ship',
@@ -1166,100 +1119,6 @@ window.PORTFOLIO_DATA = {
             ]
           }
         }
-      },
-      {
-        id: 'vertical',
-        category: 'Applied AI research',
-        title: 'Vertical AI & Lab',
-        workLabel: 'Research & Embodied AI',
-        role: 'Agri-LLM · Medical AI & Embodied Robotics',
-        scope: 'Multi-Agent · Multimodal LLM · Embodied AI',
-        location: 'Beijing',
-        year: '2024–2025',
-        bg: '#1C1D20',
-        fg: '#FFFFFF',
-        previewTag: 'RESEARCH · 20+ AWARDS',
-        previewStat: '1st',
-        previewSub: 'National 1st Prize · 2 Invention Patents',
-        screenshot: '',
-        url: '',
-        urlLabel: '',
-        summary: 'Spanning QeeG Agri-LLM, UE5 digital twin, 30× apparel Multi-Agent marketing, National 1st Prize Medical AI, and Robotics.',
-        metrics: ['25–30× Apparel Output', 'JD Health National 1st Prize', 'Shenhao Cup National 2nd Prize', '2 Invention Patents & 1 Paper'],
-        kpis: [
-          { value: '30×', label: 'Apparel Multi-Agent Output' },
-          { value: '1st', label: 'JD Health National 1st Prize' },
-          { value: '2', label: 'Invention Patents Filed' },
-          { value: '20+', label: 'National & Provincial Awards' }
-        ],
-        sections: [
-          {
-            heading: 'Beijing Academy of Agriculture & Forestry Sciences',
-            bullets: [
-              'Productized the multimodal "QeeG" agricultural LLM with AutoGen multi-expert workflows and citation traceability.',
-              'Built a UE5 + fine-tuned LLM + RL digital twin piloted at Xiaotangshan (Provincial 1st Prize); contributed to STI 2030 AI Megaproject.'
-            ]
-          },
-          {
-            heading: 'Multi-Agent Marketing, Medical AI & Robotics',
-            bullets: [
-              'Random Seed: Built an AutoGen multi-agent fashion marketing pipeline lifting throughput 25–30×.',
-              'Medical AI Clinical Assistant (National 1st Prize, 1 patent) & Unmanned Lab Compliant Robot Connector (National 2nd Prize, 1 patent).',
-              'Prior AI Algorithm Engineer intern covering datasets, LoRA fine-tuning, RAG, and open-source model deployment.'
-            ]
-          }
-        ],
-        recognition: {
-          kicker: 'SELECTED RECOGNITION · 5 NATIONAL & REGIONAL HONORS',
-          title: 'Selected Competitions & Research Verification',
-          proofLabel: 'Proof',
-          stageImg: 'assets/awards/jd-health-stage.webp',
-          stageTag: 'CAAI · JD HEALTH · 2024',
-          stageTitle: 'JD Health Global Medical AI Challenge — National 1st Prize',
-          stageSub: 'Hosted by CAAI & JD Health · Medical LLM Track (¥50,000 Prize)',
-          items: [
-            {
-              year: '2024',
-              title: 'JD Health Global Medical AI Innovation Challenge (CAAI)',
-              detail: 'Medical LLM Application Track · ¥50,000 Grand Prize',
-              award: 'National 1st Prize',
-              cert: 'assets/awards/jd-health-cert.webp',
-              certCaption: 'JD Health Global Medical AI Innovation Challenge (CAAI) — National 1st Prize'
-            },
-            {
-              year: '2024',
-              title: '6th China Graduate Robotics Innovation Design Competition',
-              detail: 'Lead Author · Multimodal LLM Unmanned Lab Robot',
-              award: 'National 2nd Prize',
-              cert: 'assets/awards/shenhao-cup.webp',
-              certCaption: '6th China Graduate Robotics Innovation Design Competition (Shenhao Cup) — National 2nd Prize'
-            },
-            {
-              year: '2024',
-              title: 'CCF LLM Security Challenge · Alibaba Cloud Tianchi',
-              detail: 'Lead Author · Red-Teaming Track (310 Global Teams)',
-              award: 'Final #4 / Prelim #2',
-              cert: 'assets/awards/ccf-llm-sec.webp',
-              certCaption: '2024 CCF LLM Security Challenge (Alibaba Tianchi) — Final Rank #4'
-            },
-            {
-              year: '2024',
-              title: 'Digital China Innovation Contest · National Summit',
-              detail: 'Hepatology LLM Clinical Assistant · Rank 4 / 2,200',
-              award: 'National 3rd Prize',
-              cert: 'assets/awards/digital-china.webp',
-              certCaption: '2024 Digital China Innovation Contest — National 3rd Prize'
-            },
-            {
-              year: '2025',
-              title: '20th China Graduate Electronic Design Contest',
-              detail: 'Lead Author · LLM Agricultural Digital Twin System',
-              award: 'North China 1st Prize',
-              cert: 'assets/awards/gdec-2025.webp',
-              certCaption: '20th China Graduate Electronic Design Contest (North China) — 1st Prize'
-            }
-          ]
-        }
       }
     ],
 
@@ -1316,10 +1175,7 @@ window.PORTFOLIO_DATA = {
           period: '2024.09 – 2025.07',
           company: 'Beijing Academy of Agriculture & Forestry Sciences',
           role: 'AI Product Manager (Intern)',
-          desc: 'Academician Zhao Chunjiang’s team: QeeG multimodal Agri-LLM, UE5+LLM digital twin (Provincial 1st Prize), and STI 2030 AI Megaproject.',
-          cases: [
-            { id: 'vertical', label: 'Explore Vertical AI & Awards' }
-          ]
+          desc: 'Academician Zhao Chunjiang’s team: QeeG multimodal Agri-LLM, UE5+LLM digital twin (Provincial 1st Prize), and STI 2030 AI Megaproject.'
         },
         { period: '2024.03 – 2024.06', company: 'Random Seed (Beijing) Technology', role: 'AI Marketing PM (Intern)', desc: 'Designed an AutoGen Multi-Agent apparel marketing workflow lifting content throughput 25–30×.' },
         { period: '2023.12 – 2024.03', company: 'Suzhou Rongcheng Digital Tech', role: 'AI Algorithm Engineer (Intern)', desc: 'Dataset curation, Prompt & LoRA fine-tuning, local RAG optimization, and open-source model deployment.' }
