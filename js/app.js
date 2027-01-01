@@ -647,7 +647,7 @@
         <a href="#/work/${tile.id}" class="gallery-tile is-media" style="background:${tile.bg}; color:${tile.fg};"${routeAttr}${tourAttr}>
           <div class="tile-media-frame">
             ${mobilePosterOnly
-              ? `<img src="${tile.poster}" alt="${tile.caption}" loading="eager" decoding="async" />`
+              ? `<img src="${tile.poster}" alt="${tile.caption}" loading="lazy" decoding="async" />`
               : `<video class="auto-play-video" src="${tile.video}" poster="${tile.poster}" muted loop preload="metadata" ${VIDEO_INLINE_ATTRS}></video>`}
           </div>
           <div class="tile-foot">
@@ -709,7 +709,7 @@
         <div class="hero-backdrop" aria-hidden="true">
           <div class="hero-ambient-blur"></div>
           <figure class="editorial-portrait-frame once-in" id="heroPortraitFrame">
-            <img src="assets/hero-original.jpg" alt="栗润腾" class="editorial-portrait-img" />
+            <img src="assets/hero-original.webp" alt="栗润腾" class="editorial-portrait-img" fetchpriority="high" decoding="async" />
             <div class="frame-film-overlay"></div>
             <figcaption class="frame-caption">
               <span>GREATER BAY AREA</span>
@@ -826,12 +826,12 @@
                 ? `
                   <div class="stack-card-media is-video">
                     ${mobile
-                      ? `<video src="${item.video}" poster="${item.poster || ''}" controls muted loop preload="metadata" ${VIDEO_INLINE_ATTRS}></video>`
+                      ? `<video src="${item.video}" poster="${item.poster || ''}" controls muted loop preload="none" ${VIDEO_INLINE_ATTRS}></video>`
                       : `<video class="auto-play-video" src="${item.video}" poster="${item.poster || ''}" muted loop preload="metadata" ${VIDEO_INLINE_ATTRS}></video>`}
                   </div>`
                 : `
                   <div class="stack-card-media js-zoomable" data-zoom-src="${item.img}" data-zoom-caption="${item.title}">
-                    <img src="${item.img}" alt="${item.title}" loading="eager" decoding="async" />
+                    <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async" />
                   </div>`;
               const backdropSrc = item.img || item.poster || '';
               return `
@@ -1110,7 +1110,7 @@
                           </span>
                         </div>
                         <div class="iphone-viewport">
-                          <img src="${sc.img}" alt="${sc.label}" loading="eager" decoding="async" />
+                          <img src="${sc.img}" alt="${sc.label}" loading="lazy" decoding="async" />
                         </div>
                       </div>
                     </div>
@@ -1191,7 +1191,7 @@
         </section>
         ` : ''}
 
-        ${ms.stackGallery ? renderStackGallery(ms.stackGallery, w.id === 'insightagent') : ''}
+        ${ms.stackGallery ? renderStackGallery(ms.stackGallery, w.id === 'insightagent' && !isMobileDevice()) : ''}
 
         ${ms.adminShowcase ? `
         <!-- Block 5: Pure White Canvas — Unified Context + 6 Pillars ABOVE 2x Retina Stage -->
@@ -1267,7 +1267,7 @@
               </div>
               <div class="oss-qr-card">
                 <div class="oss-qr-img-wrap js-zoomable" data-zoom-src="${ms.ossExperience.qrImg}" data-zoom-caption="${ms.ossExperience.qrTitle}">
-                  <img src="${ms.ossExperience.qrImg}" alt="${ms.ossExperience.qrTitle}" loading="eager" decoding="async" />
+                  <img src="${ms.ossExperience.qrImg}" alt="${ms.ossExperience.qrTitle}" loading="lazy" decoding="async" />
                 </div>
                 <div class="oss-qr-title">${ms.ossExperience.qrTitle}</div>
                 <p class="oss-qr-sub">${ms.ossExperience.qrSub}</p>
@@ -1411,7 +1411,7 @@
                 <div class="next-case-peek-card" style="background:${nextW.bg};">
                   <div class="next-case-peek-inner ${nextW.screenshot ? 'is-shot' : ''}" style="background:${nextPeekInnerBg}; color:${nextPeekInnerFg};">
                     ${nextW.screenshot
-                      ? `<img src="${nextW.thumb || nextW.screenshot}" alt="${nextW.title}" />`
+                      ? `<img src="${nextW.thumb || nextW.screenshot}" alt="${nextW.title}" loading="lazy" decoding="async" />`
                       : `<span class="float-slide-tag">${nextW.previewTag}</span><div class="float-slide-stat">${nextW.previewStat}</div>`}
                   </div>
                 </div>
@@ -1535,10 +1535,10 @@
     }
     return `
       <div class="works-card-grid">
-        ${indexed.map(({ w }) => `
+        ${indexed.map(({ w }, i) => `
           <a href="#/work/${w.id}" class="work-grid-card" data-route="/work/${w.id}">
             <div class="work-grid-thumb" style="background:${w.bg};">
-              <img src="${w.thumb || w.screenshot}" alt="${w.title}" loading="eager" />
+              <img src="${w.thumb || w.screenshot}" alt="${w.title}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
             </div>
             <div class="work-grid-info">
               <h3 class="work-grid-title">${w.title}</h3>
@@ -1691,8 +1691,8 @@
                 </div>
               </div>
               <figure class="about-photo-figure">
-                <div class="about-photo-frame js-zoomable" data-zoom-src="${(ab.portrait && ab.portrait.img) || 'assets/hero-original.jpg'}" data-zoom-caption="${(ab.portrait && ab.portrait.caption) || '栗润腾'}">
-                  <img src="${(ab.portrait && ab.portrait.img) || 'assets/hero-original.jpg'}" alt="${(ab.portrait && ab.portrait.alt) || '栗润腾'}" />
+                <div class="about-photo-frame js-zoomable" data-zoom-src="${(ab.portrait && ab.portrait.img) || 'assets/hero-original.webp'}" data-zoom-caption="${(ab.portrait && ab.portrait.caption) || '栗润腾'}">
+                  <img src="${(ab.portrait && ab.portrait.img) || 'assets/hero-original.webp'}" alt="${(ab.portrait && ab.portrait.alt) || '栗润腾'}" fetchpriority="high" decoding="async" />
                 </div>
                 ${ab.portrait && ab.portrait.caption ? `<figcaption class="about-photo-caption">${ab.portrait.caption}</figcaption>` : ''}
               </figure>
@@ -1860,6 +1860,11 @@
 
   function renderFloatingWorkSlides() {
     if (!floatImageSlider) return;
+    // Skip desktop cursor-hover previews on mobile/touch devices so they never waste initial bandwidth
+    if (isMobileDevice()) {
+      floatImageSlider.innerHTML = '';
+      return;
+    }
     const D = t();
     floatImageSlider.innerHTML = D.works.map((w) => {
       const innerBg = w.fg === '#FFFFFF' ? '#141518' : '#FFFFFF';
@@ -1868,7 +1873,7 @@
         <div class="float-slide" style="background:${w.bg};">
           <div class="float-slide-inner ${w.screenshot ? 'is-shot' : ''}" style="background:${innerBg}; color:${innerFg};">
             ${w.screenshot
-              ? `<img src="${w.thumb || w.screenshot}" alt="${w.title}" />`
+              ? `<img src="${w.thumb || w.screenshot}" alt="${w.title}" loading="lazy" decoding="async" />`
               : `<span class="float-slide-tag">${w.previewTag}</span><div class="float-slide-stat">${w.previewStat}</div><span class="float-slide-sub">${w.previewSub}</span>`}
           </div>
         </div>

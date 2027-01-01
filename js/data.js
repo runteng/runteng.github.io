@@ -106,7 +106,7 @@ window.PORTFOLIO_DATA = {
       { num: '03', title: 'AI Builder 全栈交付与增长飞轮', desc: '以可运行系统替代静态原型（两个月 204 次提交、占团队源码变更 50.7%），配合自研 AI Skill 内容流跑通自然增长与商单变现。' }
     ],
 
-    footerCtaHTML: '<span class="cta-line"><span class="cta-avatar"><img src="assets/hero-original.jpg" alt="栗润腾"/></span>一起打造</span><span class="cta-line">下一款 AI 产品</span>',
+    footerCtaHTML: '<span class="cta-line"><span class="cta-avatar"><img src="assets/hero-original.webp" alt="栗润腾" loading="lazy" decoding="async"/></span>一起打造</span><span class="cta-line">下一款 AI 产品</span>',
     getInTouchBtn: '联系我',
     previewResumePill: '在线预览简历 PDF ↗',
     resumeShort: '简历 PDF',
@@ -607,21 +607,21 @@ window.PORTFOLIO_DATA = {
         }
       ],
       portrait: {
-        img: 'assets/about/macau-walk.jpg',
+        img: 'assets/about/macau-walk.webp',
         alt: '栗润腾 · 澳门雨夜',
         caption: 'MACAU · 2025 — 澳门科技大学暑期交流期间'
       },
       momentsTitle: '代码之外 · 个人瞬间',
       moments: [
         {
-          img: 'assets/about/graduation.jpg',
+          img: 'assets/about/graduation.webp',
           pos: '50% 24%',
           tag: 'BEIJING · 2026',
           title: '硕士毕业 · 自动化学院（人工智能学院）',
           sub: '控制工程硕士 · 清华大学联合培养'
         },
         {
-          img: 'assets/about/macau-profile.jpg',
+          img: 'assets/about/macau-profile.webp',
           pos: '50% 38%',
           tag: 'MACAU · 2025',
           title: '澳门旧城雨夜 · 暑期交流',
@@ -732,7 +732,7 @@ window.PORTFOLIO_DATA = {
       { num: '03', title: 'Full-Stack Builder & AI Skill Growth', desc: 'Replacing static prototypes with shipped code (204 commits, 50.7% codebase share) backed by reusable AI Skill growth workflows.' }
     ],
 
-    footerCtaHTML: '<span class="cta-line"><span class="cta-avatar"><img src="assets/hero-original.jpg" alt="Runteng Li"/></span>Let\'s build</span><span class="cta-line">together</span>',
+    footerCtaHTML: '<span class="cta-line"><span class="cta-avatar"><img src="assets/hero-original.webp" alt="Runteng Li" loading="lazy" decoding="async"/></span>Let\'s build</span><span class="cta-line">together</span>',
     getInTouchBtn: 'Get in touch',
     previewResumePill: 'Preview Resume PDF ↗',
     resumeShort: 'Resume PDF',
@@ -1233,21 +1233,21 @@ window.PORTFOLIO_DATA = {
         }
       ],
       portrait: {
-        img: 'assets/about/macau-walk.jpg',
+        img: 'assets/about/macau-walk.webp',
         alt: 'Runteng Li in Macau',
         caption: 'MACAU · 2025 — Summer Exchange at MUST'
       },
       momentsTitle: 'Beyond the Screen',
       moments: [
         {
-          img: 'assets/about/graduation.jpg',
+          img: 'assets/about/graduation.webp',
           pos: '50% 24%',
           tag: 'BEIJING · 2026',
           title: 'M.Eng. Graduation · School of Automation & AI',
           sub: 'Control Engineering · Jointly Supervised with Tsinghua'
         },
         {
-          img: 'assets/about/macau-profile.jpg',
+          img: 'assets/about/macau-profile.webp',
           pos: '50% 38%',
           tag: 'MACAU · 2025',
           title: 'Rainy Night Walk · Old Town Macau',

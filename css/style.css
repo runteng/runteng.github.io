@@ -628,7 +628,7 @@ body.on-dark-surface .btn-hamburger .btn-click {
 .hero-ambient-blur {
   position: absolute;
   inset: -12%;
-  background: url("../assets/hero-original.jpg") center 55% / cover no-repeat;
+  background: url("../assets/hero-original.webp") center 55% / cover no-repeat;
   filter: blur(72px) saturate(0.45) brightness(0.26);
   transform: scale(1.12);
   opacity: 0.9;
